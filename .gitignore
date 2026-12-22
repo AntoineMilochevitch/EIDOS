@@ -1,0 +1,24 @@
+/tmp/
+/.venv/
+/runs/
+/builds/
+/Projet EIDOS - Architecture et Specifications Scientifiques (1).pdf
+/build.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.idea/
+/EIDOS/[Ll]ibrary/
+/EIDOS/[Tt]emp/
+/EIDOS/[Ll]ogs/
+/EIDOS/[Oo]bj/
+/EIDOS/UserSettings/
+/EIDOS/.vs*/
+/EIDOS/MemoryCaptures/
+/EIDOS/*.csproj
+/EIDOS/*.sln*
+/EIDOS/*.user
+/EIDOS/*.pidb
+/EIDOS/*.opendb
+/EIDOS/*.VC.db
+/EIDOS/Assets/StreamingAssets/aa*

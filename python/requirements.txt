@@ -1,0 +1,7 @@
+# CPython 3.10.12 x64, Windows
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0+cu128
+mlagents-envs==1.1.0
+numpy==1.23.5
+protobuf==3.20.3
+grpcio==1.48.2
