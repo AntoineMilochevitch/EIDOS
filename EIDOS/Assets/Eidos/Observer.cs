@@ -149,6 +149,13 @@ namespace Eidos
                 int h=(x*1597+y*503+x*y*113)%101;
                 switch(W.At(x,y))
                 {
+                    case Land.Water:
+                        if(!W.WaterAvailable(pos))
+                        {
+                            var dry=ToScreen(pos);
+                            Box(new Rect(dry.x-Unit*.5f,dry.y-Unit*.5f,Unit+1,Unit+1),new Color32(148,119,80,209));
+                        }
+                        break;
                     case Land.Forest: Tile(town,h%7==0 ? 3 : 4,pos+Vector2.up*.38f,1.08f,1,2); break;
                     case Land.Rock: Tile(dungeon,102,pos,1.15f); break;
                     case Land.Grass:
@@ -216,7 +223,7 @@ namespace Eidos
             Box(new Rect(0,0,x,56),Ink); Box(new Rect(x,0,255,Screen.height/s),Ink);
             Text(18,12,"E I D O S",22,Mint);
             int minutes=(300+W.tick%World.DayTicks*1440/World.DayTicks)%1440;
-            Text(155,15,$"JOUR {W.Day:00}     {minutes/60:00}:{minutes%60:00}     •     {W.living} vivants     •     {Climate[(int)W.weather]}     •     {W.profile.scenario}",16,Color.white);
+            Text(155,15,$"JOUR {W.Day:00}     {minutes/60:00}:{minutes%60:00}     •     {W.living} vivants     •     {(W.Dry ? "Sécheresse" : W.Dryness>0 ? "Air sec" : Climate[(int)W.weather])}     •     {W.profile.scenario}",16,Color.white);
             if(!sim.connected)
             {
                 if(GUI.Button(new Rect(x-333,12,80,31),sim.paused ? "Reprendre" : "Pause")) sim.paused=!sim.paused;

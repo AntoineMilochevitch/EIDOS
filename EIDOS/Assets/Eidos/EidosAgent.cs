@@ -8,7 +8,7 @@ namespace Eidos
 {
     public sealed class EidosAgent : Agent
     {
-        public const int Branch=(int)Verb.Cancel+1, Width=87+Branch;
+        public const int Branch=(int)Verb.Cancel+1, Width=87+Branch+9+6;
         public Simulation sim;
         public int slot;
         public static EidosAgent Create(Simulation owner,int index)
@@ -17,7 +17,7 @@ namespace Eidos
             obj.SetActive(false);
             obj.transform.SetParent(owner.transform);
             var bp=obj.AddComponent<BehaviorParameters>();
-            bp.BehaviorName="EidosV2";
+            bp.BehaviorName=owner.ppo ? "EidosPPO2" : "EidosV3";
             bp.BrainParameters.VectorObservationSize=Width;
             bp.BrainParameters.ActionSpec=new ActionSpec(2,new[]{Branch});
             var agent=obj.AddComponent<EidosAgent>();
@@ -67,8 +67,16 @@ namespace Eidos
             sensor.AddOneHotObservation((int)w.weather,3);
             for(int i=0;i<8;i++) sensor.AddObservation(w.Ray(p,v,i));
             for(int i=0;i<Branch;i++)
-                sensor.AddObservation(p.jobTotal>0 ? i==(int)Verb.Cancel || i==(int)Verb.Run || i==(int)p.action :
-                    w.Available(p,(Verb)i,v,out _));
+                sensor.AddObservation(w.CanAttempt(p,(Verb)i,v));
+            sensor.AddObservation(p.digesting); sensor.AddObservation(p.nausea);
+            sensor.AddObservation(p.Resting && !p.sleeping);
+            sensor.AddObservation(p.sleeping && !p.deep); sensor.AddObservation(p.deep);
+            sensor.AddObservation(p.sleepDebt); sensor.AddObservation(p.inertia);
+            sensor.AddObservation(w.Dryness); sensor.AddObservation(w.Dry);
+            // Counters for diagnostics only. The policy never receives these six fields.
+            sensor.AddObservation((float)p.meals); sensor.AddObservation((float)p.drinks);
+            sensor.AddObservation(p.wasted); sensor.AddObservation((float)p.sleepBouts);
+            sensor.AddObservation(p.deepTicks*World.Dt); sensor.AddObservation(p.sleepingTicks*World.Dt);
         }
         public override void OnActionReceived(ActionBuffers actions)
         {

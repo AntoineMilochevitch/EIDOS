@@ -46,11 +46,12 @@ namespace Eidos
                     int[] causes=new int[6];
                     long ticks=0,asleep=0,critical=0;
                     int drank=0,ate=0,neverSawWater=0,stops=0;
-                    float distance=0;
+                    float distance=0,wasted=0; long bouts=0,deep=0;
                     foreach(var p in w.people)
                     {
                         causes[(int)p.death]++;
                         ticks+=p.alive ? w.tick : p.diedAt;
+                        bouts+=p.sleepBouts; deep+=p.deepTicks; wasted+=p.wasted;
                         asleep+=p.sleepingTicks; critical+=p.criticalTicks;
                         drank+=p.drinks; ate+=p.meals; stops+=p.interrupted; distance+=p.distance;
                         if(p.waterSightings==0) neverSawWater++;
@@ -59,12 +60,13 @@ namespace Eidos
                     report.AppendLine(string.Join(",",profile.scenario,w.seed,day,count,w.living,
                         causes[1],causes[2],causes[3],causes[4],causes[5],neverSawWater,F(100d*asleep/ticks),
                         F(100d*critical/ticks),F((double)drank*World.DayTicks/ticks),F((double)ate*World.DayTicks/ticks),
-                        F(distance/count),stops,w.grazed,w.spoiled,w.catches));
+                        F(distance/count),stops,w.grazed,w.spoiled,w.catches,F(wasted*World.DayTicks/ticks),
+                        F((double)bouts*World.DayTicks/ticks),F(asleep*World.Dt/Math.Max(1,bouts)),F(100d*deep/ticks)));
                 }
                 results[i]=report.ToString();
             });
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
-            File.WriteAllText(path,"scenario,seed,day,initial,alive,thirst,hunger,attack,disease,age,no_water_seen,sleep_pct,critical_pct,drinks_per_day,meals_per_day,mean_distance,interruptions,grazed,spoiled,fished\n"+string.Concat(results));
+            File.WriteAllText(path,"scenario,seed,day,initial,alive,thirst,hunger,attack,disease,age,no_water_seen,sleep_pct,critical_pct,drinks_per_day,meals_per_day,mean_distance,interruptions,grazed,spoiled,fished,waste_per_day,bouts_per_day,sleep_duration,deep_pct\n"+string.Concat(results));
             File.WriteAllText(Path.ChangeExtension(path,".json"),JsonUtility.ToJson(new Experiment {
                 firstSeed=first,seeds=seeds,days=days,learners=learners,profiles=profiles,rules=rules
             },true));

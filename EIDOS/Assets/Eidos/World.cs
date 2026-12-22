@@ -36,7 +36,15 @@ namespace Eidos
         public bool sleeping, slept, alive = true;
         public Verb action;
         public float Fitness => Mathf.Lerp(1, .52f, Mathf.InverseLerp(55, lifespan, age));
-        public float Drive => Sq(1-energy)+Sq(1-water)+2*Sq(1-health)+Sq(1-rest)+.25f*Sq(1-stamina)+.3f*Sq(1-safety);
+        public float digesting, nausea, sleepDebt, inertia, wasted, actionCost;
+        public int deepTicks, sleepBouts, failedAttempts;
+        public bool deep;
+        public bool Resting => sleepTime>0;
+        public float Drive(Rules r) =>
+            Sq(Mathf.Max(0,r.energyComfort-energy-.5f*digesting)/r.energyComfort)+
+            Sq(Mathf.Max(0,r.waterComfort-water)/r.waterComfort)+
+            Sq(Mathf.Max(0,r.restComfort-rest)/r.restComfort)+
+            2*Sq(1-health)+.25f*Sq(1-stamina)+.3f*Sq(1-safety)+.35f*Sq(sleepDebt)+.18f*Sq(nausea);
         static float Sq(float x) => x*x;
     }
 
@@ -63,6 +71,7 @@ namespace Eidos
         public int harvests, spoiled, treesCut, built, grazed, kills, catches;
         public float fishStock;
         public Biome Region(Vector2 p) => biomes[(int)p.x+Size*(int)p.y];
+        public bool[] shallow=new bool[Size*Size];
         public Land[] cells = new Land[Size*Size];
         public List<Person> people = new();
         public List<Beast> beasts = new();
@@ -127,6 +136,7 @@ namespace Eidos
                 for(int x=-1;x<=1;x++)
                 {
                     int k=(int)p.x+x+Size*((int)p.y+y);
+                    shallow[k]=true;
                     cells[k]=x*y==0 ? Land.Water : Land.Sand;
                     biomes[k]=Biome.Bank;
                 }
@@ -166,6 +176,8 @@ namespace Eidos
                 for(int n=0;n<30 && beasts.Exists(b=>(b.pos-spawn).sqrMagnitude<36);n++) spawn=Free();
                 Vector2 facing=new(Mathf.Cos(angle),Mathf.Sin(angle));
                 people.Add(new Person { id=i+1,pos=spawn,heading=facing,explore=facing,
+                    water=.65f+.2f*Mathf.Repeat(i*.618034f+(key%101)*.013f,1),
+                    energy=.66f+.18f*Mathf.Repeat(i*.41421f+(key%103)*.017f,1),
                     age=18+Random01()*7,lifespan=60+(int)(Random01()*41),metabolism=.85f+.3f*Random01(),
                     curiosity=Trait(),fear=Trait(),strength=Trait(),sociability=Trait(),patience=Trait(),
                     pain=Trait(),impulsivity=Trait(),speed=.88f+.24f*Random01(),rest=.65f+.35f*Random01() });

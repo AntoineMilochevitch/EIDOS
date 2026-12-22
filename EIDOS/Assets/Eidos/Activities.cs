@@ -14,7 +14,7 @@ namespace Eidos
         {
             if(p.jobTotal>0) p.interrupted++;
             p.jobTicks=p.jobTotal=0; p.jobTarget=-1;
-            p.sleeping=false; p.sleepTime=0; p.action=Verb.Walk;
+            Wake(p); p.action=Verb.Walk;
         }
         public bool Available(Person p,Verb a,View v,out int target)
         {
@@ -24,9 +24,10 @@ namespace Eidos
             bool home=v.camp!=null && v.shelter.sqrMagnitude<=limit;
             switch(a)
             {
-                case Verb.Eat: return p.Inventory>0 && p.energy<.98f;
-                case Verb.Drink: return shore && p.water<.98f;
-                case Verb.Sleep: return p.injured<=0;
+                case Verb.Eat: return p.Inventory>0;
+                case Verb.Drink: return shore;
+                case Verb.Sleep: return p.injured<=0 &&
+                    (p.sleepDebt>rules.lowDebt || p.rest<(p.Resting ? rules.wakeRest : rules.sleepCeiling));
                 case Verb.Gather:
                     target=v.bushId;
                     return v.bush!=null && v.bush.fruit>0 && v.fruit.sqrMagnitude<=limit && p.Inventory<p.Pack(rules);
@@ -47,7 +48,7 @@ namespace Eidos
                 case Verb.Forage: return (v.hasTree || (v.bush!=null && v.fruit.sqrMagnitude<=limit)) && (p.herbs<3 || p.fibre<5);
                 case Verb.Flask: return !p.flask && p.fibre>=2;
                 case Verb.Fill: return p.flask && shore && p.doses<rules.flaskDoses;
-                case Verb.Sip: return p.doses>0 && p.water<.95f;
+                case Verb.Sip: return p.doses>0;
                 case Verb.Axe: return !p.axe && p.wood>0 && p.stone>0;
                 case Verb.Basket: return !p.basket && p.fibre>=3;
                 case Verb.Fish: return shore && p.Inventory<p.Pack(rules) && fishStock>=1;
@@ -71,11 +72,11 @@ namespace Eidos
             switch(p.action)
             {
                 case Verb.Gather: v.bush.fruit--; p.food++; harvests++; break;
-                case Verb.Drink: p.water=1; p.drinks++; break;
+                case Verb.Drink: Hydrate(p,rules.drinkPortion); break;
                 case Verb.Eat:
                     bool protein=p.fish>0;
                     if(protein) p.fish--; else p.food--;
-                    p.energy=Mathf.Min(1,p.energy+rules.nutrition*(protein ? 1.4f : 1)); p.meals++;
+                    Feed(p,rules.nutrition*(protein ? 1.4f : 1));
                     break;
                 case Verb.Store: v.camp.stock++; p.food--; break;
                 case Verb.Take: v.camp.stock--; p.food++; break;
@@ -93,7 +94,7 @@ namespace Eidos
                     break;
                 case Verb.Flask: p.fibre-=2; p.flask=true; break;
                 case Verb.Fill: p.doses=rules.flaskDoses; break;
-                case Verb.Sip: p.doses--; p.water=Mathf.Min(1,p.water+rules.sip); p.drinks++; break;
+                case Verb.Sip: p.doses--; Hydrate(p,rules.sip); break;
                 case Verb.Axe: p.wood--; p.stone--; p.axe=true; break;
                 case Verb.Basket: p.fibre-=3; p.basket=true; break;
                 case Verb.Fish: fishStock--; p.fish++; catches++; break;
@@ -112,14 +113,14 @@ namespace Eidos
             if(a.verb==Verb.Cancel || a.verb==Verb.Run) Interrupt(p);
             if(a.verb==Verb.Cancel) return 0;
             if(p.jobTotal==0) p.action=a.verb;
-            if(p.sleeping && p.action!=Verb.Sleep) {p.sleeping=false; p.sleepTime=0;}
+            if(p.Resting && p.action!=Verb.Sleep) Wake(p);
             if(p.action==Verb.Walk || p.action==Verb.Run)
             {
                 bool sprint=p.action==Verb.Run && p.stamina>.05f;
                 if(!sprint) p.action=Verb.Walk;
                 float terrain=Region(p.pos) switch { Biome.Marsh=>.68f, Biome.Highlands=>.82f, _=>1 };
                 float speed=(sprint ? rules.runSpeed : rules.walkSpeed)*p.speed*p.Fitness*terrain*
-                    (.65f+.35f*p.rest)*(1-.32f*p.painLevel)*(.8f+.2f*Mathf.Min(1,p.water*4));
+                    (.65f+.35f*p.rest)*(1-.35f*p.inertia)*(1-.25f*p.nausea)*(1-.2f*p.sleepDebt)*(1-.32f*p.painLevel)*(.8f+.2f*Mathf.Min(1,p.water*4));
                 if(a.move.sqrMagnitude>.001f) p.heading=a.move.normalized;
                 Vector2 next=Move(p.pos,a.move*(Dt*speed));
                 p.velocity=(next-p.pos)/Dt;
@@ -129,13 +130,16 @@ namespace Eidos
                 return a.move.magnitude*(sprint ? 2.5f : 1)/terrain;
             }
             if(!Available(p,p.action,v,out int id) || (p.jobTotal>0 && p.jobTarget!=id))
-            { Interrupt(p); return 0; }
-            if(p.action==Verb.Sleep)
             {
-                p.sleeping=true; p.sleepTime+=Dt; p.sleepingTicks++;
-                if(p.sleepTime+.0001f>=rules.qualifyingSleep) p.slept=true;
+                if(p.jobTotal==0)
+                {
+                    p.failedAttempts++;
+                    p.actionCost+=rules.failedAttemptCost;
+                }
+                Interrupt(p);
                 return 0;
             }
+            if(p.action==Verb.Sleep) { Sleep(p); return 0; }
             if(p.jobTotal==0)
             {
                 p.jobTotal=Mathf.Max(1,Mathf.CeilToInt(Duration(p,p.action)/Dt));

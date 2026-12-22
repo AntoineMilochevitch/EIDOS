@@ -13,10 +13,11 @@ namespace Eidos
                 int i=(tick+j)%people.Count;
                 var p=people[i];
                 if(!p.alive) continue;
-                float drive=p.Drive;
+                p.actionCost=0;
+                float drive=p.Drive(rules);
                 float effort=Act(p,actions[i],views[i]);
                 Metabolism(p,views[i],effort);
-                p.dopamine=Mathf.Max(p.dopamine*.96f,Mathf.Clamp01((drive-p.Drive)*5));
+                p.dopamine=Mathf.Max(p.dopamine*.96f,Mathf.Clamp01((drive-p.Drive(rules)-p.actionCost)*5));
             }
             Hunt();
             tick++;
@@ -37,26 +38,21 @@ namespace Eidos
             float cold=(1-Light)*(terrain==Biome.Highlands ? .45f : .1f);
             float hazard=v.seesPredator ? 1-v.danger.magnitude/v.range : v.sound!=default ? .42f : 0;
             p.safety=1-hazard;
-            p.stress=Mathf.Lerp(p.stress,Mathf.Clamp01(hazard*p.fear+p.painLevel*p.pain+
+            p.stress=Mathf.Lerp(p.stress,Mathf.Clamp01(hazard*p.fear+p.painLevel*p.pain+.25f*p.nausea+.2f*p.sleepDebt+
                 .5f*(1-Mathf.Min(p.water,p.energy))),.08f);
             p.energy=Mathf.Clamp01(p.energy-Dt*p.metabolism*(rules.calorie*(1+cold+(sick ? .32f : 0))+rules.effortEnergy*effort));
             p.water=Mathf.Clamp01(p.water-Dt*(rules.hydration+rules.sweat*effort)*profile.thirst*
-                (weather==Weather.Heat ? 1.32f : 1)*(sick ? 1.15f : 1));
+                Mathf.Max(weather==Weather.Heat ? 1.32f : 1,Mathf.Lerp(1,rules.dryThirst,Dryness))*(sick ? 1.15f : 1));
             Camp refuge=p.sleeping ? Nearby(p) : null;
             bool warm=refuge!=null && refuge.fire>0;
-            if(p.sleeping)
-            {
-                float rate=refuge==null ? rules.outdoorRest : rules.indoorRest*(refuge.bed ? 1.25f : 1);
-                p.rest=Mathf.Min(1,p.rest+rate*Dt*p.Fitness*(1-.38f*p.stress)*(warm ? 1.15f : 1));
-            }
-            else p.rest=Mathf.Max(0,p.rest-Dt*(rules.tiredness+rules.exertion*effort)*(1+.45f*(1-p.water)));
-            float regen=rules.recovery*(.2f+.8f*p.energy*p.water*p.rest);
+            Recover(p,effort,refuge,warm);
+            float regen=rules.recovery*(1-.5f*p.sleepDebt)*(.2f+.8f*p.energy*p.water*p.rest);
             p.stamina=Mathf.Clamp01(p.stamina+Dt*(p.action==Verb.Run ? -rules.sprintCost :
                 effort>1.5f ? -.013f : regen));
-            float risk=(1-p.rest)*(1-p.stamina)+.12f*(1-p.water)+p.painLevel*.6f+(terrain==Biome.Marsh ? .45f : 0);
+            float risk=.3f*p.sleepDebt+.2f*p.nausea+(1-p.rest)*(1-p.stamina)+.12f*(1-p.water)+p.painLevel*.6f+(terrain==Biome.Marsh ? .45f : 0);
             if(!sick && Random01()<Dt*risk*rules.infectionRisk) p.illness=rules.sicknessSeconds;
-            p.illness=Mathf.Max(0,p.illness-Dt*(p.sleeping ? (warm ? 3 : 2) : 1));
-            p.recovery=p.sleeping && p.energy>.25f && p.water>.25f ? rules.healing*p.Fitness*(warm ? 1.3f : 1) : 0;
+            p.illness=Mathf.Max(0,p.illness-Dt*(p.deep ? (warm ? 3 : 2) : 1));
+            p.recovery=p.deep && p.energy>.25f && p.water>.25f ? rules.healing*p.Fitness*(warm ? 1.3f : 1) : 0;
             float loss=(p.water<=0 ? rules.dehydrationDamage : 0)+(p.energy<=0 ? rules.hungerDamage : 0)
                 +(sick ? rules.sicknessDamage : 0);
             p.health=Mathf.Clamp01(p.health+Dt*(p.recovery-loss));
@@ -65,7 +61,7 @@ namespace Eidos
             if(v.seesWater) p.waterSightings++;
             if(p.Inventory==0) p.spoilage=0;
             else if((p.spoilage+=Dt*(weather==Weather.Heat ? 1.6f : 1))>=rules.spoilSeconds)
-            { if(p.fish>0) p.fish--; else p.food--; p.spoilage=0; spoiled++; }
+            { if(p.fish>0) p.fish--; else p.food--; p.spoilage=0; spoiled++; p.actionCost+=rules.wastePenalty; p.wasted++; }
         }
         void EnvironmentSecond()
         {
@@ -74,7 +70,7 @@ namespace Eidos
                 float roll=Random01();
                 weather=roll<profile.rain ? Weather.Rain : roll<profile.rain+profile.heat ? Weather.Heat : Weather.Clear;
             }
-            float growth=profile.growth*(weather==Weather.Heat ? .48f : weather==Weather.Rain ? 1.65f : 1);
+            float growth=profile.growth*(1-.95f*Dryness)*(weather==Weather.Heat ? .48f : weather==Weather.Rain ? 1.65f : 1);
             fishStock=Mathf.Min(profile.fishCapacity,fishStock+profile.fishPerSecond*growth);
             foreach(var bush in berries)
             {

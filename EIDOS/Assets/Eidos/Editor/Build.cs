@@ -73,7 +73,9 @@ namespace Eidos.Editor
             Do(Verb.Fish,100);
             if(who.fish!=1 || w.catches!=1 || w.fishStock>=40) throw new Exception("Pêche");
             who.energy=.3f; Do(Verb.Eat,20);
-            if(who.fish!=0 || who.food!=1 || who.energy<.75f) throw new Exception("Alimentation");
+            if(who.fish!=0 || who.food!=1 || who.energy>.32f || who.digesting<.45f) throw new Exception("Alimentation");
+            Do(Verb.Walk,480);
+            if(who.energy<.68f || who.digesting>.001f) throw new Exception("Digestion différée");
             who.wood=3; Do(Verb.Build,400);
             if(w.Nearby(who)==null || who.wood!=0 || w.built!=1) throw new Exception("Construction");
             who.wood=3; who.fibre=3;
@@ -85,12 +87,57 @@ namespace Eidos.Editor
             if(camp.stock!=0 || who.food!=1) throw new Exception("Retrait");
             who.illness=100; who.herbs=1; who.painLevel=.8f; Do(Verb.Treat,80);
             if(who.herbs!=0 || who.illness!=0 || who.painLevel>.25f) throw new Exception("Soin");
-            who.rest=.2f; Do(Verb.Sleep,110);
-            if(!who.slept || who.rest<=.2f || w.Observe(who).seesWater) throw new Exception("Sommeil");
+            who.rest=.2f;
+            for(int i=0;i<5;i++) { Do(Verb.Sleep,30); Do(Verb.Cancel,1); }
+            if(who.rest>.2f || who.sleepBouts!=0) throw new Exception("Microsommeil");
+            float debt=who.sleepDebt;
+            Do(Verb.Sleep,55);
+            float beforeLight=who.rest;
+            Do(Verb.Sleep,125);
+            if(who.deep || who.sleepBouts!=1) throw new Exception("Sommeil léger");
+            if(!who.slept || who.rest<=beforeLight || w.Observe(who).seesWater) throw new Exception("Sommeil");
+            Do(Verb.Sleep,350);
+            if(!who.deep || who.deepTicks==0 || who.sleepDebt>=debt) throw new Exception("Sommeil profond");
+            who.rest=1; who.sleepDebt=.01f;
+            Do(Verb.Sleep,1);
+            if(who.inertia<.9f || who.Resting || who.deep) throw new Exception("Inertie");
+            Do(Verb.Sleep,70);
+            if(who.Resting) throw new Exception("Sommeil sans pression de repos");
+            who.energy=who.water=1; who.digesting=0; who.food=1;
+            Do(Verb.Eat,20);
+            if(who.food!=0 || who.wasted<.9f || who.nausea<.45f || who.actionCost<=0)
+                throw new Exception("Gaspillage alimentaire");
+            var unavailable=new World.View();
+            if(!w.CanAttempt(who,Verb.Drink,unavailable) || !w.CanAttempt(who,Verb.Eat,unavailable)
+                || w.Available(who,Verb.Drink,unavailable,out _) || w.Available(who,Verb.Eat,unavailable,out _))
+                throw new Exception("Indice illégitime");
             who.health=.0001f; who.water=0;
             Do(Verb.Walk,1);
             if(w.living!=0 || who.alive || who.death!=Cause.Thirst) throw new Exception("Décès");
 
+            var dry=new World(88,2,new Rules{infectionRisk=0},WorldSettings.Defaults()[(int)Scenario.Drought]);
+            dry.beasts.Clear(); dry.grazers.Clear(); dry.tick=(int)(dry.DryStart*10)-400;
+            dry.shores.Clear(); dry.shores.Add(new Vector2(30.5f,30.5f));
+            dry.cells[30+128*30]=Land.Water; dry.cells[31+128*30]=Land.Grass;
+            foreach(var p in dry.people)
+            {
+                p.pos=new Vector2(31.5f,30.5f); p.flask=true; p.water=.37f;
+            }
+            if(dry.Dry || dry.Dryness<=0) throw new Exception("Préavis de sécheresse");
+            for(int t=0;t<2700;t++)
+            {
+                for(int i=0;i<2;i++)
+                {
+                    var p=dry.people[i]; views[i]=dry.Observe(p);
+                    if(t==500 && (views[i].seesWater || views[i].stream!=default ||
+                        dry.Available(p,Verb.Drink,views[i],out _))) throw new Exception("Source à sec");
+                    moves[i]=new Intent(default,i==0 && t<20 ? Verb.Fill :
+                        i==0 && t>=600 && t<620 ? Verb.Sip : Verb.Walk);
+                }
+                dry.Step(moves,views);
+            }
+            if(!dry.people[0].alive || dry.people[1].death!=Cause.Thirst)
+                throw new Exception("Réserve avant sécheresse");
             var duel=new World(11,2); duel.beasts.Clear(); duel.grazers.Clear(); duel.berries.Clear();
             duel.people[1].pos=duel.people[0].pos;
             duel.AddFood(duel.people[0].pos); duel.berries[0].fruit=1;

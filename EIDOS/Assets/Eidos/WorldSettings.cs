@@ -42,7 +42,7 @@ namespace Eidos
         [Range(1,20)] public float hearing=9, foodScent=10, waterCue=18;
         [Range(1,2)] public float reach=1.55f;
         [Header("Corps • fractions par seconde")]
-        [Min(0)] public float calorie=.00106f, effortEnergy=.00052f, hydration=.00102f, sweat=.00046f;
+        [Min(0)] public float calorie=.00106f, effortEnergy=.00052f, hydration=.00165f, sweat=.00046f;
         [Min(0)] public float tiredness=.00156f, exertion=.00032f, outdoorRest=.0051f, indoorRest=.007f;
         [Min(0)] public float dehydrationDamage=.012f, hungerDamage=.009f, sicknessDamage=.00065f, healing=.0025f;
         [Min(.1f)] public float sicknessSeconds=100;
@@ -51,6 +51,18 @@ namespace Eidos
         [Range(.5f,3)] public float walkSpeed=2.1f;
         [Range(1,6)] public float runSpeed=4.6f;
         [Min(1)] public float qualifyingSleep=10;
+        [Header("Satiété et hydratation")]
+        [Range(.1f,1)] public float energyComfort=0.68f, waterComfort=0.7f, restComfort=0.65f, drinkPortion=0.45f;
+        [Min(.001f)] public float digestionRate=0.011f, nauseaSeconds=65f;
+        [Min(0)] public float wastePenalty=0.12f, failedAttemptCost=0.001f;
+        [Header("Sommeil • secondes simulées")]
+        [Min(1)] public float sleepLatency=5f, lightSeconds=20f, wakeSeconds=9f, debtSeconds=850f, debtRestSeconds=220f;
+        [Range(0,1)] public float sleepCeiling=.86f, wakeRest=.98f, lowDebt=.12f;
+        [Range(0,1)] public float lightRecovery=0.23f;
+        [Header("Saison sèche • secondes simulées")]
+        [Range(30,180)] public float dryWarning=90f;
+        [Range(0,240)] public float dryDuration=150f;
+        [Range(1,2)] public float dryThirst=1.35f;
         [Header("Durées • secondes simulées")]
         [Min(.1f)] public float drink=1.5f, gather=1.5f, eat=2, transfer=1, cut=14, build=40;
         [Min(.1f)] public float mine=16, craft=6, fish=10, tend=8, forage=2;
@@ -62,7 +74,7 @@ namespace Eidos
         [Header("Objectif du pont")]
         public float livingPerSecond=.001f, deathPenalty=2;
         [Header("Référence locale • seuils")]
-        [Range(.2f,.9f)] public float drinkBelow=.61f, eatBelow=.68f;
+        [Range(.2f,.9f)] public float drinkBelow=.53f, eatBelow=.57f;
         [Range(0,.6f)] public float sleepBelow=.2f;
     }
 
@@ -94,6 +106,8 @@ namespace Eidos
             ?? throw new InvalidOperationException("Profil absent : "+id);
         public void Validate()
         {
+            if(rules.sleepCeiling>=rules.wakeRest || rules.sleepBelow>=rules.sleepCeiling)
+                throw new InvalidOperationException("Vérifier les seuils de repos, d'endormissement et de réveil.");
             if(rules.herbChance+rules.toxicChance>1 || rules.chestLimit<rules.stockLimit)
                 throw new InvalidOperationException("Vérifier la probabilité des plantes et les capacités de stockage.");
             foreach(Scenario id in Enum.GetValues(typeof(Scenario))) Get(id);

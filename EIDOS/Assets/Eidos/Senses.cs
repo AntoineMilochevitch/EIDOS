@@ -89,7 +89,7 @@ namespace Eidos
         {
             Index();
             float radius=Mathf.Lerp(rules.nightSight,rules.daySight,Light)*(.63f+.37f*p.rest)*
-                (weather==Weather.Rain ? .8f : 1)*(1-.18f*p.painLevel)*(Region(p.pos)==Biome.Woodland ? .83f : 1);
+                (weather==Weather.Rain ? .8f : 1)*(1-.18f*p.painLevel)*(1-.3f*p.inertia)*(Region(p.pos)==Biome.Woodland ? .83f : 1);
             View v=new(){range=radius,bushId=-1,campId=-1};
             float hear=rules.hearing*(weather==Weather.Rain ? .75f : 1);
             float noise=hear*hear,near=radius*radius;
@@ -111,6 +111,7 @@ namespace Eidos
                 var water=waterGrid[x+Across*y];
                 if(water!=null) foreach(int i in water)
                 {
+                    if(!WaterAvailable(shores[i])) continue;
                     Vector2 d=shores[i]-p.pos; float s=d.sqrMagnitude;
                     if(s<moist) { moist=s; waterHint=d; }
                     if(s<waterBest && Visible(p,d,radius)) { waterBest=s; v.water=d; v.seesWater=true; }

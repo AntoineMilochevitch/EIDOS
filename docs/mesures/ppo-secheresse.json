@@ -1,0 +1,89 @@
+{
+  "run": "validation_survie",
+  "update": 24,
+  "agents": 16,
+  "scenario": "Drought",
+  "days": 1,
+  "rows": [
+    {
+      "seed": 12000000,
+      "warning": true,
+      "onset": {
+        "alive": 15,
+        "stocked": 2,
+        "hydration": 0.13112004101276398
+      },
+      "survivors": 10
+    },
+    {
+      "seed": 12000000,
+      "warning": false,
+      "onset": {
+        "alive": 15,
+        "stocked": 2,
+        "hydration": 0.14133411645889282
+      },
+      "survivors": 8
+    },
+    {
+      "seed": 12000001,
+      "warning": true,
+      "onset": {
+        "alive": 15,
+        "stocked": 0,
+        "hydration": 0.15072768926620483
+      },
+      "survivors": 8
+    },
+    {
+      "seed": 12000001,
+      "warning": false,
+      "onset": {
+        "alive": 15,
+        "stocked": 0,
+        "hydration": 0.1273263841867447
+      },
+      "survivors": 7
+    },
+    {
+      "seed": 12000002,
+      "warning": true,
+      "onset": {
+        "alive": 15,
+        "stocked": 1,
+        "hydration": 0.10455293208360672
+      },
+      "survivors": 7
+    },
+    {
+      "seed": 12000002,
+      "warning": false,
+      "onset": {
+        "alive": 15,
+        "stocked": 1,
+        "hydration": 0.18635550141334534
+      },
+      "survivors": 7
+    },
+    {
+      "seed": 12000003,
+      "warning": true,
+      "onset": {
+        "alive": 15,
+        "stocked": 0,
+        "hydration": 0.2242630124092102
+      },
+      "survivors": 12
+    },
+    {
+      "seed": 12000003,
+      "warning": false,
+      "onset": {
+        "alive": 15,
+        "stocked": 0,
+        "hydration": 0.18685899674892426
+      },
+      "survivors": 9
+    }
+  ]
+}

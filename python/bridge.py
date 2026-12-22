@@ -18,7 +18,7 @@ def decide(obs, device):
     x = torch.as_tensor(obs, device=device)
     energy, water, rest, food = x[:, 0], x[:, 1], x[:, 3], x[:, 10]
     drink, fruit, danger = x[:, 16:18], x[:, 18:20], x[:, 22:24]
-    available = x[:, 87:] > .5
+    available = x[:, 87:111] > .5
     # Garder un cap entre les décisions, puis contourner les obstacles au contact.
     move = x[:, 51:53].clone()
     turn = (x[:, 55] > .5) | (torch.rand(len(x), device=device) < .008)
@@ -29,6 +29,8 @@ def decide(obs, device):
     def approach(target, condition, action):
         visible = condition & (x[:, 36 if action == 4 else 37] > .5)
         close = visible & available[:, action]
+        if action == 4:
+            close &= target.norm(dim=1) * (x[:, 27] * 14) <= 1.5
         move[visible] = target[visible]
         move[close] = 0
         verb[visible] = 0
@@ -38,16 +40,16 @@ def decide(obs, device):
     approach_food = (smell.norm(dim=1) > 0) & (food < .5) & (water > .25)
     move[approach_food] = smell[approach_food]
     approach(fruit, (food < .5) & (water > .25), 2)
-    eat = (food > 0) & (energy < .72)
+    eat = (food > 0) & (energy + x[:, 111] < .6)
     verb[eat] = 3
     move[eat] = 0
     stream = x[:, 47:49]
-    thirsty = (water < .62) & (stream.norm(dim=1) > 0)
+    thirsty = (water < .52) & (stream.norm(dim=1) > 0)
     move[thirsty] = stream[thirsty]
     verb[thirsty] = 0
-    approach(drink, water < .62, 4)
+    approach(drink, water < .52, 4)
     sleep = ((rest < .22) | ((x[:, 12] < .45) & (rest < .78)) |
-             ((x[:, 13] > 0) & (rest < .96))) & (water > .15) & (energy > .15)
+             (((x[:, 13] > 0) | (x[:, 113] > 0)) & (rest < .96))) & (water > .15) & (energy > .15)
     move[sleep] = 0
     verb[sleep] = 5
     # Timed actions continue on their original target. Only danger preempts them.
@@ -103,9 +105,9 @@ def main():
         env.reset()
         name, = env.behavior_specs
         spec = env.behavior_specs[name]
-        assert name.startswith('EidosV2?'), name
+        assert name.startswith('EidosV3?'), name
         assert spec.action_spec.continuous_size == 2 and list(spec.action_spec.discrete_branches) == [24]
-        assert [s.shape for s in spec.observation_specs] == [(111,)]
+        assert [s.shape for s in spec.observation_specs] == [(126,)]
         transitions = deaths = 0
         dead_ids = set()
         decisions, _ = env.get_steps(name)
@@ -125,7 +127,10 @@ def main():
             if memory:
                 memory.append(previous, action, decisions, terminal)
             assert np.isfinite(terminal.reward).all()
-            dead_ids.update(terminal.agent_id.tolist())
+            if ids and ids == set(terminal.agent_id.tolist()):
+                dead_ids.clear()
+            else:
+                dead_ids.update(terminal.agent_id.tolist())
             deaths += len(terminal)
         elapsed = time.perf_counter() - start
         print(f"{name} | {args.device} | {args.steps} pas | {transitions} transitions | "

@@ -1,0 +1,17 @@
+{
+  "checkpoint": "best.pt",
+  "scenario": "Eden",
+  "days": 2,
+  "maps": 4,
+  "first_seed": 11000000,
+  "metrics": {
+    "reward": 0.3533947467803955,
+    "survival": 0.875,
+    "life": 1157.59375,
+    "critical": 0.05397620564326644,
+    "water": 0.8065079003572464,
+    "energy": 0.9258720576763153,
+    "sleep": 0.2826836034655571,
+    "transitions": 18521.5
+  }
+}

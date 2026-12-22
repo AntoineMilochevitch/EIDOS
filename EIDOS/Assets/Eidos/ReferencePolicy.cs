@@ -15,21 +15,25 @@ namespace Eidos
             if(v.seesPredator && v.danger.magnitude<4+4*p.fear || v.sound!=default && !v.seesPredator)
                 return Navigate(p,v.seesPredator ? -v.danger : -v.sound,true);
             if(p.jobTotal>0) return new Intent(default,p.action);
-            if(p.sleeping)
-                return new Intent(default,p.rest<.98f && p.water>.22f && p.energy>.2f ? Verb.Sleep : Verb.Cancel);
+            if(p.Resting)
+                return new Intent(default,(p.rest<rules.wakeRest || p.sleepDebt>rules.lowDebt) && p.water>.22f && p.energy>.2f ? Verb.Sleep : Verb.Cancel);
             if(p.illness>0 && p.herbs>0) return new Intent(default,Verb.Treat);
-            if(p.energy<rules.eatBelow && p.Inventory>0) return new Intent(default,Verb.Eat);
+            float reserve=p.energy+p.digesting;
+            bool warning=Dryness>0 && !Dry;
+            if(reserve<(p.fish>0 ? Mathf.Min(.52f,rules.eatBelow) : rules.eatBelow) && p.Inventory>0) return new Intent(default,Verb.Eat);
             if(v.seesWater && v.water.magnitude<=rules.reach)
             {
                 if(p.water<rules.drinkBelow) return new Intent(default,Verb.Drink);
                 if(p.flask && p.doses<rules.flaskDoses) return new Intent(default,Verb.Fill);
-                if(p.energy<.5f && p.Inventory==0 && fishStock>=1) return new Intent(default,Verb.Fish);
+                if((reserve<.5f || warning) && p.Inventory==0 && fishStock>=1) return new Intent(default,Verb.Fish);
             }
-            if(p.water<.46f && p.doses>0) return new Intent(default,Verb.Sip);
-            bool thirsty=p.water<rules.drinkBelow;
+            if(p.water<.43f && p.doses>0) return new Intent(default,Verb.Sip);
+            bool thirsty=(p.water<rules.drinkBelow || warning && p.flask && p.doses<rules.flaskDoses)
+                && !(Dry && profile.scenario==Scenario.Drought);
+            if(Dry && !v.seesWater && v.stream==default) p.knowsWater=false;
             if(thirsty && (v.seesWater || v.stream!=default || p.knowsWater))
                 return Navigate(p,v.seesWater ? v.water : v.stream!=default ? v.stream : p.lastWater-p.pos);
-            if(p.water>.23f && p.energy>.21f && (p.rest<rules.sleepBelow || (Light<.4f && p.rest<.73f)))
+            if(Available(p,Verb.Sleep,v,out _) && p.water>.34f && reserve>.25f && (p.rest<rules.sleepBelow || p.sleepDebt>.68f || (Light<.4f && p.rest<.73f)))
             {
                 if(v.camp!=null && v.shelter.magnitude>rules.reach && p.rest>.12f) return Navigate(p,v.shelter);
                 return new Intent(default,Verb.Sleep);

@@ -12,22 +12,30 @@ class NightMemory:
         self.eligible = set()
         self.cycle = 0
         self.tick = 0
+        self.world = 0
 
     def append(self, previous, action, current, terminal):
         # IDs can be reordered, removed or entirely replaced on extinction.
         lookup = {int(key): i for i, key in enumerate(previous.agent_id)}
+        extinct = bool(lookup) and len(terminal) > 0 and set(lookup) == set(terminal.agent_id.tolist())
         for batch, ended in ((current, False), (terminal, True)):
+            if extinct and not ended:
+                continue
             if not len(batch):
                 continue
             pairs = [(lookup[int(k)], j) for j, k in enumerate(batch.agent_id) if int(k) in lookup]
             if not pairs:
                 continue
             a, b = map(np.asarray, zip(*pairs))
-            ids = batch.agent_id[b]
+            ids = batch.agent_id[b].astype(np.int64) + (self.world << 32)
             self.eligible.update(ids[(batch.obs[0][b, 14] > .5) | ended].tolist())
             self.chunks.append(dict(life=ids, obs=previous.obs[0][a], move=action.continuous[a],
                                     verb=action.discrete[a, 0], reward=batch.reward[b],
                                     next_obs=batch.obs[0][b], done=np.full(len(a), ended)))
+        if extinct:
+            self.world += 1
+            self.tick = 0
+            return
         if not len(current):
             return
         # A world reset at extinction does not count as a night of sleep.

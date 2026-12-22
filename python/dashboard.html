@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIDOS · Suivi PPO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141a;color:#ecf3f5;font:15px system-ui, sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;margin:auto;padding:30px 4vw}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #293940;padding-bottom:22px}strong{letter-spacing:5px;color:#79e7bf}small,.hint,footer{font-size:13px;color:#a6bbc4;line-height:1.55}
+h1{font-size:27px;margin:22px 0 4px;letter-spacing:-.6px}h2{font-size:16px;margin:0;font-weight:600}
+#status{border:1px solid #3c635a;background:#13332f;color:#96f4d0;padding:7px 14px;border-radius:22px;font-size:13px}
+.track{height:5px;background:#23333d;margin:16px 0 24px;border-radius:5px}.track div{height:100%;background:#79e7bf;border-radius:5px}
+.cards,#charts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+article{background:#121f28;border:1px solid #283942;border-radius:14px;padding:18px 20px;min-width:0}
+b{font-size:29px;font-weight:600;letter-spacing:-.6px;display:block;margin:7px 0 2px}
+nav{justify-content:flex-start;border-bottom:1px solid #30414b;margin:24px 0 16px}
+button{color:#a6bbc4;background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px;cursor:pointer;font:inherit}
+button.on{color:#79e7bf;border-color:#79e7bf}button:hover{color:white}
+svg{display:block;width:100%;overflow:visible;margin:12px 0 6px}svg text{font:12px system-ui;fill:#9db5bf}
+footer{padding:18px 0}#note{margin:4px 0 16px}#tip{position:fixed;pointer-events:none;background:#eef8fc;color:#10242e;padding:7px 10px;border-radius:5px;font-size:13px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}#charts{grid-template-columns:1fr}}
+@media(max-width:490px){main{padding:16px 10px}article{padding:12px}b{font-size:23px}button{font-size:13px}}
+</style>
+<main>
+<header><div><strong>EIDOS</strong> &nbsp; / &nbsp; PPO partagé</div><span id="status">Lecture du journal…</span></header>
+<div class="row"><div><h1 id="run">Entraînement</h1><small id="config"></small></div><div id="progress"></div></div>
+<div class="track"><div id="bar"></div></div>
+<div id="cards" class="cards"></div>
+<nav><button class="on" data-tab="eval">Évaluation</button><button data-tab="train">Entraînement</button><button data-tab="ppo">Santé de PPO</button></nav>
+<div class="hint" id="note"></div>
+<div id="charts"></div>
+<footer id="footer"></footer>
+</main><div hidden id="tip"></div>
+<script>
+const $=id=>document.getElementById(id), green='#79e7bf',blue='#78c9ff',orange='#ffb782',purple='#b9a2ff';
+let state,tab='eval',cache;
+const decimal=(v,d=2)=>v==null?'—':v.toLocaleString('fr-FR',{maximumFractionDigits:d});
+const fmt=(v,u)=>v==null?'—':u==='%'?decimal(v*100,1)+' %':u==='s'?decimal(v,0)+' s':decimal(v,u==='prec'?5:3);
+const common=[
+ ['survival','Survie en fin de période','%',green,'Plus haut est préférable. Le seuil dépend de la durée du test.'],
+ ['critical','Temps en état critique','%',orange,'Part des observations avec un besoin vital sous le seuil.'],
+ ['reward','Retour cumulé moyen','',blue,'Somme des récompenses divisée par la population initiale contrôlée.'],
+ ['life','Temps de vie observé','s',purple,'Durée moyenne limitée à la fenêtre de mesure.'],
+ ['water','Hydratation moyenne','%',blue,'Niveau des réserves en eau des individus vivants.'],
+ ['energy','Énergie moyenne','%',green,'Niveau des réserves énergétiques des individus vivants.'],
+ ['sleep','Temps de sommeil','%',purple,'Comparer à la référence heuristique de 20 à 35 %.']
+];
+const physiology=[
+ ['meals','Repas par jour','',green,'Portions réellement consommées, y compris les portions mal assimilées.'],
+ ['drinks','Prises d’eau par jour','',blue,'Boissons à la rive et doses de gourde.'],
+ ['waste','Portions perdues par jour','',orange,'Fractions rejetées après excès et aliments périmés dans le sac.'],
+ ['bouts','Endormissements par jour','',purple,'Entrées effectives en sommeil léger.'],
+ ['duration','Durée moyenne du sommeil','s',purple,'Sommeil léger et profond, sans le délai d’endormissement.'],
+ ['deep','Sommeil profond','%',blue,'Part du temps vécu en sommeil profond.'],
+ ['debt','Dette de sommeil moyenne','%',orange,'Une dette persistante pénalise la récupération physique.']
+];
+const internals=[
+ ['kl','Divergence KL approchée','prec',green,'Une hausse persistante signale des mises à jour trop fortes.'],
+ ['clip_fraction','Ratios hors intervalle','%',orange,'Fréquence de dépassement des bornes du ratio PPO.'],
+ ['entropy','Entropie de la politique','',purple,'Surveiller une chute précoce de la diversité des actions.'],
+ ['explained','Variance expliquée','',blue,'Proche de 1, le critique prédit bien les cibles de ce lot.'],
+ ['value_loss','Erreur du critique','prec',orange,'Erreur quadratique moyenne sur les cibles GAE.'],
+ ['policy_loss','Perte de l’acteur','prec',green,'Signe et amplitude seuls ne mesurent pas la survie.'],
+ ['grad_norm','Norme du gradient','',purple,'Mesurée avant limitation. Surveiller les pics répétés.']
+];
+function chart([key,title,unit,color,caption],rows){
+ const pts=rows.map(r=>[r.update,key==='speed'?r.speed:r[tab][key]]).filter(p=>Number.isFinite(p[1]));
+ let value=pts.at(-1)?.[1], low=Infinity, high=-Infinity;
+ for(const [,v] of pts){low=Math.min(low,v);high=Math.max(high,v)}
+ const pad=(high-low)*.12||Math.max(Math.abs(high)*.05,.001);
+ low-=pad;high+=pad;
+ if(unit==='%'){low=Math.max(0,low);high=Math.min(1,high)}
+ const end=Math.max(1,state.history.at(-1)?.update||0), x=t=>72+412*t/end, y=v=>15+125*(high-v)/(high-low);
+ let svg='';
+ if(pts.length){
+ for(const f of [0,.5,1]){
+ const v=low+(high-low)*f;
+ svg+='<line x1="72" x2="484" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#30414b"/><text x="64" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,unit)+'</text>';
+ }
+ svg+='<text x="72" y="164">0</text><text x="278" y="164" text-anchor="middle">Mise à jour</text><text x="484" y="164" text-anchor="end">'+end+'</text>';
+ const line=pts.map(([t,v])=>x(t)+','+y(v)).join(' ');
+ svg+='<polyline points="'+line+'" stroke="'+color+'" stroke-width="2.4" fill="none" stroke-linejoin="round"/>';
+ if(pts.length<80) for(const [t,v] of pts)svg+='<circle cx="'+x(t)+'" cy="'+y(v)+'" r="3.5" fill="'+color+'"/>';
+ }else svg='<text x="250" y="90" text-anchor="middle">En attente du premier résultat</text>';
+ const el=document.createElement('article');
+ el.innerHTML='<div class="row"><h2>'+title+'</h2><span style="color:'+color+'">'+fmt(value,unit)+'</span></div><svg viewBox="0 0 500 174">'+svg+'</svg><div class="hint">'+caption+'</div>';
+ const plot=el.querySelector('svg');
+ plot.onpointermove=e=>{
+ if(!pts.length)return;
+ const rect=plot.getBoundingClientRect(),t=((e.clientX-rect.left)*500/rect.width-72)*end/412;
+ const p=pts.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
+ const tip=$('tip');tip.hidden=false;tip.textContent='Mise à jour '+p[0]+' · '+fmt(p[1],unit);
+ tip.style.left=Math.max(5,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+10))+'px';tip.style.top=e.clientY-39+'px';
+ };
+ plot.onpointerleave=()=>$('tip').hidden=true;
+ $('charts').append(el);
+}
+function display(){
+ const s=state,h=s.history,r=h.at(-1),ev=h.filter(r=>r.eval).at(-1),n=r?.update||0;
+ $('run').textContent=s.run+'  /  '+s.scenario;
+ $('config').textContent=s.learners+' agents contrôlés sur '+s.population+' · '+s.device.toUpperCase()+' · '+decimal(r?.total||0,0)+' décisions d’entraînement';
+ $('progress').textContent=n+' / '+s.goal+' mises à jour';
+ $('status').textContent=s.status;
+ $('bar').style.width=Math.min(100,n*100/s.goal)+'%';
+ $('cards').innerHTML='';
+ const kpis=[['Survie à J'+s.eval_days,fmt(ev?.eval.survival,'%'),green],['Temps critique',fmt(ev?.eval.critical,'%'),orange],['Retour moyen',fmt(ev?.eval.reward,''),blue],['Décisions / seconde',decimal(r?.speed,0),purple]];
+ kpis.forEach(([label,v,color],i)=>$('cards').innerHTML+='<article><small>'+label+'</small><b style="color:'+color+'">'+v+'</b><small>'+(i===3?'Dernier lot':ev?'Évaluation '+ev.update:'En attente')+'</small></article>');
+ $('note').textContent=tab==='eval'?s.maps+(s.maps===1?' carte fixe':' cartes fixes')+' · '+s.eval_days+(s.eval_days===1?' jour':' jours')+' · Le point 0 correspond au modèle initial.':tab==='train'?'Collecte sur '+(s.train_days||1)+' jour(s) par carte, avec une nouvelle carte à chaque mise à jour.':'Diagnostics de l’optimisation. Vérifier les progrès sur les cartes d’évaluation.';
+ $('charts').replaceChildren();$('tip').hidden=true;
+ const items=tab==='ppo'?internals:common;
+ const rows=h.filter(r=>r[tab]);
+ items.forEach(item=>chart(item,rows));
+ if(tab!=='ppo' && rows.some(r=>r[tab].waste!=null))physiology.forEach(item=>chart(item,rows));
+ if(tab==='train')chart(['speed','Décisions par seconde','',blue,'Collecte et optimisation, hors évaluation.'],rows);
+ $('footer').textContent='Dernière écriture le '+new Date(s.updated).toLocaleString('fr-FR')+' · Actualisation locale toutes les 4 s · Survoler les courbes pour lire les valeurs.';
+}
+function render(data){
+ const id=[data.updated,data.status,data.history.length].join();
+ if(cache===id)return;
+ cache=id;state=data;display();
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(!state)return;
+ tab=b.dataset.tab;
+ document.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));display();
+});
+function load(){
+ const s=document.createElement('script');s.src='metrics.js?t='+Date.now();s.onload=()=>s.remove();
+ s.onerror=()=>{s.remove();$('status').textContent='Journal indisponible'};document.body.append(s);
+}
+load();setInterval(load,4000);
+</script>
+</html>

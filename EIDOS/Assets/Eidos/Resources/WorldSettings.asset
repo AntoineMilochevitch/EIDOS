@@ -47,7 +47,7 @@ MonoBehaviour:
     reach: 1.55
     calorie: 0.00106
     effortEnergy: 0.00052
-    hydration: 0.00102
+    hydration: 0.00165
     sweat: 0.00046
     tiredness: 0.00156
     exertion: 0.00032
@@ -65,6 +65,26 @@ MonoBehaviour:
     walkSpeed: 2.1
     runSpeed: 4.6
     qualifyingSleep: 10
+    energyComfort: 0.68
+    waterComfort: 0.7
+    restComfort: 0.65
+    drinkPortion: 0.45
+    digestionRate: 0.011
+    nauseaSeconds: 65
+    wastePenalty: 0.12
+    failedAttemptCost: 0.001
+    sleepLatency: 5
+    lightSeconds: 20
+    wakeSeconds: 9
+    debtSeconds: 850
+    debtRestSeconds: 220
+    sleepCeiling: 0.86
+    wakeRest: 0.98
+    lowDebt: 0.12
+    lightRecovery: 0.23
+    dryWarning: 90
+    dryDuration: 150
+    dryThirst: 1.35
     drink: 1.5
     gather: 1.5
     eat: 2
@@ -83,8 +103,8 @@ MonoBehaviour:
     sip: 0.55
     livingPerSecond: 0.001
     deathPenalty: 2
-    drinkBelow: 0.61
-    eatBelow: 0.68
+    drinkBelow: 0.53
+    eatBelow: 0.57
     sleepBelow: 0.2
   profiles:
   - scenario: 0

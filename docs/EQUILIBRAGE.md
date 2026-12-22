@@ -1,4 +1,6 @@
-# Équilibrage du monde EIDOS
+# Équilibrage initial du monde EIDOS
+
+> Mesures historiques réalisées avant la refonte du sommeil, de l'alimentation et des phases sèches. Les nouvelles mesures se trouvent dans [Survie](SURVIE.md).
 
 ## Comment lire les essais
 

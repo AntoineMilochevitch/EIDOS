@@ -61,17 +61,20 @@ namespace Eidos
             Text(x,17,sim.connected && selected<sim.controlled ? "PYTHON    /    LLAPI" : "OBSERVATOIRE    /    AUTO",14,Mint);
             Text(x,61,$"Individu {p.id:000}",23,Color.white);
             Text(x,94,$"{p.age:F1} j    ·    {Regions[(int)W.Region(p.pos)]}    ·    "+
-                (p.alive ? Verbs[(int)p.action] : Causes[(int)p.death]),14,Soft);
+                (!p.alive ? Causes[(int)p.death] : p.deep ? "Profond" : p.sleeping ? "Léger" : p.Resting ? "Endorm." : Verbs[(int)p.action]),14,Soft);
             Box(new Rect(x,121,216,3),new Color32(47,72,76,255));
             Box(new Rect(x,121,216*p.Progress,3),Amber);
             tab=GUI.Toolbar(new Rect(x,136,216,28),tab,Tabs);
             if(tab==0)
             {
-                Meter(x,180,"Santé",p.health,Mint); Meter(x,216,"Énergie",p.energy,Amber);
-                Meter(x,252,"Hydratation",p.water,Sky); Meter(x,288,"Repos",p.rest,Mint);
-                Meter(x,324,"Endurance",p.stamina,Mint); Meter(x,360,"Stress",p.stress,Coral);
-                Meter(x,396,"Douleur",p.painLevel,Coral);
-                Text(x,436,p.illness>0 ? $"Malade    {p.illness:F0} s" : $"Force  {p.strength*p.Fitness:P0}    Repas  {p.meals}",14,Soft);
+                Meter(x,172,"Santé",p.health,Mint); Meter(x,203,"Énergie",p.energy,Amber);
+                Meter(x,234,"Hydratation",p.water,Sky); Meter(x,265,"Repos",p.rest,Mint);
+                Meter(x,296,"Endurance",p.stamina,Mint); Meter(x,327,"Dette de sommeil",p.sleepDebt,Coral);
+                Text(x,358,$"Stress {p.stress:P0}    Douleur {p.painLevel:P0}",13,Soft);
+                Text(x,380,$"Digestion {p.digesting:P0}    Nausée {p.nausea:P0}",13,Soft);
+                Text(x,402,$"Repas {p.meals}    Boissons {p.drinks}",13,Soft);
+                Text(x,424,$"Gaspillage {p.wasted:F1}    Réveil {p.inertia:P0}",13,Soft);
+                Text(x,446,(p.illness>0 ? "Malade   " : "")+(W.Dry ? "Sécheresse" : W.Dryness>0 ? "Le sol s’assèche" : $"Sommeils  {p.sleepBouts}"),13,W.Dryness>0 ? Amber : Mint);
             }
             else if(tab==1 && p.alive)
             {
