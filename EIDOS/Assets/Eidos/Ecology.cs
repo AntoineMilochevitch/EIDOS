@@ -4,168 +4,165 @@ namespace Eidos
 {
     public partial class World
     {
-        public struct View
-        {
-            public Vector2 water, fruit, shelter, danger, other;
-            public Patch bush;
-            public Camp camp;
-            public Person friend;
-            public float range;
-        }
-        public View Observe(Person p)
-        {
-            int radius=Mathf.RoundToInt((6+8*Light)*(.7f+.3f*p.rest));
-            View v=new() { range=radius, water=NearestLand(p.pos,Land.Water,radius) };
-            float f=radius*radius,c=f,b=f,n=f;
-            foreach(var q in berries)
-            {
-                if(q.fruit==0) continue;
-                var d=q.pos-p.pos;
-                if(d.sqrMagnitude<f) { f=d.sqrMagnitude; v.fruit=d; v.bush=q; }
-            }
-            foreach(var q in camps)
-            {
-                var d=q.pos-p.pos;
-                if(d.sqrMagnitude<c) { c=d.sqrMagnitude; v.shelter=d; v.camp=q; }
-            }
-            foreach(var q in beasts)
-            {
-                var d=q.pos-p.pos;
-                if(d.sqrMagnitude<b) { b=d.sqrMagnitude; v.danger=d; }
-            }
-            foreach(var q in people)
-            {
-                if(q==p || !q.alive) continue;
-                var d=q.pos-p.pos;
-                if(d.sqrMagnitude<n) { n=d.sqrMagnitude; v.other=d; v.friend=q; }
-            }
-            return v;
-        }
-        // Demonstration only. The Python connection bypasses this controller.
-        public Intent Demo(Person p,View v)
-        {
-            if(v.danger!=Vector2.zero && v.danger.magnitude<4+4*p.fear)
-                return new Intent(-v.danger.normalized,Verb.Run);
-            if(p.sleeping && p.rest<.98f && p.water>.15f && p.energy>.15f) return new Intent(default,Verb.Sleep);
-            if(p.water<.77f && v.water!=Vector2.zero)
-                return v.water.magnitude<1.6f ? new Intent(default,Verb.Drink) : new Intent(v.water);
-            if(p.food>0 && p.energy<.7f) return new Intent(default,Verb.Eat);
-            if(p.rest<.18f || (Light<.4f && p.rest<.72f))
-                return v.camp!=null && v.shelter.magnitude>1.5f ? new Intent(v.shelter) : new Intent(default,Verb.Sleep);
-            if(p.food<2 && v.bush!=null && p.water>.2f)
-                return v.fruit.magnitude<1.5f ? new Intent(default,Verb.Gather) : new Intent(v.fruit);
-            if(Random01()<.015f || Solid(At(p.pos+p.heading*.5f)))
-            {
-                float a=Random01()*Mathf.PI*2;
-                p.heading=new(Mathf.Cos(a),Mathf.Sin(a));
-            }
-            return new Intent(p.heading);
-        }
-        void Hunt()
-        {
-            foreach(var b in beasts)
-            {
-                b.cooldown-=Dt;
-                float best=Light<.4f ? 100 : 49;
-                Person prey=null;
-                foreach(var p in people)
-                {
-                    if(!p.alive || (p.pos-b.home).sqrMagnitude>225) continue;
-                    float dist=(p.pos-b.pos).sqrMagnitude;
-                    if(dist<best) { best=dist; prey=p; }
-                }
-                float a=tick*.018f+b.home.x;
-                Vector2 target=prey!=null ? prey.pos : b.home+new Vector2(Mathf.Sin(a),Mathf.Cos(a))*4;
-                b.pos=Move(b.pos,Vector2.ClampMagnitude(target-b.pos,1)*Dt*(prey==null ? 1 : 2.45f));
-                if(prey==null || best>1.5f || b.cooldown>0) continue;
-                prey.health-=.14f; prey.injured=5; prey.sleeping=false; b.cooldown=2;
-            }
-        }
         public void Step(Intent[] actions,View[] views)
         {
-            foreach(var bush in berries)
-                if(bush.fruit<4 && (bush.refill+=Dt)>=90) { bush.fruit++; bush.refill=0; }
-            // Rotate priority when several agents contend for one item.
+            if(tick%DayTicks==0) foreach(var p in people) p.slept=false;
+            if(tick%10==0) EnvironmentSecond();
             for(int j=0;j<people.Count;j++)
             {
                 int i=(tick+j)%people.Count;
-                Person p=people[i];
+                var p=people[i];
                 if(!p.alive) continue;
-                UpdateBody(p,actions[i],views[i]);
+                float drive=p.Drive;
+                float effort=Act(p,actions[i],views[i]);
+                Metabolism(p,views[i],effort);
+                p.dopamine=Mathf.Max(p.dopamine*.96f,Mathf.Clamp01((drive-p.Drive)*5));
             }
             Hunt();
-            foreach(var p in people)
-            {
-                if(!p.alive || (p.health>0 && p.age<p.lifespan)) continue;
-                p.health=0; p.alive=false; p.sleeping=false; living--;
-            }
             tick++;
         }
-        void UpdateBody(Person p,Intent a,View v)
+        void Kill(Person p,Cause cause)
         {
-            float before=p.Drive;
+            if(!p.alive) return;
+            Interrupt(p); p.health=0; p.alive=false; p.death=cause; p.diedAt=tick+1; living--;
+        }
+        void Metabolism(Person p,View v,float effort)
+        {
             p.age+=1f/DayTicks;
+            if(p.age>=p.lifespan) {Kill(p,Cause.Age); return;}
             p.injured=Mathf.Max(0,p.injured-Dt);
-            p.action=a.verb;
-            bool safe=v.camp!=null && v.shelter.magnitude<2;
-            p.sleeping=a.verb==Verb.Sleep && p.injured<=0;
-            bool run=a.verb==Verb.Run && p.stamina>.05f;
-            float effort=a.move.magnitude*(run ? 2.6f : 1);
-            if(p.sleeping) effort=0;
-            else p.pos=Move(p.pos,a.move*(Dt*(run ? 4.6f : 2.1f)*p.speed*p.Fitness*(.55f+.45f*p.rest)));
-            switch(a.verb)
-            {
-                case Verb.Drink:
-                    if(v.water!=Vector2.zero && v.water.magnitude<=1.65f) p.water=1;
-                    break;
-                case Verb.Gather:
-                    if(v.bush!=null && v.fruit.magnitude<=1.5f && v.bush.fruit>0 && p.food<4)
-                    { p.food++; v.bush.fruit--; }
-                    break;
-                case Verb.Eat:
-                    if(p.food>0 && p.energy<.99f) { p.food--; p.energy=Mathf.Min(1,p.energy+.35f); }
-                    break;
-                case Verb.Store:
-                    if(safe && p.food>0) { v.camp.stock++; p.food--; }
-                    break;
-                case Verb.Take:
-                    if(safe && v.camp.stock>0 && p.food<4) { v.camp.stock--; p.food++; }
-                    break;
-                case Verb.Share:
-                    if(v.friend!=null && v.other.magnitude<2 && p.food>0 && v.friend.food<4)
-                    { p.food--; v.friend.food++; }
-                    break;
-                case Verb.Cut:
-                    Vector2 tree=NearestLand(p.pos,Land.Forest,2);
-                    if(tree!=Vector2.zero && p.stamina>.25f && p.wood<5)
-                    {
-                        Vector2 t=p.pos+tree;
-                        cells[(int)t.x+Size*(int)t.y]=Land.Grass;
-                        p.wood++; p.stamina-=.2f/(.85f+p.strength*.3f); revision++;
-                    }
-                    break;
-                case Verb.Build:
-                    if(p.wood>=3 && !safe && At(p.pos)==Land.Grass) { p.wood-=3; AddCamp(p.pos); }
-                    break;
-            }
-            p.sleepTime=p.sleeping ? p.sleepTime+Dt : 0;
-            if(p.sleepTime>=10) p.slept=true;
-            p.energy=Mathf.Clamp01(p.energy-Dt*p.metabolism*(.0011f+.0008f*effort));
-            p.water=Mathf.Clamp01(p.water-Dt*(.0015f+.0009f*effort));
-            p.rest=Mathf.Clamp01(p.rest+Dt*(p.sleeping ? (safe ? .008f : .005f)*p.Fitness : -.00145f-.0003f*effort));
-            p.stamina=Mathf.Clamp01(p.stamina+Dt*(run ? -.125f : .07f*p.energy*p.water*p.rest));
-            float danger=v.danger==Vector2.zero ? 0 : Mathf.Clamp01(1-v.danger.magnitude/v.range);
-            p.safety=1-danger;
-            p.stress=Mathf.Lerp(p.stress,Mathf.Clamp01(danger*p.fear+p.injured*.15f*p.pain+
+            p.painLevel=Mathf.Max(0,p.painLevel-Dt*(p.sleeping ? .012f : .002f));
+            var terrain=Region(p.pos);
+            bool sick=p.illness>0;
+            float cold=(1-Light)*(terrain==Biome.Highlands ? .45f : .1f);
+            float hazard=v.seesPredator ? 1-v.danger.magnitude/v.range : v.sound!=default ? .42f : 0;
+            p.safety=1-hazard;
+            p.stress=Mathf.Lerp(p.stress,Mathf.Clamp01(hazard*p.fear+p.painLevel*p.pain+
                 .5f*(1-Mathf.Min(p.water,p.energy))),.08f);
-            float risk=(1-p.rest)*(1-p.stamina)+(1-p.water)*.15f;
-            if(p.illness<=0 && Random01()<Dt*risk*.0015f) p.illness=100;
-            p.illness=Mathf.Max(0,p.illness-Dt*(p.sleeping ? 2 : 1));
-            p.recovery=p.sleeping && p.energy>.25f && p.water>.25f ? .002f*p.Fitness : 0;
-            p.health=Mathf.Clamp01(p.health+Dt*(p.recovery-(p.water<=0 ? .022f : 0)
-                -(p.energy<=0 ? .012f : 0)-(p.illness>0 ? .001f : 0)));
-            // Positive relief proxy until a learned value estimate is available.
-            p.dopamine=Mathf.Max(p.dopamine*.96f,Mathf.Clamp01((before-p.Drive)*5));
+            p.energy=Mathf.Clamp01(p.energy-Dt*p.metabolism*(rules.calorie*(1+cold+(sick ? .32f : 0))+rules.effortEnergy*effort));
+            p.water=Mathf.Clamp01(p.water-Dt*(rules.hydration+rules.sweat*effort)*profile.thirst*
+                (weather==Weather.Heat ? 1.32f : 1)*(sick ? 1.15f : 1));
+            Camp refuge=p.sleeping ? Nearby(p) : null;
+            bool warm=refuge!=null && refuge.fire>0;
+            if(p.sleeping)
+            {
+                float rate=refuge==null ? rules.outdoorRest : rules.indoorRest*(refuge.bed ? 1.25f : 1);
+                p.rest=Mathf.Min(1,p.rest+rate*Dt*p.Fitness*(1-.38f*p.stress)*(warm ? 1.15f : 1));
+            }
+            else p.rest=Mathf.Max(0,p.rest-Dt*(rules.tiredness+rules.exertion*effort)*(1+.45f*(1-p.water)));
+            float regen=rules.recovery*(.2f+.8f*p.energy*p.water*p.rest);
+            p.stamina=Mathf.Clamp01(p.stamina+Dt*(p.action==Verb.Run ? -rules.sprintCost :
+                effort>1.5f ? -.013f : regen));
+            float risk=(1-p.rest)*(1-p.stamina)+.12f*(1-p.water)+p.painLevel*.6f+(terrain==Biome.Marsh ? .45f : 0);
+            if(!sick && Random01()<Dt*risk*rules.infectionRisk) p.illness=rules.sicknessSeconds;
+            p.illness=Mathf.Max(0,p.illness-Dt*(p.sleeping ? (warm ? 3 : 2) : 1));
+            p.recovery=p.sleeping && p.energy>.25f && p.water>.25f ? rules.healing*p.Fitness*(warm ? 1.3f : 1) : 0;
+            float loss=(p.water<=0 ? rules.dehydrationDamage : 0)+(p.energy<=0 ? rules.hungerDamage : 0)
+                +(sick ? rules.sicknessDamage : 0);
+            p.health=Mathf.Clamp01(p.health+Dt*(p.recovery-loss));
+            if(p.health<=0) Kill(p,p.water<=0 ? Cause.Thirst : p.energy<=0 ? Cause.Hunger : Cause.Disease);
+            if(p.water<.15f || p.energy<.15f || p.health<.25f || p.rest<.1f) p.criticalTicks++;
+            if(v.seesWater) p.waterSightings++;
+            if(p.Inventory==0) p.spoilage=0;
+            else if((p.spoilage+=Dt*(weather==Weather.Heat ? 1.6f : 1))>=rules.spoilSeconds)
+            { if(p.fish>0) p.fish--; else p.food--; p.spoilage=0; spoiled++; }
+        }
+        void EnvironmentSecond()
+        {
+            if(tick%Mathf.Max(10,Mathf.RoundToInt(rules.weatherSeconds)*10)==0)
+            {
+                float roll=Random01();
+                weather=roll<profile.rain ? Weather.Rain : roll<profile.rain+profile.heat ? Weather.Heat : Weather.Clear;
+            }
+            float growth=profile.growth*(weather==Weather.Heat ? .48f : weather==Weather.Rain ? 1.65f : 1);
+            fishStock=Mathf.Min(profile.fishCapacity,fishStock+profile.fishPerSecond*growth);
+            foreach(var bush in berries)
+            {
+                if(bush.fruit>=rules.fruitLimit) continue;
+                bush.refill+=growth*(Region(bush.pos)==Biome.Woodland ? 1.3f : 1);
+                if(bush.refill>=rules.fruitSeconds) {bush.fruit++; bush.refill=0;}
+            }
+            foreach(var c in camps)
+            {
+                c.fire=Mathf.Max(0,c.fire-1);
+                if(c.stock==0) c.decay=0;
+                else if(++c.decay>=rules.spoilSeconds*(c.chest ? 4 : 1)) {c.stock--;c.decay=0;spoiled++;}
+            }
+            for(int i=stumps.Count-1;i>=0;i--)
+            {
+                var s=stumps[i]; s.remaining-=growth;
+                if(s.remaining>0) continue;
+                if(cells[s.cell]!=Land.Grass) {stumps.RemoveAt(i);continue;}
+                bool occupied=false;
+                foreach(var p in people) if(p.alive && (int)p.pos.x+Size*(int)p.pos.y==s.cell) occupied=true;
+                foreach(var b in beasts) if((int)b.pos.x+Size*(int)b.pos.y==s.cell) occupied=true;
+                foreach(var g in grazers) if((int)g.pos.x+Size*(int)g.pos.y==s.cell) occupied=true;
+                if(!occupied) {cells[s.cell]=Land.Forest;stumps.RemoveAt(i);}
+            }
+            foreach(var g in grazers)
+            {
+                if(g.respawn>0) { if(--g.respawn<=0) g.pos=Free(); continue; }
+                g.fed--;
+                if(Random01()<.18f || Solid(At(g.pos+g.heading))) g.heading=Direction();
+                if(g.fed<=0)
+                {
+                    Patch target=null; float dist=36;
+                    foreach(var q in berries)
+                    {
+                        float sq=(q.pos-g.pos).sqrMagnitude;
+                        if(q.fruit>0 && sq<dist) {target=q;dist=sq;}
+                    }
+                    if(target!=null)
+                    {
+                        if(dist<1.6f && Clear(g.pos,target.pos)) {target.fruit--;g.fed=rules.grazingInterval;grazed++;}
+                        else if(Clear(g.pos,target.pos)) g.heading=(target.pos-g.pos).normalized;
+                    }
+                }
+                foreach(var b in beasts) if((b.pos-g.pos).sqrMagnitude<16) g.heading=(g.pos-b.pos).normalized;
+            }
+        }
+        void Hunt()
+        {
+            foreach(var g in grazers) if(g.respawn<=0) g.pos=Move(g.pos,g.heading*(Dt*1.35f));
+            foreach(var b in beasts)
+            {
+                b.cooldown-=Dt;
+                if(b.rest>0) {b.rest-=Dt; continue;}
+                b.hunger=Mathf.Min(1,b.hunger+Dt*.007f);
+                float best=Light<.4f ? rules.nightHuntRange : rules.dayHuntRange;
+                best*=best;
+                Person prey=null; Grazer animal=null;
+                float zone=rules.territory*rules.territory;
+                if(b.hunger>.38f)
+                {
+                    foreach(var g in grazers)
+                    {
+                        float d=(g.pos-b.pos).sqrMagnitude;
+                        if(g.respawn<=0 && d<best && (g.pos-b.home).sqrMagnitude<zone && Clear(b.pos,g.pos))
+                        {best=d;animal=g;}
+                    }
+                    foreach(var p in people)
+                    {
+                        if(!p.alive || (p.pos-b.home).sqrMagnitude>zone) continue;
+                        float d=(p.pos-b.pos).sqrMagnitude;
+                        if(d<best && Clear(b.pos,p.pos))
+                        {
+                            var camp=Nearby(p);
+                            if(camp!=null && (camp.fire>0 || camp.cave)) continue;
+                            best=d; prey=p; animal=null;
+                        }
+                    }
+                }
+                float a=tick*.018f+b.home.x;
+                Vector2 target=prey!=null ? prey.pos : animal!=null ? animal.pos : b.home+new Vector2(Mathf.Sin(a),Mathf.Cos(a))*4;
+                b.pos=Move(b.pos,Vector2.ClampMagnitude(target-b.pos,1)*Dt*(prey==null && animal==null ? 1 : rules.huntSpeed));
+                if(best>1.5f || b.cooldown>0) continue;
+                if(animal!=null) { animal.respawn=rules.animalRespawn;kills++; b.hunger=0;b.rest=rules.predatorRest; }
+                if(prey==null) continue;
+                Interrupt(prey); prey.health-=rules.bite; prey.injured=5;
+                prey.painLevel=Mathf.Min(1,prey.painLevel+.32f); b.cooldown=rules.attackDelay;
+                if(prey.health<=0) {Kill(prey,Cause.Attack); b.hunger=0; b.rest=rules.predatorRest;}
+            }
         }
     }
 }

@@ -11,13 +11,21 @@ namespace Eidos
         public Intent[] actions;
         public World.View[] views;
         public bool connected, paused;
-        public int rate=1, count=100, seed=42;
+        public int rate=1, count=100, seed=42, controlled;
+        public WorldSettings settings;
+        public Scenario scenario;
+        public static string Option(string name,string fallback)
+        {
+            var args=Environment.GetCommandLineArgs();
+            int i=Array.IndexOf(args,name);
+            return i>=0 && i+1<args.Length ? args[i+1] : fallback;
+        }
         public string status="";
         public EidosAgent[] agents;
         float[] drive;
         float accumulator;
         bool[] terminal;
-        public static string SavePath => Path.Combine(Application.persistentDataPath,"eidos-demo-v1.json");
+        public static string SavePath => Path.Combine(Application.persistentDataPath,"eidos-demo-v2.json");
         public static int Argument(string name,int fallback)
         {
             string[] args=Environment.GetCommandLineArgs();
@@ -32,17 +40,35 @@ namespace Eidos
         }
         void Start()
         {
-            count=Mathf.Clamp(Argument("--population",100),1,World.Capacity);
-            seed=Argument("--seed",42);
+            settings=Instantiate(Resources.Load<WorldSettings>("WorldSettings"));
+            settings.Validate();
+            string report=Option("--balance","");
+            if(report!="")
+            {
+                enabled=false;
+                try
+                {
+                    Debug.Log(Bench.Run(settings,report,Argument("--seeds",settings.seedCount),
+                        Argument("--days",settings.days),Argument("--seed",settings.firstSeed),Option("--scenario","all")));
+                    Application.Quit(0);
+                }
+                catch(Exception ex) {Debug.LogException(ex);Application.Quit(2);}
+                return;
+            }
+            scenario=Enum.Parse<Scenario>(Option("--scenario",settings.activeScenario.ToString()),true);
+            seed=Argument("--seed",settings.seed);
             connected=Array.IndexOf(Environment.GetCommandLineArgs(),"--llapi")>=0;
+            int preset=settings.Get(scenario).populationOverride;
+            count=Mathf.Clamp(Argument("--population",preset>0 ? preset : connected ? settings.learners : settings.population),1,World.Capacity);
+            controlled=connected ? Mathf.Clamp(Argument("--learners",settings.learners),1,Math.Min(16,count)) : 0;
             ResetWorld();
             if(connected)
             {
                 var academy=Academy.Instance;
                 academy.AutomaticSteppingEnabled=false;
                 if(!academy.IsCommunicatorOn) { Debug.LogError("LLAPI indisponible"); Application.Quit(2); return; }
-                agents=new EidosAgent[count];
-                for(int i=0;i<count;i++) agents[i]=EidosAgent.Create(this,i);
+                agents=new EidosAgent[controlled];
+                for(int i=0;i<controlled;i++) agents[i]=EidosAgent.Create(this,i);
                 academy.OnEnvironmentReset+=ResetWorld;
                 Application.runInBackground=true;
                 QualitySettings.vSyncCount=0;
@@ -57,10 +83,23 @@ namespace Eidos
         }
         public void ResetWorld()
         {
-            world=new World(seed,count);
+            world=new World(seed,count,settings.rules,settings.Get(scenario));
             actions=new Intent[count]; views=new World.View[count]; drive=new float[count]; terminal=new bool[count];
-            accumulator=0;
+            accumulator=0; orderSlot=-1;
             Sense();
+        }
+        public void Refresh()
+        {
+            world.InvalidatePositions();
+            Sense();
+        }
+        int orderSlot=-1;
+        Verb order;
+        public void Order(int index,Verb verb)
+        {
+            if(connected) return;
+            orderSlot=index; order=verb;
+            status=paused ? "En attente de reprise" : "Ordre transmis";
         }
         void Sense()
         {
@@ -79,7 +118,7 @@ namespace Eidos
             var saved=JsonUtility.FromJson<World>(File.ReadAllText(SavePath));
             if(saved.cells.Length!=World.Size*World.Size || saved.people.Count==0) return;
             count=saved.people.Count; seed=saved.seed;
-            ResetWorld(); world=saved; Sense(); status="Monde restauré";
+            scenario=saved.profile.scenario; ResetWorld(); world=saved; Sense(); status="Monde restauré";
         }
         void Update()
         {
@@ -97,7 +136,7 @@ namespace Eidos
         {
             if(connected)
             {
-                for(int i=0;i<count;i++) if(world.people[i].alive) agents[i].RequestDecision();
+                for(int i=0;i<controlled;i++) if(world.people[i].alive) agents[i].RequestDecision();
                 Academy.Instance.EnvironmentStep();
             }
             for(int i=0;i<count;i++)
@@ -105,27 +144,35 @@ namespace Eidos
                 var p=world.people[i];
                 if(!p.alive) continue;
                 drive[i]=p.Drive;
-                if(!connected) actions[i]=world.Demo(p,views[i]);
+                if(i==orderSlot)
+                {
+                    actions[i]=new Intent(default,order);
+                    world.interventions.Add($"{world.tick}|Action|{p.id}|{order}");
+                    status="Ordre exécuté";
+                }
+                else if(i>=controlled) actions[i]=world.Demo(p,views[i]);
             }
+            orderSlot=-1;
             world.Step(actions,views);
             Sense();
             if(connected)
             {
-                for(int i=0;i<count;i++)
+                int active=0;
+                for(int i=0;i<controlled;i++)
                 {
                     if(terminal[i]) continue;
                     Person p=world.people[i];
-                    agents[i].SetReward(drive[i]-p.Drive+(p.alive ? .0001f : -2f));
+                    if(p.alive) active++;
+                    agents[i].SetReward(drive[i]-p.Drive+(p.alive ? World.Dt*world.rules.livingPerSecond : -world.rules.deathPenalty));
                     if(!p.alive)
                     {
                         views[i]=world.Observe(p);
                         agents[i].EndEpisode(); terminal[i]=true;
                     }
                 }
-                if(world.living==0) { seed++; ResetWorld(); }
+                if(active==0) { seed++; ResetWorld(); }
             }
-            if(world.tick%World.DayTicks==0)
-                foreach(var p in world.people) p.slept=false;
+
         }
     }
 }

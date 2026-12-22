@@ -6,7 +6,7 @@ Le projet poursuit trois objectifs conjointement. Il doit donner à voir une soc
 
 ### Monde et temps
 
-Le monde mesure 128 × 128 unités avec des positions continues. La population initiale comprend 100 jeunes adultes. La cible expérimentale va jusqu'à 500 agents. Une graine reproduit le terrain et les conditions initiales. L'horloge avance par pas de 0,1 seconde simulée. Un cycle de 600 secondes comprend 30 secondes d'aube, 360 de jour, 30 de crépuscule et 180 de nuit. Les actions de sommeil sont libres à toute heure. Les dangers et le rayon de perception varient avec la lumière.
+Le monde mesure 128 × 128 unités avec des positions continues. La population initiale comprend 100 jeunes adultes. La cible expérimentale va jusqu'à 500 agents. Le pont contrôle simultanément 16 individus au maximum. Les autres habitants utilisent une heuristique locale. Une graine reproduit le terrain et les conditions initiales. L'horloge avance par pas de 0,1 seconde simulée. Dans le profil Normal, un cycle de 600 secondes comprend 30 secondes d'aube, 360 de jour, 30 de crépuscule et 180 de nuit. Les actions de sommeil sont libres à toute heure. Les dangers et le rayon de perception varient avec la lumière.
 
 Les ressources se régénèrent et les individus peuvent se les disputer, les transporter, les partager et les stocker. Les arbres se transforment en bois, puis en abris. Étendre ensuite l'artisanat sans prescrire les métiers. Les interventions humaines sont enregistrées et doivent être exclues des comparaisons contrôlées. L'utilisateur doit pouvoir ralentir une simulation active ou ouvrir une seconde instance sur les derniers poids publiés.
 
@@ -14,7 +14,7 @@ Les ressources se régénèrent et les individus peuvent se les disputer, les tr
 
 L'énergie, l'hydratation, l'intégrité, le repos, l'endurance et la sécurité interagissent. Les déficits affectent la récupération, la mobilité, la vulnérabilité et le risque de maladie. Les constantes actuelles sont des paramètres expérimentaux, sans calibration clinique. Les traits de base influencent les capacités et les motivations. La force et la récupération déclinent avec l'âge. Différencier ultérieurement un tempérament héritable et des préférences acquises.
 
-La cible biologique initiale est de 60 à 100 jours simulés. Le prototype tire une limite individuelle dans cette plage. L'objectif ultérieur est un risque de mortalité progressif. Les naissances viendront après la survie, en commençant par des familles prédéfinies. Étapes proposées en jours simulés :
+La cible biologique initiale est de 60 à 100 jours simulés. Le prototype tire une limite individuelle dans cette plage. L'objectif ultérieur est un risque de mortalité progressif. Les naissances viendront après la survie, en commençant par des familles prédéfinies. Le tableau indique les stades envisagés en jours simulés.
 
 | Âge | Stade |
 |---|---|
@@ -49,4 +49,4 @@ Après la survie, introduire l'affect observable à quatre dimensions et le mono
 5. Introduire les familles, la transmission et les relations. Mesurer les effets individuels du soin et de l'imitation.
 6. Ajouter les deux canaux externes, l'économie et les lignées.
 
-Les seuils quantitatifs de réussite seront fixés après mesure des références et avant l'évaluation finale.
+Les [repères provisoires et les mesures de survie](EQUILIBRAGE.md) concernent la référence heuristique. Fixer les critères de réussite des politiques avant l'évaluation finale.

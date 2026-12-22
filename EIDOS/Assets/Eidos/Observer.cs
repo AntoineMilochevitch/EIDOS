@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace Eidos
 {
-    public sealed class Observer : MonoBehaviour
+    public sealed partial class Observer : MonoBehaviour
     {
         Simulation sim;
         World W => sim.world;
@@ -14,9 +14,8 @@ namespace Eidos
         Vector2 center;
         Texture2D ground,town,dungeon;
         GUIStyle label;
-        bool capture;
+        bool capture, follow;
         static readonly string[] Tools={"Inspecter","Fruits","Prédateur","Déplacer","Refuge"};
-        static readonly string[] Verbs={"Marche","Course","Cueillette","Repas","Boisson","Sommeil","Dépôt","Retrait","Partage","Coupe","Construction"};
         static readonly Color Ink=new Color32(14,32,36,250), Mint=new Color32(139,236,190,255), Soft=new Color32(175,200,198,255);
         float Scale => Mathf.Max(.65f,Mathf.Min(Screen.width/1250f,Screen.height/750f));
         float Panel => 255*Scale;
@@ -31,6 +30,8 @@ namespace Eidos
             {
                 Application.runInBackground=true;
                 sim.rate=16;
+                follow=true;
+                tab=1;
                 StartCoroutine(Preview());
             }
             town=Resources.Load<Texture2D>("Art/kenney_tiny-town");
@@ -54,6 +55,11 @@ namespace Eidos
                 Land land=W.At(x,y);
                 float hue=Mathf.PerlinNoise(x*.095f+20,y*.095f);
                 Color grass=Color.Lerp(new Color32(85,158,105,255),new Color32(173,200,103,255),hue);
+                grass=W.Region(new Vector2(x,y)) switch {
+                    Biome.Woodland => Color.Lerp(grass,new Color32(54,130,89,255),.54f),
+                    Biome.Highlands => Color.Lerp(grass,new Color32(182,166,135,255),.65f),
+                    Biome.Marsh => Color.Lerp(grass,new Color32(68,139,145,255),.68f),
+                    Biome.Cave => new Color32(117,106,100,255), _ => grass };
                 Color c=land switch {
                     Land.Water => Color.Lerp(new Color32(46,125,170,255),new Color32(61,168,184,255),hue),
                     Land.Bridge => new Color32(163,102,64,255),
@@ -90,14 +96,16 @@ namespace Eidos
             if(k!=null)
             {
                 if(k.spaceKey.wasPressedThisFrame && !sim.connected) sim.paused=!sim.paused;
-                if(k.fKey.isPressed) center=W.people[selected].pos;
+                if(k.vKey.wasPressedThisFrame) tab=tab==1 ? 0 : 1;
+                if(k.fKey.wasPressedThisFrame) follow=!follow;
             }
+            if(follow) center=W.people[selected].pos;
             if(m==null) return;
             Vector2 mouse=m.position.ReadValue(); mouse.y=Screen.height-mouse.y;
             if(mouse.x>=Screen.width-Panel || mouse.y<60*Scale) return;
             float scroll=m.scroll.ReadValue().y;
             if(scroll!=0) zoom=Mathf.Clamp(zoom*(scroll>0 ? .85f : 1.18f),5,75);
-            if(m.rightButton.isPressed) center-=m.delta.ReadValue()/Unit;
+            if(m.rightButton.isPressed) { follow=false; center-=m.delta.ReadValue()/Unit; }
             center.x=Mathf.Clamp(center.x,0,128); center.y=Mathf.Clamp(center.y,0,128);
             if(!m.leftButton.wasPressedThisFrame) return;
             Vector2 pos=center+Vector2.Scale(mouse-Origin,new Vector2(1,-1))/Unit;
@@ -111,8 +119,9 @@ namespace Eidos
             {
                 if(mode==1) W.AddFood(pos);
                 if(mode==2) W.AddBeast(pos);
-                if(mode==3) W.people[selected].pos=pos;
+                if(mode==3) { W.Interrupt(W.people[selected]); W.people[selected].pos=pos; }
                 if(mode==4) W.AddCamp(pos);
+                sim.Refresh();
                 W.interventions.Add(FormattableString.Invariant($"{W.tick}|{mode}|{selected+1}|{pos.x:R}|{pos.y:R}"));
                 sim.status="Interventions   "+W.interventions.Count;
             }
@@ -155,10 +164,22 @@ namespace Eidos
             }
             foreach(var c in W.camps)
             {
-                Tile(town,72,c.pos,.87f,3,2);
-                Tile(town,52,c.pos+Vector2.up*1.73f,.87f,3,2);
+                if(c.cave)
+                {
+                    Tile(dungeon,102,c.pos,2);
+                    var a=ToScreen(c.pos);
+                    Box(new Rect(a.x-.38f*Unit,a.y,.76f*Unit,.63f*Unit),Ink);
+                }
+                else
+                {
+                    Tile(town,72,c.pos,.87f,3,2);
+                    Tile(town,52,c.pos+Vector2.up*1.73f,.87f,3,2);
+                }
+                if(c.fire>0) Marker(c.pos+Vector2.right,new Color32(255,154,43,255),.38f);
             }
             foreach(var f in W.berries) { Tile(town,5,f.pos,.9f); if(f.fruit>0) Tile(town,29,f.pos,.76f); }
+            foreach(var g in W.grazers)
+                if(g.respawn<=0) Rabbit(g.pos);
             foreach(var b in W.beasts) Tile(dungeon,110,b.pos,1.25f);
             foreach(var p in W.people)
             {
@@ -172,6 +193,7 @@ namespace Eidos
                 if(p.sleeping) Text(ToScreen(p.pos).x,ToScreen(p.pos).y-Unit*1.3f,"zz",14,Color.white);
             }
             Box(new Rect(0,0,Screen.width,Screen.height),new Color(.025f,.075f,.23f,.58f*(1-W.Light)));
+            if(tab==1 && W.people[selected].alive) DrawSenses(W.people[selected],sim.views[selected]);
         }
         void Text(float x,float y,string value,int size,Color c)
         {
@@ -194,7 +216,7 @@ namespace Eidos
             Box(new Rect(0,0,x,56),Ink); Box(new Rect(x,0,255,Screen.height/s),Ink);
             Text(18,12,"E I D O S",22,Mint);
             int minutes=(300+W.tick%World.DayTicks*1440/World.DayTicks)%1440;
-            Text(155,15,$"JOUR {W.Day:00}     {minutes/60:00}:{minutes%60:00}     •     {W.living} vivants     •     {W.beasts.Count} prédateurs",16,Color.white);
+            Text(155,15,$"JOUR {W.Day:00}     {minutes/60:00}:{minutes%60:00}     •     {W.living} vivants     •     {Climate[(int)W.weather]}     •     {W.profile.scenario}",16,Color.white);
             if(!sim.connected)
             {
                 if(GUI.Button(new Rect(x-333,12,80,31),sim.paused ? "Reprendre" : "Pause")) sim.paused=!sim.paused;
@@ -208,24 +230,7 @@ namespace Eidos
             }
             x+=19;
             Person p=W.people[selected];
-            Text(x,17,sim.connected ? "PYTHON   /   LLAPI" : "OBSERVATOIRE    •    DÉMO",14,Mint);
-            Text(x,64,$"Individu {p.id:000}",23,Color.white);
-            Text(x,103,$"{p.age:F1} jours    /    "+(!p.alive ? "Décédé" : Verbs[(int)p.action]),15,Soft);
-            Meter(x,150,"Santé",p.health,Mint); Meter(x,189,"Énergie",p.energy,new Color32(255,195,103,255));
-            Meter(x,228,"Hydratation",p.water,new Color32(104,197,245,255)); Meter(x,267,"Repos",p.rest,Mint);
-            Meter(x,306,"Endurance",p.stamina,Mint); Meter(x,345,"Stress",p.stress,new Color32(254,131,112,255));
-            Text(x,393,$"Fruits  {p.food}/4     Bois  {p.wood}/5",15,Color.white);
-            Text(x,423,p.illness>0 ? "Malade" : $"Force  {p.strength*p.Fitness:P0}    Curiosité  {p.curiosity:P0}",14,Soft);
-            if(!sim.connected)
-            {
-                Text(x,471,"INTERVENTIONS",13,Mint);
-                mode=GUI.SelectionGrid(new Rect(x,498,216,89),mode,Tools,2);
-                if(GUI.Button(new Rect(x,603,105,30),"Sauvegarder")) sim.Save();
-                if(GUI.Button(new Rect(x+110,603,106,30),"Charger")) {sim.Load();selected=Math.Min(selected,sim.count-1);}
-                Text(x,641,sim.status,13,Soft);
-            }
-            Text(x,677,"Clic droit · déplacer la vue",13,Soft);
-            Text(x,697,"Molette · zoom     F · suivre",13,Soft);
+            Details(x,p,sim.views[selected]);
             GUI.matrix=Matrix4x4.identity;
         }
     }
