@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIDOS · Analyse de profils03 à J30</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141b;color:#eff7fa;font:16px/1.53 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 22px 65px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-.04em;margin:12px 0 19px}
+h2{font-size:21px;letter-spacing:-.02em}p{color:#c0d0da}small,footer{font-size:13px;color:#a6bac7}
+header,.row,.cards,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{color:#7de3c2;font-size:14px;letter-spacing:.08em}section,.card{background:#121f29;border:1px solid #293d49;border-radius:16px;padding:22px;margin-top:18px}
+.card{flex:1;min-width:145px;margin-top:8px}strong{color:#7de3c2}b{color:#edf6fb}.card b{display:block;font-size:27px}
+button{color:#c0d4df;border:1px solid #3e5867;background:transparent;padding:7px 12px;border-radius:18px;font:inherit;font-size:14px;cursor:pointer;margin:0 3px 6px 0}
+button[aria-pressed=true]{color:#10202a;background:#7de3c2;border-color:#7de3c2}
+svg{display:block;width:100%;margin:12px 0}svg text{fill:#abc4cd;font:13px system-ui}svg .num{fill:#fff;font-weight:600}
+.key{justify-content:flex-start;gap:20px;font-size:14px;margin:6px 0}.key span:before{content:'●';color:var(--c);padding-right:7px}
+.chart{overflow-x:auto}.chart svg{min-width:600px}footer{margin-top:20px}li{margin:9px 0}ul{padding-left:22px}#labels{color:#eef8fc}
+@media(max-width:600px){main{padding:20px 10px}.card,section{padding:14px}.cards{gap:6px}}
+</style></head>
+<body><main>
+<header><b>EIDOS &nbsp; / &nbsp; PROFILS03</b><span>SCÉNARIO NORMAL · GRAINE 42</span></header>
+<h1>Que reste-t-il du vécu après 30 jours ?</h1>
+<p>Les neuf survivants gardent des différences de tolérance à la frustration. Quand on modifie uniquement leurs traits, leur décision la plus probable change rarement. La politique de survie de départ est restée gelée.</p>
+<div class="cards"><div class="card"><small>Survie à J30</small><b>9 / 16</b><small>Dernier décès à J22</small></div>
+<div class="card"><small>Décisions observées</small><b>189 160</b><small>Un seul monde persistant</small></div>
+<div class="card"><small>Adaptations LeWM retenues</small><b>529 / 660</b><small>Validation locale au sommeil</small></div></div>
+<section><div class="row"><h2>Qui va mieux au fil du temps ?</h2><div id="metrics"></div></div>
+<div class="key"><span style="--c:#f6b575">Groupe vivant pendant la journée</span><span style="--c:#7de3c2">Les mêmes 9 survivants</span></div>
+<div class="chart" id="timeline"></div><p id="labels"></p>
+<small>Moyennes pondérées par le temps vécu. La ligne des survivants suit les mêmes personnes depuis J1. Le nombre d'agents encore vivants est mesuré en fin de journée.</small></section>
+<section><h2>Changement par rapport au tempérament initial</h2><div id="traits"></div>
+<div class="key"><span style="--c:#f6b575">J5</span><span style="--c:#7de3c2">J30</span></div>
+<div class="chart" id="shift"></div><p id="summary"></p>
+<small>Échelle commune en points de pourcentage. Une hausse n'est pas nécessairement souhaitable. Les quatre tendances évoluent par des règles de consolidation programmées.</small></section>
+<section><h2>Les décisions changent-elles ?</h2>
+<p>Pour chacun des neuf survivants, 6 000 situations de veille sans tâche en cours ont été rejouées sur les mêmes observations et la même mémoire GRU. Seules les quatre entrées de tempérament ont été remplacées, d'abord par les valeurs initiales puis par celles de J30.</p>
+<p><strong>29 changements de verbe dominant sur 54 000 comparaisons</strong> (0,054 %). La distance moyenne de variation totale entre distributions est de 0,00053. Ce test isole l'effet immédiat des traits. Il exclut leurs effets indirects sur le corps, l'humeur et les décisions futures.</p>
+<p>Les 24 colonnes supplémentaires de l'acteur ont des poids nuls. La peur et l'exploration modulent tout de même la dispersion des choix. La confiance et la frustration n'ont pas de voie directe apprise vers les verbes.</p></section>
+<section><h2>Ce qu'il faut vérifier ensuite</h2><ul>
+<li>Comparer les mêmes agents avec et sans leurs souvenirs, sur plusieurs cartes, en mesurant évitement, partage et persévérance après un échec.</li>
+<li>Tester une adaptation limitée de la politique aux émotions, avec une politique gelée en témoin. Surveiller la soif et la faim, responsables de six des sept décès.</li>
+<li>Ajouter un contrôle sur des souvenirs antérieurs. Sur 47 984 fenêtres de six cartes de référence, l'erreur normalisée pondérée de LeWM augmente de 0,596 à 0,603 après adaptation, avec une dégradation sur chacune des six cartes.</li>
+<li>Garder le détecteur de peur en observation. Sur les 3 683 fenêtres signalées, 9 sont confirmées. Les 94 fenêtres positives observées se concentrent sur les cinq premiers jours et peuvent se chevaucher.</li></ul></section>
+<footer>Archive locale de profils03 · J1 à J30 · LeWM actif et GRU gelée · Mesures issues des journaux, de la sauvegarde et des cartes 138000 à 138005. Les résultats d'une seule population ne permettent pas d'attribuer un effet causal à la mémoire.</footer></main>
+<script>
+const days=[[15,-0.30068,-0.23771,0.26722,0.23296],[15,-0.34959,-0.21353,0.30144,0.24162],[13,-0.42965,-0.40173,0.33043,0.29898],[13,-0.37414,-0.29332,0.30386,0.27453],[12,-0.39838,-0.28081,0.31828,0.26064],[11,-0.43656,-0.46184,0.31997,0.33122],[11,-0.41101,-0.40885,0.31861,0.3176],[11,-0.43815,-0.38017,0.31322,0.29745],[11,-0.433,-0.40193,0.32567,0.31103],[10,-0.32595,-0.35605,0.29596,0.30414],[10,-0.36651,-0.38336,0.30169,0.30785],[10,-0.33575,-0.33853,0.28329,0.28333],[10,-0.4093,-0.43486,0.31766,0.32547],[10,-0.33894,-0.34168,0.29708,0.29729],[10,-0.25661,-0.2511,0.26515,0.26361],[10,-0.33655,-0.33194,0.28317,0.28101],[10,-0.34595,-0.30288,0.29161,0.27466],[10,-0.40811,-0.38704,0.32092,0.31186],[10,-0.36918,-0.35887,0.30614,0.30313],[10,-0.38309,-0.3542,0.29558,0.28445],[10,-0.36528,-0.31213,0.30577,0.28269],[9,-0.32017,-0.29918,0.29116,0.2778],[9,-0.38119,-0.38119,0.30111,0.30111],[9,-0.28804,-0.28804,0.27018,0.27018],[9,-0.27235,-0.27235,0.26879,0.26879],[9,-0.25008,-0.25008,0.25148,0.25148],[9,-0.30958,-0.30958,0.27573,0.27573],[9,-0.34171,-0.34171,0.28649,0.28649],[9,-0.30238,-0.30238,0.26618,0.26618],[9,-0.30763,-0.30763,0.27472,0.27472]],people=[[3,[3.2175,-0.3252,-2.8837,2.6009],[1.3421,-1.002,-1.3789,3.8729]],[4,[1.2923,0.8991,0.8266,1.2354],[0.4924,0.1142,1.0303,5.6088]],[6,[0,0.6304,-5.1171,6.1875],[0,-0.1471,-3.2471,1.3282]],[8,[0,-0.1635,-3.9951,0],[0,0.498,-3.0904,3.8807]],[10,[0,0.3411,4.9444,0],[0,0.2868,0.736,0]],[11,[0,-0.05,-4.2313,2.0191],[0,0.2846,-5.0245,3.4104]],[13,[2.1118,0.0867,3.3307,2.1199],[0.7576,-0.2359,5.4003,0.2469]],[15,[2.9825,-0.488,-2.6958,4.5222],[1.2822,0.2561,-3.3056,5.1179]],[16,[0.8151,-0.4785,5.6308,0.3611],[0.3044,0.3625,0.7124,1.9557]]];
+const $=id=>document.getElementById(id), A='#f6b575', B='#7de3c2', grid='#304651';
+const fmt=(x,n=1)=>x.toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const label=(x,y,t,a='middle',c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" text-anchor="'+a+'">'+t+'</text>';
+const line=(x,y,X,Y,c=grid,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const svg=(h,body)=>'<svg viewBox="0 0 920 '+h+'">'+body+'</svg>';
+function choose(id,options,initial,draw){
+ options.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;
+ b.onclick=()=>{for(const other of $(id).children)other.setAttribute('aria-pressed',other===b);draw(i)};$(id).append(b)});
+ $(id).children[initial].click()
+}
+choose('metrics',['Valence','Stress'],0,m=>{
+ const x=i=>65+825*i/29;
+ const v=days.map(d=>d.slice(1+m*2,3+m*2));
+ const lo=m ? .18:-.48,hi=m ? .38:-.18,y=t=>16+168*(hi-t)/(hi-lo);
+ const f=t=>m?fmt(t*100)+' %':fmt(t,3);
+ let h='';for(let i=0;i<=4;i++){const t=lo+(hi-lo)*i/4;h+=line(65,y(t),890,y(t))+label(59,y(t)+4,f(t),'end')}
+ for(let j=0;j<2;j++){const c=j?B:A;v.forEach((r,i)=>{if(i)h+=line(x(i-1),y(v[i-1][j]),x(i),y(r[j]),c,2.4);h+=dot(x(i),y(r[j]),c,3)})}
+ days.forEach(([n],i)=>{h+=line(x(i),261,x(i),261-n*2.7,'#406071',12);if(!i||(i+1)%5===0)h+=label(x(i),281,'J'+(i+1))+label(x(i),255-n*2.7,n)});
+ $('timeline').innerHTML=svg(288,h+label(0,238,'En vie','start'));
+ $('labels').textContent=m?'Le stress du groupe baisse de 30,3 % à 27,1 % entre J1–5 et J26–30. Chez les mêmes neuf personnes, il passe de 26,2 % à 27,1 %.':'La valence du groupe passe de −0,368 à −0,302 entre J1–5 et J26–30. Chez les mêmes neuf personnes, elle passe de −0,285 à −0,302.';
+});
+choose('traits',['Vigilance','Exploration','Tolérance à la frustration','Sociabilité'],2,k=>{
+ const x=v=>450+v*34;
+ let h='';for(let t=-10;t<=10;t+=2)h+=line(x(t),22,x(t),299,t===0?'#99b6be':grid)+label(x(t),14,t);
+ people.forEach(([id,first,last],i)=>{let y=39+i*30,a=first[k],b=last[k];
+ h+=label(8,y+5,'#'+id,'start','num')+line(x(a),y-3,x(b),y+3,'#78929f',2)+dot(x(a),y-3,A)+dot(x(b),y+3,B,5)+label(910,y+5,(b>0?'+':'')+fmt(b,2)+' pts','end','num')});
+ $('shift').innerHTML=svg(305,h);
+ $('summary').textContent=['À J30, la hausse maximale atteint 1,34 point. Les montées de peur ont été rares après J5.','Chez six survivants sur neuf, le changement de curiosité a changé de signe entre J5 et J30. Les écarts finaux restent très faibles.','Les neuf survivants gardent le même sens de variation à J5 et J30. Certains s’inversent entre les deux relevés. À J30, les agents 13 et 11 ont évolué de +5,40 et −5,02 points.','Huit survivants sur neuf sont devenus plus sociables, le neuvième est resté stable. La dispersion du groupe diminue légèrement.'][k];
+});
+</script></body></html>

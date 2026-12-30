@@ -18,17 +18,24 @@ button{color:#a6bbc4;background:none;border:0;border-bottom:3px solid transparen
 button.on{color:#79e7bf;border-color:#79e7bf}button:hover{color:white}
 svg{display:block;width:100%;overflow:visible;margin:12px 0 6px}svg text{font:12px system-ui;fill:#9db5bf}
 footer{padding:18px 0}#note{margin:4px 0 16px}#tip{position:fixed;pointer-events:none;background:#eef8fc;color:#10242e;padding:7px 10px;border-radius:5px;font-size:13px}
+nav{flex-wrap:wrap}
+#profiles{overflow:auto;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+td,th{padding:9px 13px;border-bottom:1px solid #283942;text-align:right}
+th{color:#9db5bf;font-weight:500}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+tr.active{background:#193a3b}td button{padding:3px 5px;color:#99eed7;text-decoration:underline}
+td span{display:inline-block;width:52px;font-size:12px}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}#charts{grid-template-columns:1fr}}
 @media(max-width:490px){main{padding:16px 10px}article{padding:12px}b{font-size:23px}button{font-size:13px}}
 </style>
 <main>
-<header><div><strong>EIDOS</strong> &nbsp; / &nbsp; PPO partagé</div><span id="status">Lecture du journal…</span></header>
+<header><div id="brand"><strong>EIDOS</strong> &nbsp; / &nbsp; PPO partagé</div><span id="status">Lecture du journal…</span></header>
 <div class="row"><div><h1 id="run">Entraînement</h1><small id="config"></small></div><div id="progress"></div></div>
 <div class="track"><div id="bar"></div></div>
 <div id="cards" class="cards"></div>
-<nav><button class="on" data-tab="eval">Évaluation</button><button data-tab="train">Entraînement</button><button data-tab="ppo">Santé de PPO</button></nav>
+<nav><button class="on" data-tab="eval">Évaluation</button><button data-tab="train">Entraînement</button><button data-tab="profiles" hidden>Profils</button><button data-tab="choices" hidden>Décisions</button><button data-tab="sleep" hidden>Sommeil</button><button data-tab="risk" hidden>Menaces</button><button data-tab="predict" hidden>Anticipation</button><button data-tab="food" hidden>Imagination</button><button data-tab="ppo">Santé de PPO</button></nav>
 <div class="hint" id="note"></div>
-<div id="charts"></div>
+<div id="profiles" hidden></div><div id="charts"></div>
 <footer id="footer"></footer>
 </main><div hidden id="tip"></div>
 <script>
@@ -54,6 +61,119 @@ const physiology=[
  ['deep','Sommeil profond','%',blue,'Part du temps vécu en sommeil profond.'],
  ['debt','Dette de sommeil moyenne','%',orange,'Une dette persistante pénalise la récupération physique.']
 ];
+const population=[
+ ['living','Population vivante','',green,'Tous les habitants, y compris les agents à heuristique.'],
+ ['cohort','Places contrôlées','',blue,'Individus confiés à la GRU en début de journée.'],
+ ['survival','Survie du groupe sur la journée','%',green,'Part du groupe encore en vie le soir, avant réaffectation.']
+];
+const emotions=[
+ ['valence','Valence','',green,'De −1 à +1, selon les besoins et le contexte social.'],
+ ['activation','Activation','%',orange,'Mobilisation associée aux besoins et aux réactions affectives.'],
+ ['stress','Stress','%',orange,'Participe à la qualité de récupération.'],
+ ['seeking','Exploration','%',green,'Motivation modulée par la curiosité et la sécurité.'],
+ ['alarm','Peur','%',orange,'Danger perçu et trace locale des menaces passées.'],
+ ['anger','Frustration','%',purple,'Réaction aux obstacles et aux tentatives infructueuses.'],
+ ['care','Soin','%',blue,'Réponse à la détresse visible, modulée par le lien.'],
+ ['separation','Séparation','%',purple,'Absence prolongée du voisin familier.'],
+ ['play','Jeu','%',green,'Disponibilité sociale en sécurité.'],
+ ['desire','Désir','%',orange,'Motivation potentielle de l’adulte, inhibée par le stress.'],
+ ['openness','Ouverture','%',blue,'Signal non verbal visible à portée.'],
+ ['hostility','Défense','%',orange,'Signal combinant frustration et peur.']
+];
+const decisions=[
+ ['emotion_tv','Influence des émotions','%',green,'Distance moyenne entre les probabilités des verbes avec et sans adaptation, à observation identique.'],
+ ['emotion_changes','Action dominante différente','%',blue,'Part des décisions admissibles où le verbe le plus probable change avant le tirage aléatoire.'],
+ ['private_tv','Part individuelle du choix','%',purple,'Distance moyenne entre la politique complète et la même politique sans les poids privés.'],
+ ['emotion_choices','Décisions admissibles','',green,'Décisions avec signal affectif actif hors sommeil, tâche et urgence physiologique.'],
+ ['emotion_trials','Adaptations tentées','',blue,'Entrées en sommeil profond avec assez de décisions de veille pour apprendre et contrôler.'],
+ ['emotion_updates','Adaptations retenues','',green,'Propositions améliorant le critère local sur les expériences réservées du dormeur.'],
+ ['critical','Temps en état critique','%',orange,'À comparer à la politique de survie seule sur plusieurs cartes.']
+];
+const riskMetrics=[
+ ['bites','Morsures','',orange,'Cumul dans le monde, depuis le début de la simulation.'],
+ ['attack_deaths','Décès par attaque','',orange,'Cumul des attaques mortelles, toutes vies confondues.'],
+ ['bites_asleep','Morsures pendant le sommeil','',purple,'Cumul des morsures reçues alors que la victime dormait.'],
+ ['thirst_deaths','Décès par soif','',blue,'Total cumulé. Surveiller le coût des détours et des efforts.'],
+ ['hunger_critical','Faim critique','%',orange,'Part des secondes vécues avec moins de 15 % d’énergie.'],
+ ['thirst_critical','Soif critique','%',blue,'Part des secondes vécues avec moins de 15 % d’eau.'],
+ ['threat_seconds','Exposition en veille','',blue,'Secondes cumulées des agents contrôlés ayant perçu une direction de menace dans la journée.'],
+ ['threat_samples','Expériences analysées','',green,'Transitions avec perception de menace étudiées pendant le sommeil profond du jour.'],
+ ['threat_updates','Consolidations motrices','',purple,'Entrées en sommeil profond avec au moins une expérience de menace exploitable.'],
+ ['threat_direction','Direction apprise','',green,'Coefficient signé avant modulation. Une valeur négative favorise un mouvement qui éloigne de la source perçue.'],
+ ['threat_move','Tendance à se déplacer','',green,'Ajustement des scores de marche et de course en présence de danger.'],
+ ['threat_run','Tendance à courir','',purple,'Ajustement supplémentaire du score de course. Une valeur négative réduit sa probabilité.']
+];
+const sleepMetrics=[
+ ['mood','Humeur en fin de journée','',green,'Moyenne des habitants vivants. Le signal de fond revient vers zéro pendant le sommeil.'],
+ ['sleep_change','Écart après consolidation','%',blue,'Variation moyenne des probabilités sur les mêmes décisions réservées, avant et après chaque mise à jour acceptée.'],
+ ['policy_replayed','Décisions rejouées','',purple,'Exemples anciens ajoutés aux expériences récentes du dormeur.'],
+ ['world_replayed','Prévisions rejouées','',purple,'Fenêtres anciennes de cinq secondes rejouées pendant la consolidation de LeWM.'],
+ ['policy_rejected','Refus pour les choix','',orange,'Propositions écartées par le contrôle physiologique ou le contrôle des expériences anciennes.'],
+ ['world_rejected','Refus pour LeWM','',orange,'Propositions écartées sur le lot historique du dormeur, y compris les erreurs sur l’eau.'],
+ ['thirst_critical','Temps en soif critique','%',blue,'Hydratation sous 15 % pendant les secondes vécues du groupe contrôlé.'],
+ ['thirst_deaths','Décès par soif','',orange,'Total cumulé dans le monde, y compris les habitants autonomes.'],
+ ['hunger_critical','Temps en faim critique','%',green,'Énergie sous 15 % pendant les secondes vécues du groupe contrôlé.'],
+ ['deep','Sommeil profond','%',blue,'Part du temps vécu en sommeil profond.']
+];
+const foodForecasts=[
+ ['route_trials','Recherches évaluées','',blue,'Déplacements avec un besoin non satisfait et une fenêtre observée de six secondes au maximum.'],
+ ['route_found','Ressources aperçues','',green,'Recherches suivies de la perception de la ressource visée. Une découverte ne garantit pas sa consommation.'],
+ ['route_updates','Apprentissages de navigation','',purple,'Entrées en sommeil profond avec des expériences de recherche à consolider.'],
+ ['route_recalled','Rappels de ressources','',blue,'Décisions de recherche avec souvenir personnel d’une source ou d’un lieu de cueillette.'],
+ ['route_toward','Vers une ressource connue','',green,'Mouvements demandés dans la direction du souvenir. Les obstacles peuvent limiter le déplacement réel.'],
+ ['plan_alert','Menace perçue','',orange,'Décisions du planificateur avec un prédateur visible ou un signal sonore.'],
+ ['plan_recall','Souvenir sans alerte','',purple,'Décisions près d’un lieu associé au danger, sans signal actuel. Un passage peut compter plusieurs fois.'],
+ ['plan_reassured','Après un retour sans incident','',green,'Parmi les rappels sans alerte, décisions avec une expérience rassurante consolidée en sommeil profond.'],
+ ['plan_return','Mouvement vers le lieu','',blue,'Parmi les rappels sans alerte, commandes de mouvement orientées vers le lieu. Le déplacement réel dépend du terrain.'],
+ ['coping_attempts','Agir malgré la peur','',blue,'Tentatives de cueillir, manger ou boire avec une peur d’au moins 25 %. Ce seuil sert uniquement au suivi.'],
+ ['coping_successes','Besoins satisfaits sous peur','',green,'Tentatives ayant abouti à un gain de nourriture, de satiété ou d’eau sans blessure. Comptées au jour du résultat.'],
+ ['coping_failures','Tentatives infructueuses','',orange,'Gestes sous peur sans gain observé ou interrompus par une blessure. Les issues non observées sont exclues.'],
+ ['coping_reconsidered','Interruptions réévaluées','',blue,'Intentions de courir ou d’annuler pendant un geste de cueillette, de repas ou de boisson.'],
+ ['coping_continued','Poursuites proposées','',green,'Cas où le modèle a préféré poursuivre un geste en cours. En mode actif, le choix est exécuté.'],
+ ['coping_strength','Expérience consolidée','%',purple,'Moyenne des associations les plus fortes en valeur absolue chez les survivants. Inclut les expériences positives et négatives.'],
+ ['coping_updates','Consolidations individuelles','',blue,'Entrées en sommeil profond avec de nouvelles observations à intégrer.'],
+ ['imagination_cases','Situations étudiées','',blue,'Décisions pour lesquelles les besoins et les perceptions locales déclenchent une comparaison.'],
+ ['imagination_changes','Changements proposés','',green,'Écarts au geste initial de la GRU. En mode actif, le premier geste du plan est exécuté.'],
+ ['plan_escape','Réactions à une menace','',orange,'Changements proposés face à un signal local de danger. Une tentative de fuite peut échouer.'],
+ ['plan_hydration','Choix favorisant l’eau','',blue,'Substitutions proposées avec une meilleure probabilité de récupérer de l’eau sous cinq secondes.'],
+ ['drink_started','Prises de boisson commencées','',green,'Demandes de boire suivies d’une action en cours à la seconde suivante. Le geste peut encore être interrompu.'],
+ ['drink_rejected','Tentatives sans démarrage','',orange,'Demandes de boire sans activité à la seconde suivante, sur les transitions vérifiables de la même vie.'],
+ ['plan_bite_forecast','Risque de morsure à 5 s','%',orange,'Probabilité moyenne d’au moins une morsure pour les gestes proposés dans les situations étudiées.'],
+ ['plan_water_forecast','Score d’hydratation à 5 s','%',blue,'Prévision de gain d’eau pour les gestes proposés, pondérée par la probabilité de démarrage quand elle est disponible.'],
+ ['plan_protected','Priorité à la soif','',purple,'Situations sans menace immédiate avec moins de 32 % d’eau et un indice local de boisson.'],
+ ['imagination_checked','Prévisions vérifiables','',blue,'Situations suivies pendant cinq secondes dans la même vie et la même journée.'],
+ ['imagination_margin','Gain estimé','',purple,'Écart moyen de score anticipé quand le planificateur propose un changement.'],
+ ['plan_different','Désaccords avec la phase 9.1','',blue,'Choix différents du modèle alimentaire seul, y compris les refus par prudence.'],
+ ['plan_caution','Priorité à la réaction immédiate','',orange,'Décisions hors des conditions de recherche alimentaire où le geste initial est conservé.'],
+ ...[['alarm','Peur',orange],['pain','Douleur',orange],['relief','Soulagement',green],['valence','Valence',purple]].map(([key,title,color])=>
+   ['plan_'+key,title+' · variation prévue à 5 s','',color,'Variation moyenne imaginée entre maintenant et la fin du plan retenu. La suite peut changer à chaque seconde.']),
+ ['plan_spread','Dispersion des scores','',blue,'Écart-type des scores entre les prédicteurs du plan retenu, en moyenne.'],
+ ['plan_risk','Exposition anticipée','%',orange,'Moyenne des pics de probabilité de percevoir une menace sur les cinq étapes du plan retenu.'],
+ ...[['reach','Cueillette à portée'],['stock_gain','Hausse du stock'],['meal','Repas'],['contact','Collision']].flatMap(([key,title])=>[
+   ['food_pred_'+key,title+' · prévision','%',blue,'Probabilité moyenne prévue pour l’action réellement exécutée.'],
+   ['food_true_'+key,title+' · observation','%',green,key==='contact'?'Contact à la seconde suivante.':'Fréquence observée au cours des cinq secondes suivantes.']
+ ])
+];
+const forecasts=[
+ ['skill_valence','Valence à 5 s · gain relatif','',green,'1 = parfait, 0 = état inchangé, valeur négative = moins bon.'],
+ ['mae_valence','Erreur absolue de valence','',blue,'Écart moyen entre valence prédite et observée après cinq secondes.'],
+ ['mae_alarm','Erreur absolue de peur','prec',orange,'Sur une journée calme, une petite erreur peut suffire à dégrader fortement le gain relatif.'],
+ ['skill_care','Soin à 5 s · gain relatif','',purple,'La détresse sociale peut être rare. Une courbe absente indique une variation insuffisante.'],
+ ['skill_seeking','Exploration à 5 s · gain relatif','',green,'Comparaison avec le maintien du niveau actuel.'],
+ ['skill_anger','Frustration à 5 s · gain relatif','',orange,'Comparaison avec le maintien du niveau actuel.'],
+ ['anticipation','Variation de valence attendue','',blue,'Signal signé après filtrage des petites variations.'],
+ ['apprehension','Appréhension','',orange,'Hausse anticipée de peur, de douleur ou baisse de santé.'],
+ ['concern','Sollicitude anticipée','',purple,'Hausse de soin attendue après filtrage.'],
+ ['mismatch','Surprise affective','',blue,'Écart absolu filtré entre l’attente passée et la valence vécue.'],
+ ['precision','Précision des alertes de peur','%',purple,'Part des alertes suivies d’une hausse de peur de 0,15 ou plus. Détecteur en observation seule.'],
+ ['recall','Montées de peur détectées','%',orange,'Part des hausses de 0,15 ou plus détectées depuis une peur inférieure à 0,10.'],
+ ['alerts','Alertes émises','',orange,'Décisions avec alerte sur les cinq secondes suivantes, plusieurs alertes possibles par événement.'],
+ ['hits','Alertes confirmées','',green,'Alertes dont la hausse annoncée est observée cinq secondes plus tard.'],
+ ['consolidations','Consolidations tentées','',blue,'Entrées en sommeil profond avec assez de souvenirs de veille.'],
+ ['adapted','Adaptations retenues','',green,'Poids conservés après amélioration sur les souvenirs réservés du dormeur.'],
+ ['skill_alarm','Peur à 5 s · gain relatif','',orange,'Le rapport devient instable si la peur varie très peu. Lire aussi l’erreur absolue et les montées détectées.'],
+ ['forecasts','Prévisions vérifiables','',green,'Cibles à cinq secondes sur une même vie dans la journée.']
+];
 const internals=[
  ['kl','Divergence KL approchée','prec',green,'Une hausse persistante signale des mises à jour trop fortes.'],
  ['clip_fraction','Ratios hors intervalle','%',orange,'Fréquence de dépassement des bornes du ratio PPO.'],
@@ -69,6 +189,9 @@ function chart([key,title,unit,color,caption],rows){
  for(const [,v] of pts){low=Math.min(low,v);high=Math.max(high,v)}
  const pad=(high-low)*.12||Math.max(Math.abs(high)*.05,.001);
  low-=pad;high+=pad;
+ if(tab==='risk' && ['bites','bites_asleep','attack_deaths','thirst_deaths','threat_samples','threat_updates','threat_seconds'].includes(key)){
+   low=0;high=Math.max(2,2*Math.ceil(pts.reduce((max,p)=>Math.max(max,p[1]),0)/2));
+ }
  if(unit==='%'){low=Math.max(0,low);high=Math.min(1,high)}
  const end=Math.max(1,state.history.at(-1)?.update||0), x=t=>72+412*t/end, y=v=>15+125*(high-v)/(high-low);
  let svg='';
@@ -77,7 +200,7 @@ function chart([key,title,unit,color,caption],rows){
  const v=low+(high-low)*f;
  svg+='<line x1="72" x2="484" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#30414b"/><text x="64" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,unit)+'</text>';
  }
- svg+='<text x="72" y="164">0</text><text x="278" y="164" text-anchor="middle">Mise à jour</text><text x="484" y="164" text-anchor="end">'+end+'</text>';
+ svg+='<text x="72" y="164">0</text><text x="278" y="164" text-anchor="middle">'+(state.persistent?'Jour':'Mise à jour')+'</text><text x="484" y="164" text-anchor="end">'+end+'</text>';
  const line=pts.map(([t,v])=>x(t)+','+y(v)).join(' ');
  svg+='<polyline points="'+line+'" stroke="'+color+'" stroke-width="2.4" fill="none" stroke-linejoin="round"/>';
  if(pts.length<80) for(const [t,v] of pts)svg+='<circle cx="'+x(t)+'" cy="'+y(v)+'" r="3.5" fill="'+color+'"/>';
@@ -89,24 +212,98 @@ function chart([key,title,unit,color,caption],rows){
  if(!pts.length)return;
  const rect=plot.getBoundingClientRect(),t=((e.clientX-rect.left)*500/rect.width-72)*end/412;
  const p=pts.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
- const tip=$('tip');tip.hidden=false;tip.textContent='Mise à jour '+p[0]+' · '+fmt(p[1],unit);
+ const tip=$('tip');tip.hidden=false;tip.textContent=(state.persistent?'Jour ':'Mise à jour ')+p[0]+' · '+fmt(p[1],unit);
  tip.style.left=Math.max(5,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+10))+'px';tip.style.top=e.clientY-39+'px';
  };
  plot.onpointerleave=()=>$('tip').hidden=true;
  $('charts').append(el);
 }
+let selectedPerson;
+function showProfiles(history){
+ const box=$('profiles'), people=new Map(), living=history.at(-1)?.profiles||[];
+ const axes=['Vigilance','Exploration','Tolérance à la frustration','Sociabilité'];
+ const events=['Menace','Soulagement','Besoin satisfait','Échec','Réussite','Présence calme','Aide reçue'];
+ for(const row of history) for(const p of row.profiles||[]) people.set(p.id,p);
+ $('note').textContent='Dernier profil de chaque agent contrôlé. Variation en points depuis le début de la vie simulée. Sélectionnez un individu pour suivre son évolution sous le tableau.';
+ if(!people.size){box.textContent='En attente du premier jour.';return}
+ if(!people.has(selectedPerson)) selectedPerson=(living.find(p=>p.alive)||people.values().next().value).id;
+ const list=[...people.values()].sort((a,b)=>b.alive-a.alive||a.id-b.id);
+ const cells=list.map(p=>{
+    const values=p.traits.map((v,i)=>{
+       const d=Math.round((v-p.base[i])*1000)/10 || 0;
+       return '<td>'+fmt(v,'%')+' <span style="color:'+(d>0?green:d<0?orange:blue)+'">'+(d>0?'+':'')+decimal(d,1)+'</span></td>';
+    }).join('');
+    const event=p.event?'J'+(1+Math.floor(p.event[1]/6000))+' · '+events[p.event[0]]+(p.event[2]?' #'+p.event[2]:''):'—';
+    return '<tr class="'+(p.id===selectedPerson?'active':'')+'"><td><button data-person="'+p.id+'">#'+p.id+'</button>'+(p.alive?'':' †')+'</td>'+values+'<td>'+p.memories+'</td><td>'+p.sleeps+'</td><td>'+event+'</td></tr>';
+ }).join('');
+ box.innerHTML='<table><thead><tr><th>Agent</th><th>Vigilance</th><th>Exploration</th><th>Tolérance</th><th>Sociabilité</th><th>Souvenirs</th><th>Consolidations</th><th>Dernier souvenir</th></tr></thead><tbody>'+cells+'</tbody></table>';
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{selectedPerson=Number(b.dataset.person);display()});
+ const p=people.get(selectedPerson);
+ const series=history.flatMap(r=>{
+   const entry=r.profiles?.find(v=>v.id===p.id);
+   return entry?[{update:r.update,profiles:entry.traits.concat(entry.affects||[],entry.mood)}]:[];
+ });
+ if(series[0].update===1) series.unshift({update:0,profiles:p.base});
+ axes.forEach((name,i)=>chart([i,'#'+p.id+' · '+name,'%',[orange,green,purple,blue][i],
+     'Trait initial '+fmt(p.base[i],'%')+' · Dernier relevé à J'+series.at(-1).update+(p.alive?'':' · Décédé')],series));
+ if(p.mood!=null)chart([10,'#'+p.id+' · Humeur','',green,'État de fond au dernier instant de chaque journée vécue.'],series);
+ if(p.affects) ['Peur','Exploration ressentie','Frustration','Confiance','Valence','Stress'].forEach((name,i)=>
+   chart([i+4,'#'+p.id+' · '+name,i===4?'':'%',i===4?blue:purple,'État moyen pendant les secondes vécues de chaque journée.'],series));
+}
 function display(){
  const s=state,h=s.history,r=h.at(-1),ev=h.filter(r=>r.eval).at(-1),n=r?.update||0;
- $('run').textContent=s.run+'  /  '+s.scenario;
- $('config').textContent=s.learners+' agents contrôlés sur '+s.population+' · '+s.device.toUpperCase()+' · '+decimal(r?.total||0,0)+' décisions d’entraînement';
- $('progress').textContent=n+' / '+s.goal+' mises à jour';
+ if(s.persistent){
+   const policy=s.emotion_policy==='adaptive'?'Apprentissage face au danger':s.emotion_policy==='balanced'?'Humeur et préférences':s.emotion_policy==='stable'?'Mémoire à deux vitesses':s.emotion_policy==='personal'?'Adaptation commune et individuelle':s.emotion_policy==='shared'?'Adaptation commune':s.learning?'Expérience PPO':'Politique gelée';
+   $('brand').textContent='EIDOS   /   Monde persistant · '+policy+' · '+(s.biography?'Mémoire autobiographique':s.affect?'Affects actifs':'Témoin sans affects');
+   document.querySelector('[data-tab="choices"]').hidden=!s.emotion_policy;
+   document.querySelector('[data-tab="sleep"]').hidden=!['stable','balanced','adaptive'].includes(s.emotion_policy);
+   document.querySelector('[data-tab="risk"]').hidden=!h.some(row=>'bites' in row.train);
+   document.querySelector('[data-tab="eval"]').textContent='Population';
+   document.querySelector('[data-tab="train"]').textContent='Affects';
+   document.querySelector('[data-tab="train"]').hidden=!s.affect;
+   document.querySelector('[data-tab="ppo"]').hidden=!s.learning;
+   document.querySelector('[data-tab="predict"]').hidden=!s.predictive;
+   document.querySelector('[data-tab="food"]').hidden=!h.some(row=>'imagination_cases' in row.train);
+   document.querySelector('[data-tab="profiles"]').hidden=!s.biography;
+ }
+ $('run').textContent=s.run+'  /  '+s.scenario+'  /  '+(s.predictive?'LeWM + GRU · '+(s.shadow?'observation':'actif'):s.arch==='gru'?'PPO + GRU · '+s.seq_len+' pas':'PPO · MLP');
+ $('config').textContent=(s.persistent?(r?.train.cohort??s.learners):s.learners)+' agents contrôlés sur '+s.population+' · '+s.device.toUpperCase()+' · '+decimal(r?.total||0,0)+(s.persistent?' décisions':' décisions d’entraînement');
+ $('progress').textContent=n+' / '+s.goal+(s.persistent?' jours':' mises à jour');
  $('status').textContent=s.status;
  $('bar').style.width=Math.min(100,n*100/s.goal)+'%';
  $('cards').innerHTML='';
- const kpis=[['Survie à J'+s.eval_days,fmt(ev?.eval.survival,'%'),green],['Temps critique',fmt(ev?.eval.critical,'%'),orange],['Retour moyen',fmt(ev?.eval.reward,''),blue],['Décisions / seconde',decimal(r?.speed,0),purple]];
- kpis.forEach(([label,v,color],i)=>$('cards').innerHTML+='<article><small>'+label+'</small><b style="color:'+color+'">'+v+'</b><small>'+(i===3?'Dernier lot':ev?'Évaluation '+ev.update:'En attente')+'</small></article>');
+ const kpis=s.persistent?[
+ ['Vivants',decimal(r?.train.living,0)+' / '+s.population,green],
+ ['Temps critique',fmt(r?.train.critical,'%'),orange],
+ ['Stress',fmt(r?.train.stress,'%'),blue],
+ ['Peur',s.affect?fmt(r?.train.alarm,'%'):'—',purple]]:[['Survie à J'+s.eval_days,fmt(ev?.eval.survival,'%'),green],['Temps critique',fmt(ev?.eval.critical,'%'),orange],['Retour moyen',fmt(ev?.eval.reward,''),blue],['Décisions / seconde',decimal(r?.speed,0),purple]];
+ kpis.forEach(([label,v,color],i)=>$('cards').innerHTML+='<article><small>'+label+'</small><b style="color:'+color+'">'+v+'</b><small>'+(s.persistent?(i===0?'Monde entier':'Groupe GRU · J'+n):i===3?'Dernier lot':ev?'Évaluation '+ev.update:'En attente')+'</small></article>');
  $('note').textContent=tab==='eval'?s.maps+(s.maps===1?' carte fixe':' cartes fixes')+' · '+s.eval_days+(s.eval_days===1?' jour':' jours')+' · Le point 0 correspond au modèle initial.':tab==='train'?'Collecte sur '+(s.train_days||1)+' jour(s) par carte, avec une nouvelle carte à chaque mise à jour.':'Diagnostics de l’optimisation. Vérifier les progrès sur les cartes d’évaluation.';
  $('charts').replaceChildren();$('tip').hidden=true;
+ $('profiles').hidden=tab!=='profiles';
+ if(tab==='profiles'){
+   showProfiles(h);
+   $('footer').textContent='† Profil au décès · Les traits sont des tendances simulées de 0 à 100 %. Les couleurs indiquent une hausse ou une baisse.';
+   return;
+ }
+ if(s.persistent && tab!=='ppo'){
+   $('note').textContent='Un même monde, un point par jour. Hors population, moyennes du groupe GRU sur la journée vécue.';
+   if(tab==='predict') $('note').textContent='Prévisions émises cinq secondes avant la mesure. '+(s.shadow?'Signaux mesurés sans rétroaction.':'Signaux transmis au moteur affectif.')+(s.adapt_lewm?' Consolidation en sommeil profond.':'');
+   if(tab==='choices') $('note').textContent='Influence de la correction émotionnelle sur les verbes à état identique. En mode adaptatif, la même correction motrice est conservée des deux côtés.';
+   if(tab==='sleep') $('note').textContent='Seules les entrées en sommeil profond déclenchent les mises à jour. Les souvenirs de contrôle restent hors de l’apprentissage.';
+   if(tab==='risk') $('note').textContent='Les morsures et les décès sont cumulés depuis le départ. Les paramètres moteurs évoluent au sommeil profond dans le mode adaptatif.';
+   if(tab==='food') $('note').textContent=r?.train.plan_active?'Plan actif. LeWM simule deux suites de cinq gestes par proposition. Seul le premier geste est exécuté avant de réévaluer la situation.':'Observation seule. LeWM compare les propositions sans changer le geste. Seule la prévision du geste exécuté peut être vérifiée ici.';
+   if(tab==='food' && r?.train.coping_attempts!=null) $('note').textContent=(r.train.plan_active?'Plan actif. ':'Observation seule. ')+'La peur module les choix. Les tentatives et leurs résultats sont comptés séparément, y compris si la journée change.';
+   const daily=h.map(row=>({...row,eval:row.train,predict:row.train,choices:row.train,sleep:row.train,risk:row.train,food:row.train}));
+   const items=tab==='eval'?[...population,...common.slice(1),...physiology.filter(item=>item[0]!=='duration')]:tab==='predict'?forecasts:
+     tab==='food'?foodForecasts.filter(([key])=>h.some(row=>key in row.train)):
+     tab==='risk'?riskMetrics.filter(([key])=>h.some(row=>key in row.train)):
+     tab==='sleep'?sleepMetrics.filter(([key])=>!key.startsWith('world_')||s.adapt_lewm):
+     tab==='choices'?decisions.filter(([key])=>key!=='private_tv'||s.emotion_policy!=='shared'):emotions;
+   items.filter(([key])=>items!==forecasts || h.some(row=>key in row.train)).forEach(item=>chart(item,daily));
+   $('footer').textContent='Dernière écriture le '+new Date(s.updated).toLocaleString('fr-FR')+' · Actualisation locale toutes les 4 s.';
+   return;
+ }
  const items=tab==='ppo'?internals:common;
  const rows=h.filter(r=>r[tab]);
  items.forEach(item=>chart(item,rows));
@@ -119,10 +316,10 @@ function render(data){
  if(cache===id)return;
  cache=id;state=data;display();
 }
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  if(!state)return;
  tab=b.dataset.tab;
- document.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));display();
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));display();
 });
 function load(){
  const s=document.createElement('script');s.src='metrics.js?t='+Date.now();s.onload=()=>s.remove();

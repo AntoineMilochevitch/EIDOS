@@ -62,3 +62,54 @@ La récompense provisoire est la baisse d'inconfort avec 0,0001 par pas vivant o
 Le lecteur lancé avec `--llapi --ppo 1` conserve le vecteur de 126 valeurs et les actions hybrides. Il communique toutes les dix étapes physiques, soit une seconde simulée. La marche, la course et le sommeil sont maintenus sur cet intervalle. Si une tâche se termine plus tôt, le personnage attend la prochaine décision. La récompense transmise est la somme des dix récompenses physiques, arrêtée à la mort. La fin de vie coupe la propagation des avantages. La fin de la fenêtre de collecte conserve l'estimation de valeur pour les survivants.
 
 Le canal ML-Agents `EnvironmentParametersChannel` transmet la graine `map_seed` au reset. Elle reste hors des observations des agents. Les graines sont des entiers exactement représentables en simple précision. L'ancien client de collecte nocturne fonctionne au pas physique initial. Les checkpoints PPO sont indépendants des lots de mémoire nocturne. Voir [le guide d'entraînement](PPO.md).
+
+## Variante persistante EidosLife1
+
+Le pilote [life.py](../python/life.py) utilise le même espace d'actions et la même horloge que EidosPPO2. Les relevés couvrent une journée de 600 décisions ou la fin de vie des derniers individus contrôlés. Le vecteur LLAPI contient **151 valeurs**. Seules les 144 premières entrent dans le réseau.
+
+| Indices | Contenu |
+|---|---|
+| 0–119 | Capteurs PPO2, dont stress et signal de gain à 6–7 |
+| 120–126 | Exploration, peur, frustration, soin, séparation, jeu, désir |
+| 127–130 | Valence signée, activation, défense, ouverture |
+| 131–134 | Même signal chez le voisin visible le plus proche, zéro en son absence |
+| 135–138 | Confiance, calme, apaisement, écart signé du gain à sa moyenne récente |
+| 139–143 | Patience, impulsivité, sensibilité à la douleur, lien avec le voisin visible, gain de modulation |
+| 144–149 | Compteurs cumulés de repas, boissons, pertes, endormissements, secondes de sommeil profond et de sommeil total |
+| 150 | Identifiant stable de la personne, réservé au collecteur |
+
+Le témoin sans affects annule les entrées 120 à 143 et conserve la physiologie PPO2. Le modèle reçoit le signal d'un voisin dans les mêmes conditions de visibilité que ses autres capteurs. La position absolue, la mémoire interne d'autrui, les compteurs et les identifiants restent inaccessibles à la politique.
+
+Le pont réinitialise son lot ML-Agents chaque matin à partir de l'instantané complet du monde précédent. Les identifiants de transport ne servent qu'à l'intérieur d'une journée. Un décès ferme la trajectoire, efface les états récurrents associés et libère une place pour le matin suivant. Les compteurs de diagnostic sont soustraits de leur valeur initiale. Voir [persistance et reprise](VIE.md).
+
+## Variante expérimentale EidosMind3
+
+Le lecteur `builds/Eidos97/Eidos.exe` active la [navigation individuelle](AUTONOMIE.md) avec `--autonomy 1` et la résilience. Le paquet conserve les entrées 0 à 153 de la version 2. Il ajoute deux triplets, eau (154 à 156) puis cueillette (157 à 159). Chacun contient le décalage XY du meilleur souvenir par rapport au corps, divisé par 32, puis sa saillance. Le triplet vaut zéro hors de portée, en l’absence de souvenir ou pendant le sommeil. L’identité reste en dernière position (160). Le planificateur reçoit les six nouveaux nombres. Les entrées des modèles existants, les compteurs et les commandes restent inchangés.
+
+Le souvenir est inscrit uniquement après une action réussie de boisson à la source ou de cueillette. Il ne garantit pas la disponibilité actuelle de la ressource. La sauvegarde Unity contient les lieux personnels. La sauvegarde Python associe les préférences et essais en cours à l’identité, y compris à la reprise de session. Le moteur ne communique aucun calendrier des pénuries ni coordonnées absolues.
+
+## Variante expérimentale EidosMind2
+
+Le lecteur `builds/Eidos96/Eidos.exe` active la [mémoire spatiale révisable](RESILIENCE.md) sur demande avec `--resilience 1` en mode prédictif et biographique. Les entrées 0 à 149 restent identiques à EidosMind1. La direction relative du lieu est encodée par le décalage XY divisé par le rayon de rappel en 150 et 151. La force locale du souvenir et la confiance retrouvée sont en 152 et 153, l’identité en 154. Les quatre valeurs sont nulles sans rappel. Seul le planificateur reçoit cette extension. Les dimensions de la GRU, de LeWM et des actions restent inchangées.
+
+La session Python mémorise le mode du lecteur. Une reprise ou une observation utilise le même mode que la session initiale. En mode historique, les 151 entrées de EidosMind1 restent disponibles.
+
+## Variante prédictive EidosMind1
+
+En mode [LeWM + GRU](LEWM.md), le lecteur conserve les 151 observations de EidosLife1 et les 24 verbes. Les entrées 0 à 143 et les 64 valeurs de mémoire de l'acteur avant décision sont accessibles à LeWM. La politique échantillonne le verbe et le déplacement. LeWM produit ensuite les quatre derniers flottants de la commande continue, hors distribution PPO.
+
+| Indices | Contenu | Domaine |
+| --- | --- | --- |
+| 0–1 | Déplacement X et Y | −1 à 1 |
+| 2 | Appréhension | 0 à 1 |
+| 3 | Variation de valence anticipée | −1 à 1 |
+| 4 | Hausse attendue du soin | 0 à 1 |
+| 5 | Valence vécue moins valence attendue cinq décisions plus tôt, après filtrage | −1 à 1 |
+
+Le témoin `--shadow` transmet quatre zéros et journalise ses prévisions localement. Les attentes en cours et les souvenirs de veille suivent l'identifiant de vie. Une nouvelle personne ne récupère aucune de ces données en reprenant une place.
+
+## Mémoire individuelle dans EidosLife1 et EidosMind1
+
+Dans les nouvelles sessions de `life.py` avec [profils](PROFILS.md), les indices 28, 29, 31 et 140 présentent respectivement la sensibilité au danger, la curiosité, la sociabilité et l'impulsivité après prise en compte du vécu. Les quatre valeurs sont bornées entre zéro et un. La tolérance à la frustration affichée vaut un moins l'impulsivité. Les traits initiaux restent dans le monde sauvegardé. Le journal des épisodes, les identifiants des voisins et les positions de rappel restent privés au simulateur et à l'interface d'observation.
+
+Le pont utilise `--biography 1` pour activer cette variante. Les mondes plus anciens, le témoin `--no-biography` et les collectes de préentraînement de référence conservent les entrées historiques. Le format des tenseurs est inchangé.

@@ -80,7 +80,15 @@ namespace Eidos
                     break;
                 case Verb.Store: v.camp.stock++; p.food--; break;
                 case Verb.Take: v.camp.stock--; p.food++; break;
-                case Verb.Share: v.friend.food++; p.food--; break;
+                case Verb.Share:
+                    v.friend.food++; p.food--;
+                    if(affective)
+                    {
+                        if(biographical) v.friend.story.Remember(v.friend,Experience.Help,.85f,tick,p.id,Verb.Share);
+                        v.friend.mood.Connect(p.id,.25f);
+                        p.mood.Connect(v.friend.id,.15f);
+                    }
+                    break;
                 case Verb.Cut:
                     cells[p.jobTarget]=Land.Grass; treesCut++; p.wood++;
                     stumps.Add(new Stump{cell=p.jobTarget,remaining=rules.treeSeconds}); break;
@@ -120,7 +128,7 @@ namespace Eidos
                 if(!sprint) p.action=Verb.Walk;
                 float terrain=Region(p.pos) switch { Biome.Marsh=>.68f, Biome.Highlands=>.82f, _=>1 };
                 float speed=(sprint ? rules.runSpeed : rules.walkSpeed)*p.speed*p.Fitness*terrain*
-                    (.65f+.35f*p.rest)*(1-.35f*p.inertia)*(1-.25f*p.nausea)*(1-.2f*p.sleepDebt)*(1-.32f*p.painLevel)*(.8f+.2f*Mathf.Min(1,p.water*4));
+                    (.65f+.35f*p.rest)*(1-.35f*p.inertia)*(1-.25f*p.nausea)*(1-.2f*p.sleepDebt)*(1-.32f*p.painLevel*(affective ? 1-rules.emotionalGain*p.mood.relief : 1))*(.8f+.2f*Mathf.Min(1,p.water*4));
                 if(a.move.sqrMagnitude>.001f) p.heading=a.move.normalized;
                 Vector2 next=Move(p.pos,a.move*(Dt*speed));
                 p.velocity=(next-p.pos)/Dt;

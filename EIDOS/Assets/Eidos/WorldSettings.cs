@@ -71,6 +71,25 @@ namespace Eidos
         [Range(1,6)] public int shelterWood=3;
         [Range(1,4)] public int flaskDoses=2;
         [Range(.1f,1)] public float sip=.55f;
+        [Header("Affects • durées en secondes")]
+        public bool enableAffect=true;
+        [Min(.1f)] public float calmSeconds=7, traceSeconds=240, traceRadius=6, bondSeconds=90, separationSeconds=60;
+        [Range(0,1)] public float emotionalGain=.35f;
+        [Header("LeWM • modulation anticipée")]
+        [Range(0,.5f)] public float predictionGain=.30f;
+        [Header("Mémoire émotionnelle • secondes simulées")]
+        public bool enableBiography=true;
+        [Min(.1f)] public float recallRadius=5;
+        [Min(1)] public float memoryHalfLife=1200, safeRevisitSeconds=60;
+        [Range(0,1)] public float recallGain=.35f, plasticity=.2f;
+        [Range(0,.35f)] public float personalityRange=.25f;
+        [Header("Humeur et personnalité durable")]
+        public bool longMemory;
+        public bool adaptiveMood;
+        [Range(0,1)] public float comfortGain=.35f;
+        [Min(1)] public float moodSeconds=150;
+        [Range(0,.35f)] public float moodGain=.18f;
+        [Range(0,.1f)] public float slowPlasticity=.025f;
         [Header("Objectif du pont")]
         public float livingPerSecond=.001f, deathPenalty=2;
         [Header("Référence locale • seuils")]
@@ -106,6 +125,8 @@ namespace Eidos
             ?? throw new InvalidOperationException("Profil absent : "+id);
         public void Validate()
         {
+            if(Mathf.Min(rules.calmSeconds,rules.traceSeconds,rules.traceRadius,rules.bondSeconds,rules.separationSeconds)<.1f)
+                throw new InvalidOperationException("Vérifier les constantes du moteur affectif.");
             if(rules.sleepCeiling>=rules.wakeRest || rules.sleepBelow>=rules.sleepCeiling)
                 throw new InvalidOperationException("Vérifier les seuils de repos, d'endormissement et de réveil.");
             if(rules.herbChance+rules.toxicChance>1 || rules.chestLimit<rules.stockLimit)

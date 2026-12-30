@@ -1,5 +1,9 @@
 # EIDOS • Cadre expérimental
 
+## Orientation du 28 décembre 2026
+
+L'architecture cible combine LeWM partagé et mémoire GRU individuelle. PPO sert de référence expérimentale. La [première version des phases 3 et 4](VIE.md) introduit les mondes persistants et les affects fonctionnels. La [phase 5](LEWM.md) relie les prédictions de LeWM aux affects et adapte la lecture des états latents pendant le sommeil profond. La [phase 6](PROFILS.md) introduit les profils individuels et la mémoire autobiographique. Le [plan de développement](PLAN.md) précise les expériences à conduire avant d'étendre le monde. Les familles, le développement des enfants et le double héritage précéderont le proto-langage. Un premier signal affectif non verbal est disponible dès la phase 4.
+
 ## Décisions du 22 décembre 2026
 
 Le projet poursuit trois objectifs conjointement. Il doit donner à voir une société simulée, permettre l'entraînement accéléré et tester des hypothèses sur les affects. Les comportements d'un contrôleur écrit à la main ne constituent pas une preuve d'apprentissage.

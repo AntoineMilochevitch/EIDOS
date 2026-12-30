@@ -101,6 +101,27 @@ MonoBehaviour:
     shelterWood: 3
     flaskDoses: 2
     sip: 0.55
+    enableAffect: 1
+    calmSeconds: 7
+    traceSeconds: 240
+    traceRadius: 6
+    bondSeconds: 90
+    separationSeconds: 60
+    emotionalGain: 0.35
+    predictionGain: 0.3
+    enableBiography: 1
+    recallRadius: 5
+    memoryHalfLife: 1200
+    safeRevisitSeconds: 60
+    recallGain: 0.35
+    plasticity: 0.2
+    personalityRange: 0.25
+    longMemory: 0
+    adaptiveMood: 0
+    comfortGain: 0.35
+    moodSeconds: 150
+    moodGain: 0.18
+    slowPlasticity: 0.025
     livingPerSecond: 0.001
     deathPenalty: 2
     drinkBelow: 0.53

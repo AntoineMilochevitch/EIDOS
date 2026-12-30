@@ -1,0 +1,140 @@
+{
+  "mode": "stable",
+  "people": [
+    7,
+    8,
+    9,
+    10,
+    15
+  ],
+  "contexts": 6000,
+  "early": {
+    "days": 5,
+    "population": {
+      "alive": 13,
+      "thirst": 0,
+      "hunger": 0,
+      "attack": 3,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 41093,
+      "emotion_updates": 56,
+      "emotion_trials": 141,
+      "adapted": 89,
+      "consolidations": 144,
+      "policy_replayed": 4590,
+      "policy_checks": 69,
+      "policy_rejected": 13,
+      "world_replayed": 7248,
+      "world_checks": 129,
+      "world_rejected": 37
+    },
+    "decision_change": 0.03014985727878211,
+    "sleep_change": 0.008704456438863417,
+    "critical": 0.0128489036631265,
+    "stress": 0.2757393035350427,
+    "valence": -0.3209677699197163,
+    "thirst_critical": 0.0009490667375318766,
+    "hunger_critical": 0.009539337916481191,
+    "pair_disagreement": 0.024666666984558105,
+    "pair_tv": 0.014680059626698494,
+    "lewm": {
+      "count": 47984,
+      "score": 0.5959128141403198,
+      "skill": {
+        "water": 0.34320893208534575,
+        "valence": 0.4096199686384735,
+        "alarm": 0.08403982706122659
+      }
+    }
+  },
+  "late": {
+    "days": 40,
+    "population": {
+      "alive": 5,
+      "thirst": 2,
+      "hunger": 3,
+      "attack": 6,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 205375,
+      "emotion_updates": 278,
+      "emotion_trials": 677,
+      "adapted": 271,
+      "consolidations": 729,
+      "policy_replayed": 25198,
+      "policy_checks": 339,
+      "policy_rejected": 61,
+      "world_replayed": 40574,
+      "world_checks": 714,
+      "world_rejected": 386
+    },
+    "decision_change": 0.0656405896400395,
+    "sleep_change": 0.007442159903790172,
+    "critical": 0.024097382960201093,
+    "stress": 0.27704853214523956,
+    "valence": -0.32249582863898807,
+    "thirst_critical": 0.006125380447926822,
+    "hunger_critical": 0.0182933659871674,
+    "pair_disagreement": 0.04698333516716957,
+    "pair_tv": 0.032447732985019684,
+    "lewm": {
+      "count": 47984,
+      "score": 0.5995938777923584,
+      "skill": {
+        "water": 0.338401263204003,
+        "valence": 0.40272931912994425,
+        "alarm": 0.08698295318163407
+      }
+    }
+  },
+  "self_similarity": 0.8923773765563965,
+  "others_similarity": -0.21024885773658752,
+  "unique_matches": [
+    7,
+    8,
+    9
+  ],
+  "chance_fraction": 0.2,
+  "similarity": [
+    [
+      0.9704990386962891,
+      0.8983920216560364,
+      0.6567990779876709,
+      -0.9652575254440308,
+      -0.9723037481307983
+    ],
+    [
+      0.6975510716438293,
+      0.8238296508789062,
+      0.2466285228729248,
+      -0.7253625988960266,
+      -0.7447571754455566
+    ],
+    [
+      0.3742286264896393,
+      0.20084813237190247,
+      0.8592961430549622,
+      -0.4334143400192261,
+      -0.4044409990310669
+    ],
+    [
+      -0.9166513085365295,
+      -0.9405715465545654,
+      -0.5485286712646484,
+      0.9400686025619507,
+      0.9466084837913513
+    ],
+    [
+      -0.8434833884239197,
+      -0.7149165272712708,
+      -0.8888623714447021,
+      0.8725170493125916,
+      0.8681936264038086
+    ]
+  ]
+}

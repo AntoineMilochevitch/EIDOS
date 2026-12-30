@@ -11,7 +11,7 @@ import numpy as np
 from types import SimpleNamespace
 import torch
 
-from ppo import Policy, gae, WIDTH
+from ppo import Policy, gae, WIDTH, make_policy, optimize
 from rollout import ROOT, Simulator, collect, align
 
 
@@ -48,6 +48,71 @@ def test_math():
     assert (verb[:32] == 0).all() and (verb[32:] == 3).all()
     raw[32:] = 20.
     torch.testing.assert_close(model(obs, verb, raw)[2], lp)
+
+
+def test_gru():
+    # Deux identités, réordonnées en cours de vie. La seconde meurt au troisième pas.
+    class Steps:
+        def __init__(self, ids):
+            self.agent_id = np.asarray(ids, dtype=np.int64)
+            self.reward = np.zeros(len(ids))
+            x = np.zeros((len(ids), WIDTH + 6), dtype=np.float32)
+            x[:, 0] = self.agent_id / 10
+            x[:, 87:92] = 1
+            self.obs = [x]
+
+        def __len__(self):
+            return len(self.agent_id)
+
+    class World:
+        legacy = False
+
+        def reset(self, seed):
+            self.t = 0
+            return Steps([3, 8])
+
+        def step(self, verb, raw):
+            self.t += 1
+            ids = [8, 3] if self.t < 3 else [3]
+            return Steps(ids), Steps([8] if self.t == 3 else [])
+
+    mlp = Policy()
+    model = make_policy("gru", weights=mlp.state_dict())
+    x = torch.from_numpy(Steps([3, 8]).obs[0][:, :WIDTH])
+    out, _ = model.step(x, model.initial_state(2))
+    original = mlp(x, out[0], out[1])
+    for a, b in zip(out, original):
+        torch.testing.assert_close(a, b)
+    # Rendre les sorties sensibles à la mémoire avant de tester le rejeu.
+    torch.nn.init.normal_(model.actor_delta.weight, std=.1)
+    torch.nn.init.normal_(model.critic_delta.weight, std=.1)
+    cfg = SimpleNamespace(seq_len=2, gamma=.9, lam=1., batch_size=6, epochs=2,
+                          entropy=.005, target_kl=.015, clip=.2)
+    batch, metrics = collect(World(), model, 1, 5, cfg)
+    valid = batch["valid"]
+    assert valid.sum() == metrics["transitions"] == 8
+    assert valid.sum(1).tolist() == [2, 2, 2, 1, 1]
+    assert not batch["state"][:2].any()
+    _, _, state = model.encode(x[:, None].expand(-1, 2, -1), model.initial_state(2))
+    torch.testing.assert_close(batch["state"][2:4], state)
+    _, value, _ = model.encode(x[:1, None].expand(-1, 6, -1), model.initial_state(1))
+    torch.testing.assert_close(batch["target"][-1, 0], .9 * value[0, 5])
+    torch.testing.assert_close(batch["target"][3, 0], torch.tensor(0.))
+    _, _, logp, _, values = model(batch["obs"], batch["state"], valid, batch["verb"], batch["raw"])
+    torch.testing.assert_close(logp, batch["logp"][valid])
+    torch.testing.assert_close(values, batch["value"][valid])
+    batch["adv"][~valid] = float("nan")
+    batch["target"][~valid] = float("nan")
+    before = [r.weight_hh_l0.detach().clone() for r in (model.actor_gru, model.critic_gru)]
+    result = optimize(model, torch.optim.Adam(model.parameters(), lr=.0003), batch, cfg)
+    assert np.isfinite(result["kl"])
+    for initial, r in zip(before, (model.actor_gru, model.critic_gru)):
+        assert not torch.equal(initial, r.weight_hh_l0)
+    # Une nouvelle carte réutilise les mêmes identifiants, jamais les mémoires.
+    fresh, _ = collect(World(), model, 2, 1, cfg)
+    assert not fresh["state"].any()
+    torch.testing.assert_close(make_policy("gru", weights=model.state_dict()).value(x, state),
+                               model.value(x, state))
 
 
 def test_files():
@@ -130,6 +195,7 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     torch.manual_seed(42)
     test_math()
+    test_gru()
     test_files()
     if "--unity" in sys.argv:
         test_unity()

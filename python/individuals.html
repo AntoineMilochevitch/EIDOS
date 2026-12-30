@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIDOS · La mémoire et les choix</title>
+<style>
+*{box-sizing:border-box}body{background:#0b141a;color:#ecf3f5;margin:0;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:auto;padding:28px 4vw}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{border-bottom:1px solid #293940;padding-bottom:18px}
+strong{color:#79e7bf;letter-spacing:4px}small,.hint,footer{font-size:13px;color:#acc0ca}
+h1{font-size:29px;letter-spacing:-.7px;margin:22px 0 3px}h2{font-size:17px;margin:0 0 6px}
+p{margin:4px 0 14px}nav{margin:20px 0;border-bottom:1px solid #30414b}
+button,select{cursor:pointer;background:transparent;color:#acc0ca;border:0;border-bottom:3px solid transparent;padding:8px 4px;font:inherit}
+button.on,button:hover{color:#79e7bf;border-color:#79e7bf}select{color:white;background:#1a303d;border-radius:6px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{background:#121f28;border:1px solid #293d47;padding:18px 20px;border-radius:14px;margin-bottom:16px;min-width:0}
+b{font-size:28px;display:block;font-weight:600;letter-spacing:-.6px;color:#79e7bf}
+.blue{color:#78c9ff}.amber{color:#ffb782}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid #23353f}
+td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:500;color:#acc0ca;font-size:13px}
+tr:hover td{background:#172a34}.bar{display:inline-block;background:#21343e;min-width:80px;width:10vw;vertical-align:middle;border-radius:4px;margin-right:10px}
+i{display:block;height:8px;border-radius:4px;background:#79e7bf}.old i{background:#78c9ff}.val{display:inline-block;min-width:61px}
+footer{padding-bottom:24px}@media(max-width:750px){main{padding:18px 12px}.grid{grid-template-columns:1fr;gap:0}h1{font-size:23px}article{padding:13px 15px}}
+</style>
+<main><header><div><strong>EIDOS</strong>　 /　Expérience 9.5</div><small>Observations locales · J5 et J10</small></header>
+<h1>Le vécu influence-t-il les choix ?</h1>
+<p class="hint" id="intro"></p><p class="hint" id="excluded"></p><article><h2>Un même agent après deux expériences de course</h2>
+<p class="hint" id="trial"></p>
+<div id="contrast"></div><small>La course est un choix de vitesse. Ces données ne disent pas si la décision est efficace.</small></article>
+<nav id="tabs" aria-label="Population observée"></nav>
+<div class="grid" id="cards"></div>
+<article><div class="line"><h2>Impact des souvenirs par individu</h2><select id="sort" aria-label="Ordre de tri"><option value="impact">Impact à J10</option><option value="person">Identifiant</option><option value="bites">Morsures vécues</option></select></div>
+<p class="hint">Part des gestes différents du même contrôleur sans mémoire privée. Chaque paire de barres compare le même individu aux deux dates. Les morsures sont cumulées à J10.</p>
+<div class="scroll"><table><thead><tr><th>Agent</th><th>Morsures</th><th class="blue">J5</th><th>J10</th><th>Course face au danger</th><th>Écart de course¹</th></tr></thead><tbody id="agents"></tbody></table></div>
+<small>¹ Différence en points à J10 par rapport au contrôleur sans mémoire privée. La course peut être dirigée vers la menace ou s’en éloigner.</small>
+</article>
+<article><h2>Que change le retrait d’une composante à J10 ?</h2>
+<p class="hint">Chaque colonne indique la part des décisions modifiées. Les effets peuvent se recouvrir. L’échange compare toutes les paires d’individus.</p>
+<div class="scroll"><table><thead><tr><th>Contexte</th><th>États</th><th>Sans associations</th><th>Sans préférences</th><th>Sans les deux</th><th>Après échange</th></tr></thead><tbody id="groups"></tbody></table></div></article>
+<article><h2>Stabilité de J5 à J10</h2><p id="stable"></p><p class="hint">Un écart positif indique qu’un individu ressemble davantage à son état passé qu’à celui des autres. Les contrôleurs partagent les mêmes observations et les mêmes tirages aux deux dates.</p></article>
+<article><h2>Rencontres avec un prédateur dans Unity</h2><p id="unity"></p>
+<div class="scroll"><table><thead><tr><th>Cas</th><th>Essais</th><th>Avec vécu</th><th>Sans associations</th><th>Sans les deux</th><th>Après échange</th></tr></thead><tbody id="hits"></tbody></table></div>
+<small>Rencontres avec au moins une morsure en huit secondes. Pour chaque branche, le corps et la position initiale sont identiques. Les rencontres sont répétées pour les mêmes individus.</small></article>
+<footer>Les profils sont limités aux survivants communs des deux dates. Les écarts mesurent le rôle des paramètres appris dans ce modèle. Ils ne suffisent pas à établir une personnalité durable.</footer></main>
+<script>
+const data=__EIDOS_DATA__;
+const by=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>fmt(100*x)+' %';
+const diff=x=>(x>0?'+':'')+fmt(x*100)+' pts';
+const runs=Object.keys(data.sessions).filter(k=>!data.sessions[k].excluded);
+by('excluded').textContent=Object.entries(data.sessions).filter(([,v])=>v.excluded).map(([k,v])=>k.replace("plan95","")+' · '+v.n10+' survivant à J10 sur 16. Comparaison entre individus impossible.').join(' ');
+const labels={threat:'Danger seul',conflict:'Danger et besoin',after_alarm:'Peur élevée sans signal immédiat',calm:'Besoin et faible peur',all:'Ensemble'};
+const cases={open:'Terrain libre',wall:'Mur derrière soi',tired:'Faible endurance',behind:'Prédateur derrière soi',all:'Ensemble'};
+let current=runs[0];
+by('intro').textContent=data.contexts.toLocaleString('fr-FR')+' situations sur six cartes · '+data.draws+' tirages identiques entre individus pour chaque situation · Comparaison des gestes et des directions';
+const trial=data.experiment;
+by('trial').textContent='Fréquence de course face au danger après consolidation. '+trial.pairs.length+' paires de vécus rejoués, '+trial.conditions.toLocaleString('fr-FR')+' comparaisons par paire. Seule l’association liée à la course varie.';
+by('contrast').innerHTML=[['Retour à la sécurité',trial.safe_run,'#79e7bf'],['Mémoire neutre',trial.neutral,'#78c9ff'],['Blessure',trial.hurt_run,'#ffb782']].map(([label,v,color])=>'<div style="display:grid;grid-template-columns: minmax(105px, 175px) auto 70px;gap:8px;align-items:center;margin-bottom:8px"><span>'+label+'</span><div class="bar" style="width:100%;min-width:0"><i style="width:'+100*v+'%;background:'+color+'"></i></div><span style="color:'+color+';text-align:right">'+pct(v)+'</span></div>').join('');
+function tableRow(items){return '<tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function render(){
+ const s=data.sessions[current],g=s.groups.all,t=s.stability.own,u=data.unity[current];
+ const earlier=new Map(data.profiles.filter(r=>r.run===current&&r.day===5).map(r=>[r.person,r]));
+ const people=data.profiles.filter(r=>r.run===current&&r.day===10&&earlier.has(r.person));
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.run===current);b.setAttribute('aria-pressed',String(b.dataset.run===current))});
+ by('cards').innerHTML=[
+ ['Survivants à J10',s.n10+' / 16',s.n5+' survivants à J5',''],
+ ['Choix différents après échange',pct(g.exchanged),'À contexte et politique commune identiques','blue'],
+ ['Avantage du même individu',diff(t.advantage),'Stabilité des gestes entre J5 et J10','amber']
+ ].map(([label,value,info,color],i)=>'<article><small>'+label+'</small><b class="'+color+'">'+value+'</b><small>'+info+'</small></article>').join('');
+ const top=Math.max(.01,...data.profiles.map(r=>r.impact));
+ const bar=(v,old)=>'<span class="bar '+(old?'old':'')+'"><i style="width:'+100*v/top+'%"></i></span><span class="val">'+pct(v)+'</span>';
+ people.sort((a,b)=>by('sort').value==='person'?a.person-b.person:b[by('sort').value]-a[by('sort').value]||a.person-b.person);
+ by('agents').innerHTML=people.map(r=>tableRow(['#'+r.person,r.bites,bar(earlier.get(r.person).impact,true),bar(r.impact,false),pct(r.running),diff(r.sprint_effect)])).join('');
+ by('groups').innerHTML=Object.entries(labels).map(([k,v])=>{let z=s.groups[k];return tableRow([v,z.conditions/data.draws,pct(z.coping),pct(z.private),pct(z.neutral),pct(z.exchanged)])}).join('');
+ by('stable').textContent='Les gestes changent dans '+pct(t.same)+' des cas entre J5 et J10 pour la même personne, contre '+pct(t.other)+' pour deux personnes différentes. Écart de '+diff(t.advantage)+'.';
+ by('unity').textContent='Sur '+u.all.n+' rencontres, neutraliser les deux composantes modifie au moins un geste dans '+u.all.neutral.changed+' cas. Échanger les vécus en modifie '+u.all.swap.changed+'.';
+ by('hits').innerHTML=Object.entries(cases).map(([k,v])=>{let z=u[k];return tableRow([v,z.n,z.own.hit,z.private.hit,z.neutral.hit,z.swap.hit])}).join('');
+}
+for(const run of runs){
+ const b=document.createElement('button');b.textContent=run.replace('plan95','').replace(/([a-z])([0-9])/,'$1 $2');b.dataset.run=run;b.onclick=()=>{current=run;render()};by('tabs').appendChild(b)
+}
+by('sort').onchange=render;render();
+</script></html>

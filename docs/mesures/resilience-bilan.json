@@ -1,0 +1,6830 @@
+{
+  "arena": {
+    "before": 55,
+    "after": 47,
+    "avoided": 8,
+    "new": 0
+  },
+  "worlds": {
+    "Normal42": {
+      "reference": {
+        "run": "plan95Normal42",
+        "seconds": 47862,
+        "alive": 15,
+        "bites": 29,
+        "victims": 4,
+        "bites_after_first": 25,
+        "bites_per_1000": 0.605908654047052,
+        "attacks": 0,
+        "thirst": 0,
+        "bites_by_person": [
+          0,
+          9,
+          8,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "resilience": {
+        "run": "plan96a",
+        "seconds": 45890,
+        "alive": 14,
+        "bites": 32,
+        "victims": 4,
+        "bites_after_first": 28,
+        "bites_per_1000": 0.6973196774896492,
+        "attacks": 2,
+        "thirst": 0,
+        "bites_by_person": [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          10,
+          8,
+          0
+        ]
+      },
+      "daily": [
+        {
+          "day": 1,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.36569616198539734,
+          "patience": 0.6785348057746887,
+          "mobile": [
+            116,
+            196
+          ],
+          "continue_job": [
+            88,
+            116
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.3005615770816803,
+          "patience": 0.16141532361507416,
+          "mobile": [
+            143,
+            239
+          ],
+          "continue_job": [
+            63,
+            73
+          ],
+          "sprint": [
+            4,
+            6
+          ],
+          "approach": [
+            7,
+            22
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            7,
+            22
+          ]
+        },
+        {
+          "day": 1,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.6128044724464417,
+          "patience": 0.8293295502662659,
+          "mobile": [
+            163,
+            241
+          ],
+          "continue_job": [
+            79,
+            101
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.833582878112793,
+          "patience": 0.34914493560791016,
+          "mobile": [
+            142,
+            212
+          ],
+          "continue_job": [
+            81,
+            95
+          ],
+          "sprint": [
+            8,
+            15
+          ],
+          "approach": [
+            10,
+            50
+          ],
+          "approach_after_sleep": [
+            6,
+            21
+          ],
+          "approach_before_sleep": [
+            4,
+            29
+          ]
+        },
+        {
+          "day": 1,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.4935576319694519,
+          "patience": 0.34885451197624207,
+          "mobile": [
+            149,
+            233
+          ],
+          "continue_job": [
+            83,
+            92
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.537854015827179,
+          "patience": 0.24642567336559296,
+          "mobile": [
+            116,
+            232
+          ],
+          "continue_job": [
+            85,
+            116
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.7009187340736389,
+          "patience": 0.4597640335559845,
+          "mobile": [
+            124,
+            264
+          ],
+          "continue_job": [
+            129,
+            153
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.40879347920417786,
+          "patience": 0.5220679044723511,
+          "mobile": [
+            106,
+            216
+          ],
+          "continue_job": [
+            92,
+            115
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.7375090718269348,
+          "patience": 0.4896702170372009,
+          "mobile": [
+            137,
+            274
+          ],
+          "continue_job": [
+            56,
+            75
+          ],
+          "sprint": [
+            4,
+            16
+          ],
+          "approach": [
+            16,
+            53
+          ],
+          "approach_after_sleep": [
+            2,
+            13
+          ],
+          "approach_before_sleep": [
+            14,
+            40
+          ]
+        },
+        {
+          "day": 1,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.21480423212051392,
+          "patience": 0.5832564234733582,
+          "mobile": [
+            151,
+            241
+          ],
+          "continue_job": [
+            83,
+            106
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5776603817939758,
+          "patience": 0.43378254771232605,
+          "mobile": [
+            83,
+            201
+          ],
+          "continue_job": [
+            123,
+            154
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.5426612496376038,
+          "patience": 0.7995818257331848,
+          "mobile": [
+            132,
+            238
+          ],
+          "continue_job": [
+            60,
+            79
+          ],
+          "sprint": [
+            3,
+            7
+          ],
+          "approach": [
+            10,
+            25
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            10,
+            25
+          ]
+        },
+        {
+          "day": 1,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.3265608251094818,
+          "patience": 0.42208290100097656,
+          "mobile": [
+            78,
+            173
+          ],
+          "continue_job": [
+            83,
+            93
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.44582128524780273,
+          "patience": 0.4354044497013092,
+          "mobile": [
+            160,
+            253
+          ],
+          "continue_job": [
+            52,
+            65
+          ],
+          "sprint": [
+            5,
+            8
+          ],
+          "approach": [
+            7,
+            14
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            7,
+            14
+          ]
+        },
+        {
+          "day": 1,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.1504136025905609,
+          "patience": 0.7543761730194092,
+          "mobile": [
+            162,
+            286
+          ],
+          "continue_job": [
+            57,
+            70
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.6755349040031433,
+          "patience": 0.5093250274658203,
+          "mobile": [
+            151,
+            255
+          ],
+          "continue_job": [
+            104,
+            119
+          ],
+          "sprint": [
+            0,
+            3
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.3655768930912018,
+          "patience": 0.6785348057746887,
+          "mobile": [
+            89,
+            215
+          ],
+          "continue_job": [
+            57,
+            86
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.30056819319725037,
+          "patience": 0.16141532361507416,
+          "mobile": [
+            168,
+            278
+          ],
+          "continue_job": [
+            46,
+            62
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.612780749797821,
+          "patience": 0.8293295502662659,
+          "mobile": [
+            157,
+            334
+          ],
+          "continue_job": [
+            25,
+            40
+          ],
+          "sprint": [
+            1,
+            5
+          ],
+          "approach": [
+            18,
+            49
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            18,
+            49
+          ]
+        },
+        {
+          "day": 2,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.832125723361969,
+          "patience": 0.34914493560791016,
+          "mobile": [
+            134,
+            260
+          ],
+          "continue_job": [
+            76,
+            91
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.4940178394317627,
+          "patience": 0.34885451197624207,
+          "mobile": [
+            87,
+            244
+          ],
+          "continue_job": [
+            74,
+            98
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5378770232200623,
+          "patience": 0.24642567336559296,
+          "mobile": [
+            118,
+            282
+          ],
+          "continue_job": [
+            37,
+            50
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.7011408805847168,
+          "patience": 0.4597640335559845,
+          "mobile": [
+            68,
+            207
+          ],
+          "continue_job": [
+            36,
+            46
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.4089641869068146,
+          "patience": 0.5220679044723511,
+          "mobile": [
+            99,
+            235
+          ],
+          "continue_job": [
+            82,
+            102
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.7366979718208313,
+          "patience": 0.4896702170372009,
+          "mobile": [
+            134,
+            223
+          ],
+          "continue_job": [
+            79,
+            95
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.21569529175758362,
+          "patience": 0.5832564234733582,
+          "mobile": [
+            167,
+            302
+          ],
+          "continue_job": [
+            26,
+            41
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5780668258666992,
+          "patience": 0.43378254771232605,
+          "mobile": [
+            127,
+            248
+          ],
+          "continue_job": [
+            89,
+            105
+          ],
+          "sprint": [
+            1,
+            2
+          ],
+          "approach": [
+            20,
+            44
+          ],
+          "approach_after_sleep": [
+            15,
+            36
+          ],
+          "approach_before_sleep": [
+            5,
+            8
+          ]
+        },
+        {
+          "day": 2,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.5401568412780762,
+          "patience": 0.7995818257331848,
+          "mobile": [
+            159,
+            300
+          ],
+          "continue_job": [
+            80,
+            98
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 13,
+          "seconds": 445,
+          "curiosity": 0.3261987566947937,
+          "patience": 0.4220828413963318,
+          "mobile": [
+            96,
+            192
+          ],
+          "continue_job": [
+            38,
+            60
+          ],
+          "sprint": [
+            28,
+            33
+          ],
+          "approach": [
+            2,
+            10
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            2,
+            10
+          ]
+        },
+        {
+          "day": 2,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.44669443368911743,
+          "patience": 0.4354044497013092,
+          "mobile": [
+            127,
+            276
+          ],
+          "continue_job": [
+            72,
+            83
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.14951689541339874,
+          "patience": 0.7543761730194092,
+          "mobile": [
+            123,
+            221
+          ],
+          "continue_job": [
+            48,
+            61
+          ],
+          "sprint": [
+            25,
+            40
+          ],
+          "approach": [
+            9,
+            27
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            9,
+            27
+          ]
+        },
+        {
+          "day": 2,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.6758425235748291,
+          "patience": 0.5093250274658203,
+          "mobile": [
+            106,
+            269
+          ],
+          "continue_job": [
+            35,
+            55
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.365157812833786,
+          "patience": 0.6785348057746887,
+          "mobile": [
+            134,
+            334
+          ],
+          "continue_job": [
+            82,
+            119
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.3006879985332489,
+          "patience": 0.16141532361507416,
+          "mobile": [
+            133,
+            260
+          ],
+          "continue_job": [
+            91,
+            125
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.6099231839179993,
+          "patience": 0.8293295502662659,
+          "mobile": [
+            72,
+            169
+          ],
+          "continue_job": [
+            89,
+            110
+          ],
+          "sprint": [
+            11,
+            28
+          ],
+          "approach": [
+            11,
+            52
+          ],
+          "approach_after_sleep": [
+            1,
+            10
+          ],
+          "approach_before_sleep": [
+            10,
+            42
+          ]
+        },
+        {
+          "day": 3,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.8320293426513672,
+          "patience": 0.34914493560791016,
+          "mobile": [
+            178,
+            283
+          ],
+          "continue_job": [
+            61,
+            72
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.4941067099571228,
+          "patience": 0.34885451197624207,
+          "mobile": [
+            72,
+            235
+          ],
+          "continue_job": [
+            43,
+            80
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5369148850440979,
+          "patience": 0.24642567336559296,
+          "mobile": [
+            102,
+            285
+          ],
+          "continue_job": [
+            32,
+            60
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.7008325457572937,
+          "patience": 0.4597640335559845,
+          "mobile": [
+            79,
+            235
+          ],
+          "continue_job": [
+            116,
+            141
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.40829575061798096,
+          "patience": 0.5220679044723511,
+          "mobile": [
+            166,
+            312
+          ],
+          "continue_job": [
+            41,
+            55
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.7367204427719116,
+          "patience": 0.4896702170372009,
+          "mobile": [
+            178,
+            297
+          ],
+          "continue_job": [
+            37,
+            46
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.21406720578670502,
+          "patience": 0.5832564234733582,
+          "mobile": [
+            146,
+            286
+          ],
+          "continue_job": [
+            43,
+            61
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5769486427307129,
+          "patience": 0.43378254771232605,
+          "mobile": [
+            113,
+            259
+          ],
+          "continue_job": [
+            70,
+            99
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            41,
+            120
+          ],
+          "approach_after_sleep": [
+            41,
+            120
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.5393427610397339,
+          "patience": 0.7995818257331848,
+          "mobile": [
+            141,
+            257
+          ],
+          "continue_job": [
+            25,
+            37
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.4472428262233734,
+          "patience": 0.4354044497013092,
+          "mobile": [
+            150,
+            287
+          ],
+          "continue_job": [
+            62,
+            74
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.1463497132062912,
+          "patience": 0.7543761730194092,
+          "mobile": [
+            131,
+            247
+          ],
+          "continue_job": [
+            75,
+            92
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.6750940680503845,
+          "patience": 0.5093250274658203,
+          "mobile": [
+            133,
+            265
+          ],
+          "continue_job": [
+            48,
+            68
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.3644770383834839,
+          "patience": 0.6785348057746887,
+          "mobile": [
+            65,
+            196
+          ],
+          "continue_job": [
+            56,
+            74
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.3015557825565338,
+          "patience": 0.16141532361507416,
+          "mobile": [
+            152,
+            257
+          ],
+          "continue_job": [
+            57,
+            72
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.6074886322021484,
+          "patience": 0.8293295502662659,
+          "mobile": [
+            142,
+            288
+          ],
+          "continue_job": [
+            69,
+            86
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            1,
+            3
+          ],
+          "approach_after_sleep": [
+            1,
+            3
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.831994891166687,
+          "patience": 0.34914493560791016,
+          "mobile": [
+            133,
+            232
+          ],
+          "continue_job": [
+            97,
+            112
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.4944666624069214,
+          "patience": 0.34885451197624207,
+          "mobile": [
+            123,
+            262
+          ],
+          "continue_job": [
+            55,
+            70
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.536746084690094,
+          "patience": 0.24642567336559296,
+          "mobile": [
+            108,
+            254
+          ],
+          "continue_job": [
+            58,
+            84
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.6998906135559082,
+          "patience": 0.4597640335559845,
+          "mobile": [
+            112,
+            262
+          ],
+          "continue_job": [
+            64,
+            77
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.40733304619789124,
+          "patience": 0.5220679044723511,
+          "mobile": [
+            87,
+            191
+          ],
+          "continue_job": [
+            37,
+            52
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.7355606555938721,
+          "patience": 0.4896702170372009,
+          "mobile": [
+            175,
+            290
+          ],
+          "continue_job": [
+            49,
+            65
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.21369123458862305,
+          "patience": 0.5832564234733582,
+          "mobile": [
+            184,
+            304
+          ],
+          "continue_job": [
+            25,
+            35
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5764514803886414,
+          "patience": 0.43378254771232605,
+          "mobile": [
+            80,
+            229
+          ],
+          "continue_job": [
+            103,
+            125
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            1,
+            9
+          ],
+          "approach_after_sleep": [
+            1,
+            9
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.5392162799835205,
+          "patience": 0.7995818257331848,
+          "mobile": [
+            161,
+            288
+          ],
+          "continue_job": [
+            41,
+            68
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.4474034011363983,
+          "patience": 0.4354044497013092,
+          "mobile": [
+            106,
+            201
+          ],
+          "continue_job": [
+            66,
+            87
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.14707063138484955,
+          "patience": 0.7543761730194092,
+          "mobile": [
+            109,
+            271
+          ],
+          "continue_job": [
+            53,
+            74
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.6752957105636597,
+          "patience": 0.5093250274658203,
+          "mobile": [
+            88,
+            212
+          ],
+          "continue_job": [
+            67,
+            106
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.36376598477363586,
+          "patience": 0.6785348057746887,
+          "mobile": [
+            86,
+            234
+          ],
+          "continue_job": [
+            100,
+            117
+          ],
+          "sprint": [
+            3,
+            10
+          ],
+          "approach": [
+            12,
+            46
+          ],
+          "approach_after_sleep": [
+            1,
+            3
+          ],
+          "approach_before_sleep": [
+            11,
+            43
+          ]
+        },
+        {
+          "day": 5,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.30217891931533813,
+          "patience": 0.16141532361507416,
+          "mobile": [
+            185,
+            266
+          ],
+          "continue_job": [
+            54,
+            59
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.6076382398605347,
+          "patience": 0.8293295502662659,
+          "mobile": [
+            84,
+            233
+          ],
+          "continue_job": [
+            89,
+            122
+          ],
+          "sprint": [
+            2,
+            6
+          ],
+          "approach": [
+            7,
+            37
+          ],
+          "approach_after_sleep": [
+            5,
+            26
+          ],
+          "approach_before_sleep": [
+            2,
+            11
+          ]
+        },
+        {
+          "day": 5,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.8325170874595642,
+          "patience": 0.34914493560791016,
+          "mobile": [
+            165,
+            260
+          ],
+          "continue_job": [
+            56,
+            74
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.49401503801345825,
+          "patience": 0.34885451197624207,
+          "mobile": [
+            108,
+            337
+          ],
+          "continue_job": [
+            56,
+            83
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5360866785049438,
+          "patience": 0.24642567336559296,
+          "mobile": [
+            120,
+            283
+          ],
+          "continue_job": [
+            44,
+            69
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.6993165612220764,
+          "patience": 0.4597640335559845,
+          "mobile": [
+            132,
+            284
+          ],
+          "continue_job": [
+            53,
+            80
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.4090151786804199,
+          "patience": 0.5220679044723511,
+          "mobile": [
+            141,
+            226
+          ],
+          "continue_job": [
+            84,
+            89
+          ],
+          "sprint": [
+            0,
+            2
+          ],
+          "approach": [
+            9,
+            28
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            9,
+            28
+          ]
+        },
+        {
+          "day": 5,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.7352188229560852,
+          "patience": 0.4896702170372009,
+          "mobile": [
+            147,
+            238
+          ],
+          "continue_job": [
+            49,
+            77
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.2126273214817047,
+          "patience": 0.5832564234733582,
+          "mobile": [
+            162,
+            274
+          ],
+          "continue_job": [
+            51,
+            73
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5760073065757751,
+          "patience": 0.43378254771232605,
+          "mobile": [
+            85,
+            258
+          ],
+          "continue_job": [
+            79,
+            99
+          ],
+          "sprint": [
+            8,
+            14
+          ],
+          "approach": [
+            1,
+            3
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            1,
+            3
+          ]
+        },
+        {
+          "day": 5,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.538849949836731,
+          "patience": 0.7995818257331848,
+          "mobile": [
+            159,
+            293
+          ],
+          "continue_job": [
+            30,
+            50
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 14,
+          "seconds": 445,
+          "curiosity": 0.44774553179740906,
+          "patience": 0.43540436029434204,
+          "mobile": [
+            62,
+            145
+          ],
+          "continue_job": [
+            52,
+            72
+          ],
+          "sprint": [
+            29,
+            31
+          ],
+          "approach": [
+            7,
+            36
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            7,
+            36
+          ]
+        },
+        {
+          "day": 5,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.1468658298254013,
+          "patience": 0.7543761730194092,
+          "mobile": [
+            128,
+            254
+          ],
+          "continue_job": [
+            40,
+            63
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.6743677854537964,
+          "patience": 0.5093250274658203,
+          "mobile": [
+            99,
+            266
+          ],
+          "continue_job": [
+            84,
+            105
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Normal45": {
+      "reference": {
+        "run": "plan95Normal45",
+        "seconds": 46090,
+        "alive": 15,
+        "bites": 18,
+        "victims": 4,
+        "bites_after_first": 14,
+        "bites_per_1000": 0.39054024734215664,
+        "attacks": 1,
+        "thirst": 0,
+        "bites_by_person": [
+          1,
+          5,
+          0,
+          0,
+          10,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "resilience": {
+        "run": "plan96Normal45",
+        "seconds": 41731,
+        "alive": 12,
+        "bites": 14,
+        "victims": 3,
+        "bites_after_first": 11,
+        "bites_per_1000": 0.33548201576765474,
+        "attacks": 1,
+        "thirst": 3,
+        "bites_by_person": [
+          10,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "daily": [
+        {
+          "day": 1,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.6753573417663574,
+          "patience": 0.4509173035621643,
+          "mobile": [
+            192,
+            278
+          ],
+          "continue_job": [
+            52,
+            63
+          ],
+          "sprint": [
+            1,
+            5
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.6844378709793091,
+          "patience": 0.3351486921310425,
+          "mobile": [
+            187,
+            262
+          ],
+          "continue_job": [
+            77,
+            96
+          ],
+          "sprint": [
+            1,
+            3
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.5305286049842834,
+          "patience": 0.24789543449878693,
+          "mobile": [
+            48,
+            78
+          ],
+          "continue_job": [
+            190,
+            197
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.7457960247993469,
+          "patience": 0.3622802495956421,
+          "mobile": [
+            12,
+            25
+          ],
+          "continue_job": [
+            211,
+            219
+          ],
+          "sprint": [
+            1,
+            3
+          ],
+          "approach": [
+            1,
+            72
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            1,
+            72
+          ]
+        },
+        {
+          "day": 1,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.26908040046691895,
+          "patience": 0.20807981491088867,
+          "mobile": [
+            1,
+            3
+          ],
+          "continue_job": [
+            212,
+            217
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5061869621276855,
+          "patience": 0.8397753238677979,
+          "mobile": [
+            127,
+            207
+          ],
+          "continue_job": [
+            133,
+            155
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.5255945920944214,
+          "patience": 0.5677542686462402,
+          "mobile": [
+            112,
+            193
+          ],
+          "continue_job": [
+            127,
+            149
+          ],
+          "sprint": [
+            11,
+            20
+          ],
+          "approach": [
+            6,
+            33
+          ],
+          "approach_after_sleep": [
+            6,
+            23
+          ],
+          "approach_before_sleep": [
+            0,
+            10
+          ]
+        },
+        {
+          "day": 1,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.19660605490207672,
+          "patience": 0.6275057792663574,
+          "mobile": [
+            138,
+            237
+          ],
+          "continue_job": [
+            97,
+            121
+          ],
+          "sprint": [
+            0,
+            3
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.3828575611114502,
+          "patience": 0.2555467486381531,
+          "mobile": [
+            159,
+            240
+          ],
+          "continue_job": [
+            63,
+            76
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.4097917079925537,
+          "patience": 0.5501876473426819,
+          "mobile": [
+            156,
+            247
+          ],
+          "continue_job": [
+            75,
+            95
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5308783054351807,
+          "patience": 0.22965426743030548,
+          "mobile": [
+            134,
+            244
+          ],
+          "continue_job": [
+            88,
+            106
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.3722926378250122,
+          "patience": 0.15515555441379547,
+          "mobile": [
+            102,
+            182
+          ],
+          "continue_job": [
+            62,
+            84
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.4760967493057251,
+          "patience": 0.5063199400901794,
+          "mobile": [
+            98,
+            241
+          ],
+          "continue_job": [
+            95,
+            110
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.44609788060188293,
+          "patience": 0.6191768646240234,
+          "mobile": [
+            120,
+            196
+          ],
+          "continue_job": [
+            99,
+            121
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 15,
+          "seconds": 421,
+          "curiosity": 0.6382673978805542,
+          "patience": 0.5230866074562073,
+          "mobile": [
+            9,
+            17
+          ],
+          "continue_job": [
+            33,
+            41
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.3323471248149872,
+          "patience": 0.6393795013427734,
+          "mobile": [
+            160,
+            280
+          ],
+          "continue_job": [
+            93,
+            112
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            15,
+            32
+          ],
+          "approach_after_sleep": [
+            12,
+            24
+          ],
+          "approach_before_sleep": [
+            3,
+            8
+          ]
+        },
+        {
+          "day": 2,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.6762498617172241,
+          "patience": 0.4509173035621643,
+          "mobile": [
+            143,
+            244
+          ],
+          "continue_job": [
+            54,
+            64
+          ],
+          "sprint": [
+            5,
+            10
+          ],
+          "approach": [
+            0,
+            3
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            3
+          ]
+        },
+        {
+          "day": 2,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.685436487197876,
+          "patience": 0.3351486921310425,
+          "mobile": [
+            158,
+            275
+          ],
+          "continue_job": [
+            52,
+            73
+          ],
+          "sprint": [
+            4,
+            4
+          ],
+          "approach": [
+            3,
+            6
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            3,
+            6
+          ]
+        },
+        {
+          "day": 2,
+          "person": 3,
+          "seconds": 198,
+          "curiosity": 0.5312303900718689,
+          "patience": 0.24789538979530334,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            78,
+            78
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.7458797693252563,
+          "patience": 0.3622802495956421,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            376,
+            377
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            4,
+            87
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            4,
+            87
+          ]
+        },
+        {
+          "day": 2,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.27228081226348877,
+          "patience": 0.20807981491088867,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            367,
+            370
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5059690475463867,
+          "patience": 0.8397753238677979,
+          "mobile": [
+            149,
+            283
+          ],
+          "continue_job": [
+            70,
+            90
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.522275984287262,
+          "patience": 0.5677542686462402,
+          "mobile": [
+            173,
+            290
+          ],
+          "continue_job": [
+            64,
+            76
+          ],
+          "sprint": [
+            2,
+            8
+          ],
+          "approach": [
+            50,
+            165
+          ],
+          "approach_after_sleep": [
+            16,
+            73
+          ],
+          "approach_before_sleep": [
+            34,
+            92
+          ]
+        },
+        {
+          "day": 2,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.19708450138568878,
+          "patience": 0.6275057792663574,
+          "mobile": [
+            111,
+            247
+          ],
+          "continue_job": [
+            88,
+            127
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.38294515013694763,
+          "patience": 0.2555467486381531,
+          "mobile": [
+            201,
+            314
+          ],
+          "continue_job": [
+            80,
+            93
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.41056734323501587,
+          "patience": 0.5501876473426819,
+          "mobile": [
+            115,
+            244
+          ],
+          "continue_job": [
+            52,
+            70
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5309064388275146,
+          "patience": 0.22965426743030548,
+          "mobile": [
+            162,
+            265
+          ],
+          "continue_job": [
+            65,
+            102
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.373230904340744,
+          "patience": 0.15515555441379547,
+          "mobile": [
+            94,
+            193
+          ],
+          "continue_job": [
+            67,
+            97
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.4765094518661499,
+          "patience": 0.5063199400901794,
+          "mobile": [
+            56,
+            214
+          ],
+          "continue_job": [
+            118,
+            143
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.44687673449516296,
+          "patience": 0.6191768646240234,
+          "mobile": [
+            160,
+            289
+          ],
+          "continue_job": [
+            38,
+            60
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.33199140429496765,
+          "patience": 0.6393795013427734,
+          "mobile": [
+            124,
+            253
+          ],
+          "continue_job": [
+            56,
+            74
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 1,
+          "seconds": 357,
+          "curiosity": 0.6758362650871277,
+          "patience": 0.4509173035621643,
+          "mobile": [
+            72,
+            116
+          ],
+          "continue_job": [
+            76,
+            85
+          ],
+          "sprint": [
+            19,
+            28
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.6821247339248657,
+          "patience": 0.3351486921310425,
+          "mobile": [
+            143,
+            318
+          ],
+          "continue_job": [
+            38,
+            60
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.7458797693252563,
+          "patience": 0.3622802495956421,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            384,
+            384
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            3,
+            77
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            3,
+            77
+          ]
+        },
+        {
+          "day": 3,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.2778124511241913,
+          "patience": 0.20807981491088867,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            375,
+            378
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5049880743026733,
+          "patience": 0.8397753238677979,
+          "mobile": [
+            108,
+            250
+          ],
+          "continue_job": [
+            62,
+            80
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.5212209820747375,
+          "patience": 0.5677542686462402,
+          "mobile": [
+            95,
+            191
+          ],
+          "continue_job": [
+            74,
+            86
+          ],
+          "sprint": [
+            2,
+            36
+          ],
+          "approach": [
+            46,
+            180
+          ],
+          "approach_after_sleep": [
+            21,
+            93
+          ],
+          "approach_before_sleep": [
+            25,
+            87
+          ]
+        },
+        {
+          "day": 3,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.19554515182971954,
+          "patience": 0.6275057792663574,
+          "mobile": [
+            121,
+            297
+          ],
+          "continue_job": [
+            32,
+            62
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.3820745646953583,
+          "patience": 0.2555467486381531,
+          "mobile": [
+            183,
+            275
+          ],
+          "continue_job": [
+            40,
+            51
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.41065505146980286,
+          "patience": 0.5501876473426819,
+          "mobile": [
+            144,
+            276
+          ],
+          "continue_job": [
+            49,
+            77
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5312396883964539,
+          "patience": 0.22965426743030548,
+          "mobile": [
+            118,
+            239
+          ],
+          "continue_job": [
+            47,
+            73
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.37392425537109375,
+          "patience": 0.15515555441379547,
+          "mobile": [
+            136,
+            253
+          ],
+          "continue_job": [
+            59,
+            94
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.4762949049472809,
+          "patience": 0.5063199400901794,
+          "mobile": [
+            87,
+            279
+          ],
+          "continue_job": [
+            122,
+            137
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.44712361693382263,
+          "patience": 0.6191768646240234,
+          "mobile": [
+            125,
+            282
+          ],
+          "continue_job": [
+            54,
+            66
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.3309195935726166,
+          "patience": 0.6393795013427734,
+          "mobile": [
+            128,
+            264
+          ],
+          "continue_job": [
+            53,
+            78
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.6811815500259399,
+          "patience": 0.3351486921310425,
+          "mobile": [
+            136,
+            257
+          ],
+          "continue_job": [
+            34,
+            46
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.7458797693252563,
+          "patience": 0.3622802495956421,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            387,
+            387
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 5,
+          "seconds": 600,
+          "curiosity": 0.2782232463359833,
+          "patience": 0.20807981491088867,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            383,
+            386
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5034244060516357,
+          "patience": 0.8397753238677979,
+          "mobile": [
+            76,
+            256
+          ],
+          "continue_job": [
+            75,
+            93
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.5197167992591858,
+          "patience": 0.5677542686462402,
+          "mobile": [
+            105,
+            229
+          ],
+          "continue_job": [
+            50,
+            69
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.1950261890888214,
+          "patience": 0.6275057792663574,
+          "mobile": [
+            121,
+            278
+          ],
+          "continue_job": [
+            42,
+            64
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.38173627853393555,
+          "patience": 0.2555467486381531,
+          "mobile": [
+            169,
+            288
+          ],
+          "continue_job": [
+            69,
+            83
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.41115909814834595,
+          "patience": 0.5501876473426819,
+          "mobile": [
+            146,
+            272
+          ],
+          "continue_job": [
+            111,
+            130
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.531930148601532,
+          "patience": 0.22965426743030548,
+          "mobile": [
+            92,
+            217
+          ],
+          "continue_job": [
+            67,
+            83
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.3733731210231781,
+          "patience": 0.15515555441379547,
+          "mobile": [
+            123,
+            251
+          ],
+          "continue_job": [
+            45,
+            67
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.4757370948791504,
+          "patience": 0.5063199400901794,
+          "mobile": [
+            76,
+            229
+          ],
+          "continue_job": [
+            97,
+            105
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.4468936026096344,
+          "patience": 0.6191768646240234,
+          "mobile": [
+            98,
+            247
+          ],
+          "continue_job": [
+            84,
+            114
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.33076781034469604,
+          "patience": 0.6393795013427734,
+          "mobile": [
+            123,
+            274
+          ],
+          "continue_job": [
+            61,
+            81
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.6812213063240051,
+          "patience": 0.3351486921310425,
+          "mobile": [
+            109,
+            256
+          ],
+          "continue_job": [
+            76,
+            93
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.749943733215332,
+          "patience": 0.3622802495956421,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            377,
+            379
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 5,
+          "seconds": 555,
+          "curiosity": 0.2782232463359833,
+          "patience": 0.20807981491088867,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            297,
+            303
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.5029314160346985,
+          "patience": 0.8397753238677979,
+          "mobile": [
+            120,
+            284
+          ],
+          "continue_job": [
+            28,
+            42
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.5200120806694031,
+          "patience": 0.5677542686462402,
+          "mobile": [
+            105,
+            238
+          ],
+          "continue_job": [
+            64,
+            85
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.19424676895141602,
+          "patience": 0.6275057792663574,
+          "mobile": [
+            113,
+            295
+          ],
+          "continue_job": [
+            59,
+            76
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.38150399923324585,
+          "patience": 0.2555467486381531,
+          "mobile": [
+            144,
+            274
+          ],
+          "continue_job": [
+            23,
+            30
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.4106963276863098,
+          "patience": 0.5501876473426819,
+          "mobile": [
+            128,
+            249
+          ],
+          "continue_job": [
+            43,
+            53
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.5311220288276672,
+          "patience": 0.22965426743030548,
+          "mobile": [
+            119,
+            273
+          ],
+          "continue_job": [
+            53,
+            70
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.3725494146347046,
+          "patience": 0.15515555441379547,
+          "mobile": [
+            137,
+            268
+          ],
+          "continue_job": [
+            70,
+            82
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.4744681715965271,
+          "patience": 0.5063199400901794,
+          "mobile": [
+            91,
+            271
+          ],
+          "continue_job": [
+            46,
+            60
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.4467475414276123,
+          "patience": 0.6191768646240234,
+          "mobile": [
+            133,
+            239
+          ],
+          "continue_job": [
+            75,
+            86
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.3306511640548706,
+          "patience": 0.6393795013427734,
+          "mobile": [
+            144,
+            293
+          ],
+          "continue_job": [
+            32,
+            68
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Hunt43": {
+      "reference": {
+        "run": "plan95Hunt43",
+        "seconds": 22525,
+        "alive": 3,
+        "bites": 114,
+        "victims": 11,
+        "bites_after_first": 103,
+        "bites_per_1000": 5.061043285238624,
+        "attacks": 9,
+        "thirst": 4,
+        "bites_by_person": [
+          0,
+          10,
+          12,
+          5,
+          0,
+          10,
+          0,
+          10,
+          0,
+          11,
+          12,
+          6,
+          13,
+          15,
+          10,
+          0
+        ]
+      },
+      "resilience": {
+        "run": "plan96Hunt43",
+        "seconds": 37741,
+        "alive": 11,
+        "bites": 66,
+        "victims": 8,
+        "bites_after_first": 58,
+        "bites_per_1000": 1.7487612940833577,
+        "attacks": 1,
+        "thirst": 4,
+        "bites_by_person": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          13,
+          0,
+          2,
+          14,
+          23,
+          1
+        ]
+      },
+      "daily": [
+        {
+          "day": 1,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.4394727945327759,
+          "patience": 0.6938107013702393,
+          "mobile": [
+            72,
+            162
+          ],
+          "continue_job": [
+            132,
+            153
+          ],
+          "sprint": [
+            0,
+            1
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.5588185787200928,
+          "patience": 0.385224848985672,
+          "mobile": [
+            142,
+            210
+          ],
+          "continue_job": [
+            58,
+            69
+          ],
+          "sprint": [
+            42,
+            77
+          ],
+          "approach": [
+            48,
+            107
+          ],
+          "approach_after_sleep": [
+            5,
+            7
+          ],
+          "approach_before_sleep": [
+            43,
+            100
+          ]
+        },
+        {
+          "day": 1,
+          "person": 3,
+          "seconds": 600,
+          "curiosity": 0.6856299638748169,
+          "patience": 0.7382510900497437,
+          "mobile": [
+            87,
+            130
+          ],
+          "continue_job": [
+            44,
+            54
+          ],
+          "sprint": [
+            13,
+            45
+          ],
+          "approach": [
+            40,
+            89
+          ],
+          "approach_after_sleep": [
+            7,
+            16
+          ],
+          "approach_before_sleep": [
+            33,
+            73
+          ]
+        },
+        {
+          "day": 1,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.21929225325584412,
+          "patience": 0.4591587781906128,
+          "mobile": [
+            93,
+            185
+          ],
+          "continue_job": [
+            119,
+            152
+          ],
+          "sprint": [
+            8,
+            16
+          ],
+          "approach": [
+            11,
+            26
+          ],
+          "approach_after_sleep": [
+            2,
+            9
+          ],
+          "approach_before_sleep": [
+            9,
+            17
+          ]
+        },
+        {
+          "day": 1,
+          "person": 5,
+          "seconds": 436,
+          "curiosity": 0.46555596590042114,
+          "patience": 0.22912174463272095,
+          "mobile": [
+            35,
+            52
+          ],
+          "continue_job": [
+            62,
+            77
+          ],
+          "sprint": [
+            3,
+            20
+          ],
+          "approach": [
+            13,
+            52
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            13,
+            52
+          ]
+        },
+        {
+          "day": 1,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.7652876973152161,
+          "patience": 0.6798275113105774,
+          "mobile": [
+            82,
+            131
+          ],
+          "continue_job": [
+            42,
+            58
+          ],
+          "sprint": [
+            8,
+            25
+          ],
+          "approach": [
+            37,
+            94
+          ],
+          "approach_after_sleep": [
+            19,
+            46
+          ],
+          "approach_before_sleep": [
+            18,
+            48
+          ]
+        },
+        {
+          "day": 1,
+          "person": 7,
+          "seconds": 600,
+          "curiosity": 0.1877238154411316,
+          "patience": 0.45947447419166565,
+          "mobile": [
+            51,
+            93
+          ],
+          "continue_job": [
+            65,
+            77
+          ],
+          "sprint": [
+            7,
+            33
+          ],
+          "approach": [
+            82,
+            263
+          ],
+          "approach_after_sleep": [
+            16,
+            38
+          ],
+          "approach_before_sleep": [
+            66,
+            225
+          ]
+        },
+        {
+          "day": 1,
+          "person": 8,
+          "seconds": 600,
+          "curiosity": 0.1509607881307602,
+          "patience": 0.38207823038101196,
+          "mobile": [
+            86,
+            161
+          ],
+          "continue_job": [
+            65,
+            83
+          ],
+          "sprint": [
+            2,
+            4
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.46333059668540955,
+          "patience": 0.16115497052669525,
+          "mobile": [
+            144,
+            210
+          ],
+          "continue_job": [
+            59,
+            69
+          ],
+          "sprint": [
+            17,
+            48
+          ],
+          "approach": [
+            17,
+            40
+          ],
+          "approach_after_sleep": [
+            10,
+            25
+          ],
+          "approach_before_sleep": [
+            7,
+            15
+          ]
+        },
+        {
+          "day": 1,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.5280261039733887,
+          "patience": 0.5666818022727966,
+          "mobile": [
+            73,
+            190
+          ],
+          "continue_job": [
+            127,
+            161
+          ],
+          "sprint": [
+            1,
+            1
+          ],
+          "approach": [
+            0,
+            2
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            2
+          ]
+        },
+        {
+          "day": 1,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.45709243416786194,
+          "patience": 0.41412150859832764,
+          "mobile": [
+            135,
+            218
+          ],
+          "continue_job": [
+            88,
+            99
+          ],
+          "sprint": [
+            27,
+            29
+          ],
+          "approach": [
+            22,
+            70
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            22,
+            70
+          ]
+        },
+        {
+          "day": 1,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.6764222979545593,
+          "patience": 0.7531021237373352,
+          "mobile": [
+            108,
+            201
+          ],
+          "continue_job": [
+            116,
+            142
+          ],
+          "sprint": [
+            2,
+            2
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 1,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.3668639063835144,
+          "patience": 0.6893090605735779,
+          "mobile": [
+            119,
+            185
+          ],
+          "continue_job": [
+            62,
+            75
+          ],
+          "sprint": [
+            23,
+            26
+          ],
+          "approach": [
+            22,
+            45
+          ],
+          "approach_after_sleep": [
+            14,
+            32
+          ],
+          "approach_before_sleep": [
+            8,
+            13
+          ]
+        },
+        {
+          "day": 1,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.7730491161346436,
+          "patience": 0.6910445094108582,
+          "mobile": [
+            78,
+            165
+          ],
+          "continue_job": [
+            80,
+            107
+          ],
+          "sprint": [
+            8,
+            33
+          ],
+          "approach": [
+            27,
+            63
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            27,
+            63
+          ]
+        },
+        {
+          "day": 1,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.26966187357902527,
+          "patience": 0.46848857402801514,
+          "mobile": [
+            114,
+            259
+          ],
+          "continue_job": [
+            93,
+            115
+          ],
+          "sprint": [
+            22,
+            37
+          ],
+          "approach": [
+            56,
+            171
+          ],
+          "approach_after_sleep": [
+            2,
+            14
+          ],
+          "approach_before_sleep": [
+            54,
+            157
+          ]
+        },
+        {
+          "day": 1,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.4760701060295105,
+          "patience": 0.18946652114391327,
+          "mobile": [
+            81,
+            177
+          ],
+          "continue_job": [
+            66,
+            85
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.4403592050075531,
+          "patience": 0.6938107013702393,
+          "mobile": [
+            145,
+            258
+          ],
+          "continue_job": [
+            59,
+            75
+          ],
+          "sprint": [
+            0,
+            1
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.5550866723060608,
+          "patience": 0.385224848985672,
+          "mobile": [
+            112,
+            231
+          ],
+          "continue_job": [
+            101,
+            144
+          ],
+          "sprint": [
+            13,
+            24
+          ],
+          "approach": [
+            39,
+            136
+          ],
+          "approach_after_sleep": [
+            9,
+            26
+          ],
+          "approach_before_sleep": [
+            30,
+            110
+          ]
+        },
+        {
+          "day": 2,
+          "person": 3,
+          "seconds": 154,
+          "curiosity": 0.6843575835227966,
+          "patience": 0.7382511496543884,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            39,
+            44
+          ],
+          "sprint": [
+            3,
+            21
+          ],
+          "approach": [
+            24,
+            89
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            24,
+            89
+          ]
+        },
+        {
+          "day": 2,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.21813951432704926,
+          "patience": 0.4591587781906128,
+          "mobile": [
+            171,
+            267
+          ],
+          "continue_job": [
+            69,
+            84
+          ],
+          "sprint": [
+            21,
+            36
+          ],
+          "approach": [
+            82,
+            181
+          ],
+          "approach_after_sleep": [
+            40,
+            80
+          ],
+          "approach_before_sleep": [
+            42,
+            101
+          ]
+        },
+        {
+          "day": 2,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.7648605108261108,
+          "patience": 0.6798275113105774,
+          "mobile": [
+            96,
+            157
+          ],
+          "continue_job": [
+            63,
+            75
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            18,
+            51
+          ],
+          "approach_after_sleep": [
+            18,
+            51
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 7,
+          "seconds": 110,
+          "curiosity": 0.18516097962856293,
+          "patience": 0.4594743847846985,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            15,
+            16
+          ],
+          "sprint": [
+            0,
+            4
+          ],
+          "approach": [
+            16,
+            86
+          ],
+          "approach_after_sleep": [
+            5,
+            34
+          ],
+          "approach_before_sleep": [
+            11,
+            52
+          ]
+        },
+        {
+          "day": 2,
+          "person": 8,
+          "seconds": 155,
+          "curiosity": 0.15067559480667114,
+          "patience": 0.38207828998565674,
+          "mobile": [
+            0,
+            0
+          ],
+          "continue_job": [
+            23,
+            23
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.45964792370796204,
+          "patience": 0.16115497052669525,
+          "mobile": [
+            194,
+            313
+          ],
+          "continue_job": [
+            53,
+            62
+          ],
+          "sprint": [
+            1,
+            8
+          ],
+          "approach": [
+            21,
+            70
+          ],
+          "approach_after_sleep": [
+            21,
+            70
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.5296189188957214,
+          "patience": 0.5666818022727966,
+          "mobile": [
+            104,
+            233
+          ],
+          "continue_job": [
+            97,
+            124
+          ],
+          "sprint": [
+            1,
+            1
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.4521724581718445,
+          "patience": 0.41412150859832764,
+          "mobile": [
+            131,
+            260
+          ],
+          "continue_job": [
+            63,
+            79
+          ],
+          "sprint": [
+            27,
+            34
+          ],
+          "approach": [
+            29,
+            107
+          ],
+          "approach_after_sleep": [
+            2,
+            12
+          ],
+          "approach_before_sleep": [
+            27,
+            95
+          ]
+        },
+        {
+          "day": 2,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.6758613586425781,
+          "patience": 0.7531021237373352,
+          "mobile": [
+            150,
+            243
+          ],
+          "continue_job": [
+            54,
+            68
+          ],
+          "sprint": [
+            2,
+            13
+          ],
+          "approach": [
+            14,
+            29
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            14,
+            29
+          ]
+        },
+        {
+          "day": 2,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.3672025203704834,
+          "patience": 0.6893090605735779,
+          "mobile": [
+            114,
+            224
+          ],
+          "continue_job": [
+            89,
+            126
+          ],
+          "sprint": [
+            0,
+            1
+          ],
+          "approach": [
+            114,
+            212
+          ],
+          "approach_after_sleep": [
+            114,
+            212
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.7716703414916992,
+          "patience": 0.6910445094108582,
+          "mobile": [
+            120,
+            211
+          ],
+          "continue_job": [
+            69,
+            103
+          ],
+          "sprint": [
+            23,
+            98
+          ],
+          "approach": [
+            60,
+            197
+          ],
+          "approach_after_sleep": [
+            7,
+            25
+          ],
+          "approach_before_sleep": [
+            53,
+            172
+          ]
+        },
+        {
+          "day": 2,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.26401981711387634,
+          "patience": 0.46848857402801514,
+          "mobile": [
+            138,
+            205
+          ],
+          "continue_job": [
+            88,
+            98
+          ],
+          "sprint": [
+            97,
+            119
+          ],
+          "approach": [
+            36,
+            112
+          ],
+          "approach_after_sleep": [
+            1,
+            8
+          ],
+          "approach_before_sleep": [
+            35,
+            104
+          ]
+        },
+        {
+          "day": 2,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.4756561815738678,
+          "patience": 0.18946652114391327,
+          "mobile": [
+            135,
+            270
+          ],
+          "continue_job": [
+            69,
+            91
+          ],
+          "sprint": [
+            4,
+            14
+          ],
+          "approach": [
+            6,
+            26
+          ],
+          "approach_after_sleep": [
+            4,
+            18
+          ],
+          "approach_before_sleep": [
+            2,
+            8
+          ]
+        },
+        {
+          "day": 3,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.4392411410808563,
+          "patience": 0.6938107013702393,
+          "mobile": [
+            119,
+            272
+          ],
+          "continue_job": [
+            60,
+            84
+          ],
+          "sprint": [
+            1,
+            3
+          ],
+          "approach": [
+            18,
+            61
+          ],
+          "approach_after_sleep": [
+            17,
+            59
+          ],
+          "approach_before_sleep": [
+            1,
+            2
+          ]
+        },
+        {
+          "day": 3,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.5533871054649353,
+          "patience": 0.385224848985672,
+          "mobile": [
+            119,
+            234
+          ],
+          "continue_job": [
+            91,
+            108
+          ],
+          "sprint": [
+            12,
+            33
+          ],
+          "approach": [
+            24,
+            91
+          ],
+          "approach_after_sleep": [
+            11,
+            27
+          ],
+          "approach_before_sleep": [
+            13,
+            64
+          ]
+        },
+        {
+          "day": 3,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.21652671694755554,
+          "patience": 0.4591587781906128,
+          "mobile": [
+            192,
+            264
+          ],
+          "continue_job": [
+            37,
+            47
+          ],
+          "sprint": [
+            5,
+            17
+          ],
+          "approach": [
+            59,
+            140
+          ],
+          "approach_after_sleep": [
+            47,
+            106
+          ],
+          "approach_before_sleep": [
+            12,
+            34
+          ]
+        },
+        {
+          "day": 3,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.764426052570343,
+          "patience": 0.6798275113105774,
+          "mobile": [
+            112,
+            220
+          ],
+          "continue_job": [
+            52,
+            73
+          ],
+          "sprint": [
+            1,
+            13
+          ],
+          "approach": [
+            31,
+            132
+          ],
+          "approach_after_sleep": [
+            27,
+            117
+          ],
+          "approach_before_sleep": [
+            4,
+            15
+          ]
+        },
+        {
+          "day": 3,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.4582570493221283,
+          "patience": 0.16115497052669525,
+          "mobile": [
+            172,
+            266
+          ],
+          "continue_job": [
+            27,
+            33
+          ],
+          "sprint": [
+            6,
+            25
+          ],
+          "approach": [
+            64,
+            153
+          ],
+          "approach_after_sleep": [
+            53,
+            120
+          ],
+          "approach_before_sleep": [
+            11,
+            33
+          ]
+        },
+        {
+          "day": 3,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.5298239588737488,
+          "patience": 0.5666818022727966,
+          "mobile": [
+            126,
+            245
+          ],
+          "continue_job": [
+            38,
+            53
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            0,
+            0
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.45152512192726135,
+          "patience": 0.41412150859832764,
+          "mobile": [
+            131,
+            213
+          ],
+          "continue_job": [
+            84,
+            95
+          ],
+          "sprint": [
+            39,
+            69
+          ],
+          "approach": [
+            40,
+            159
+          ],
+          "approach_after_sleep": [
+            8,
+            37
+          ],
+          "approach_before_sleep": [
+            32,
+            122
+          ]
+        },
+        {
+          "day": 3,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.6739447116851807,
+          "patience": 0.7531021237373352,
+          "mobile": [
+            153,
+            255
+          ],
+          "continue_job": [
+            56,
+            74
+          ],
+          "sprint": [
+            8,
+            21
+          ],
+          "approach": [
+            68,
+            200
+          ],
+          "approach_after_sleep": [
+            20,
+            57
+          ],
+          "approach_before_sleep": [
+            48,
+            143
+          ]
+        },
+        {
+          "day": 3,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.36876606941223145,
+          "patience": 0.6893090605735779,
+          "mobile": [
+            110,
+            259
+          ],
+          "continue_job": [
+            78,
+            115
+          ],
+          "sprint": [
+            1,
+            1
+          ],
+          "approach": [
+            12,
+            30
+          ],
+          "approach_after_sleep": [
+            12,
+            30
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "person": 14,
+          "seconds": 600,
+          "curiosity": 0.7630572319030762,
+          "patience": 0.6910445094108582,
+          "mobile": [
+            48,
+            113
+          ],
+          "continue_job": [
+            42,
+            64
+          ],
+          "sprint": [
+            9,
+            49
+          ],
+          "approach": [
+            35,
+            150
+          ],
+          "approach_after_sleep": [
+            8,
+            36
+          ],
+          "approach_before_sleep": [
+            27,
+            114
+          ]
+        },
+        {
+          "day": 3,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.25786393880844116,
+          "patience": 0.46848857402801514,
+          "mobile": [
+            61,
+            106
+          ],
+          "continue_job": [
+            90,
+            97
+          ],
+          "sprint": [
+            25,
+            49
+          ],
+          "approach": [
+            41,
+            132
+          ],
+          "approach_after_sleep": [
+            7,
+            18
+          ],
+          "approach_before_sleep": [
+            34,
+            114
+          ]
+        },
+        {
+          "day": 3,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.4749782681465149,
+          "patience": 0.18946652114391327,
+          "mobile": [
+            143,
+            251
+          ],
+          "continue_job": [
+            53,
+            75
+          ],
+          "sprint": [
+            5,
+            7
+          ],
+          "approach": [
+            9,
+            28
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            9,
+            28
+          ]
+        },
+        {
+          "day": 4,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.4380161166191101,
+          "patience": 0.6938107013702393,
+          "mobile": [
+            56,
+            264
+          ],
+          "continue_job": [
+            114,
+            145
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            42,
+            151
+          ],
+          "approach_after_sleep": [
+            42,
+            151
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.5489604473114014,
+          "patience": 0.385224848985672,
+          "mobile": [
+            81,
+            184
+          ],
+          "continue_job": [
+            124,
+            156
+          ],
+          "sprint": [
+            5,
+            28
+          ],
+          "approach": [
+            8,
+            36
+          ],
+          "approach_after_sleep": [
+            4,
+            20
+          ],
+          "approach_before_sleep": [
+            4,
+            16
+          ]
+        },
+        {
+          "day": 4,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.21722163259983063,
+          "patience": 0.4591587781906128,
+          "mobile": [
+            144,
+            234
+          ],
+          "continue_job": [
+            50,
+            66
+          ],
+          "sprint": [
+            7,
+            24
+          ],
+          "approach": [
+            11,
+            29
+          ],
+          "approach_after_sleep": [
+            9,
+            21
+          ],
+          "approach_before_sleep": [
+            2,
+            8
+          ]
+        },
+        {
+          "day": 4,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.7632368206977844,
+          "patience": 0.6798275113105774,
+          "mobile": [
+            142,
+            278
+          ],
+          "continue_job": [
+            67,
+            85
+          ],
+          "sprint": [
+            1,
+            9
+          ],
+          "approach": [
+            40,
+            134
+          ],
+          "approach_after_sleep": [
+            37,
+            120
+          ],
+          "approach_before_sleep": [
+            3,
+            14
+          ]
+        },
+        {
+          "day": 4,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.45748284459114075,
+          "patience": 0.16115497052669525,
+          "mobile": [
+            247,
+            364
+          ],
+          "continue_job": [
+            46,
+            60
+          ],
+          "sprint": [
+            1,
+            11
+          ],
+          "approach": [
+            61,
+            167
+          ],
+          "approach_after_sleep": [
+            42,
+            109
+          ],
+          "approach_before_sleep": [
+            19,
+            58
+          ]
+        },
+        {
+          "day": 4,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.5304951667785645,
+          "patience": 0.5666818022727966,
+          "mobile": [
+            112,
+            200
+          ],
+          "continue_job": [
+            86,
+            118
+          ],
+          "sprint": [
+            30,
+            47
+          ],
+          "approach": [
+            17,
+            64
+          ],
+          "approach_after_sleep": [
+            10,
+            39
+          ],
+          "approach_before_sleep": [
+            7,
+            25
+          ]
+        },
+        {
+          "day": 4,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.4478458762168884,
+          "patience": 0.41412150859832764,
+          "mobile": [
+            102,
+            189
+          ],
+          "continue_job": [
+            62,
+            75
+          ],
+          "sprint": [
+            5,
+            14
+          ],
+          "approach": [
+            28,
+            164
+          ],
+          "approach_after_sleep": [
+            7,
+            59
+          ],
+          "approach_before_sleep": [
+            21,
+            105
+          ]
+        },
+        {
+          "day": 4,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.6730378866195679,
+          "patience": 0.7531021237373352,
+          "mobile": [
+            155,
+            291
+          ],
+          "continue_job": [
+            45,
+            79
+          ],
+          "sprint": [
+            4,
+            11
+          ],
+          "approach": [
+            11,
+            35
+          ],
+          "approach_after_sleep": [
+            1,
+            11
+          ],
+          "approach_before_sleep": [
+            10,
+            24
+          ]
+        },
+        {
+          "day": 4,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.3686636984348297,
+          "patience": 0.6893090605735779,
+          "mobile": [
+            87,
+            218
+          ],
+          "continue_job": [
+            105,
+            139
+          ],
+          "sprint": [
+            2,
+            3
+          ],
+          "approach": [
+            1,
+            4
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            1,
+            4
+          ]
+        },
+        {
+          "day": 4,
+          "person": 14,
+          "seconds": 286,
+          "curiosity": 0.7597185373306274,
+          "patience": 0.6910443902015686,
+          "mobile": [
+            47,
+            98
+          ],
+          "continue_job": [
+            8,
+            16
+          ],
+          "sprint": [
+            8,
+            58
+          ],
+          "approach": [
+            16,
+            82
+          ],
+          "approach_after_sleep": [
+            3,
+            12
+          ],
+          "approach_before_sleep": [
+            13,
+            70
+          ]
+        },
+        {
+          "day": 4,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.25342345237731934,
+          "patience": 0.46848857402801514,
+          "mobile": [
+            114,
+            216
+          ],
+          "continue_job": [
+            59,
+            83
+          ],
+          "sprint": [
+            11,
+            44
+          ],
+          "approach": [
+            51,
+            172
+          ],
+          "approach_after_sleep": [
+            5,
+            26
+          ],
+          "approach_before_sleep": [
+            46,
+            146
+          ]
+        },
+        {
+          "day": 4,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.4727642834186554,
+          "patience": 0.18946652114391327,
+          "mobile": [
+            155,
+            257
+          ],
+          "continue_job": [
+            37,
+            50
+          ],
+          "sprint": [
+            5,
+            11
+          ],
+          "approach": [
+            34,
+            104
+          ],
+          "approach_after_sleep": [
+            28,
+            85
+          ],
+          "approach_before_sleep": [
+            6,
+            19
+          ]
+        },
+        {
+          "day": 5,
+          "person": 1,
+          "seconds": 600,
+          "curiosity": 0.4381972849369049,
+          "patience": 0.6938107013702393,
+          "mobile": [
+            52,
+            260
+          ],
+          "continue_job": [
+            72,
+            109
+          ],
+          "sprint": [
+            0,
+            0
+          ],
+          "approach": [
+            41,
+            141
+          ],
+          "approach_after_sleep": [
+            41,
+            141
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "person": 2,
+          "seconds": 600,
+          "curiosity": 0.5481243133544922,
+          "patience": 0.385224848985672,
+          "mobile": [
+            110,
+            222
+          ],
+          "continue_job": [
+            77,
+            93
+          ],
+          "sprint": [
+            12,
+            31
+          ],
+          "approach": [
+            35,
+            112
+          ],
+          "approach_after_sleep": [
+            5,
+            17
+          ],
+          "approach_before_sleep": [
+            30,
+            95
+          ]
+        },
+        {
+          "day": 5,
+          "person": 4,
+          "seconds": 600,
+          "curiosity": 0.2185339629650116,
+          "patience": 0.4591587781906128,
+          "mobile": [
+            162,
+            273
+          ],
+          "continue_job": [
+            46,
+            55
+          ],
+          "sprint": [
+            3,
+            3
+          ],
+          "approach": [
+            30,
+            90
+          ],
+          "approach_after_sleep": [
+            25,
+            75
+          ],
+          "approach_before_sleep": [
+            5,
+            15
+          ]
+        },
+        {
+          "day": 5,
+          "person": 6,
+          "seconds": 600,
+          "curiosity": 0.7620818018913269,
+          "patience": 0.6798275113105774,
+          "mobile": [
+            137,
+            258
+          ],
+          "continue_job": [
+            26,
+            42
+          ],
+          "sprint": [
+            4,
+            20
+          ],
+          "approach": [
+            56,
+            179
+          ],
+          "approach_after_sleep": [
+            52,
+            170
+          ],
+          "approach_before_sleep": [
+            4,
+            9
+          ]
+        },
+        {
+          "day": 5,
+          "person": 9,
+          "seconds": 600,
+          "curiosity": 0.4567280113697052,
+          "patience": 0.16115497052669525,
+          "mobile": [
+            173,
+            250
+          ],
+          "continue_job": [
+            14,
+            25
+          ],
+          "sprint": [
+            1,
+            18
+          ],
+          "approach": [
+            45,
+            107
+          ],
+          "approach_after_sleep": [
+            14,
+            27
+          ],
+          "approach_before_sleep": [
+            31,
+            80
+          ]
+        },
+        {
+          "day": 5,
+          "person": 10,
+          "seconds": 600,
+          "curiosity": 0.5267648100852966,
+          "patience": 0.5666818022727966,
+          "mobile": [
+            133,
+            232
+          ],
+          "continue_job": [
+            39,
+            57
+          ],
+          "sprint": [
+            4,
+            27
+          ],
+          "approach": [
+            16,
+            72
+          ],
+          "approach_after_sleep": [
+            0,
+            0
+          ],
+          "approach_before_sleep": [
+            16,
+            72
+          ]
+        },
+        {
+          "day": 5,
+          "person": 11,
+          "seconds": 600,
+          "curiosity": 0.44668564200401306,
+          "patience": 0.41412150859832764,
+          "mobile": [
+            120,
+            258
+          ],
+          "continue_job": [
+            102,
+            124
+          ],
+          "sprint": [
+            5,
+            13
+          ],
+          "approach": [
+            22,
+            120
+          ],
+          "approach_after_sleep": [
+            10,
+            49
+          ],
+          "approach_before_sleep": [
+            12,
+            71
+          ]
+        },
+        {
+          "day": 5,
+          "person": 12,
+          "seconds": 600,
+          "curiosity": 0.672346293926239,
+          "patience": 0.7531021237373352,
+          "mobile": [
+            137,
+            235
+          ],
+          "continue_job": [
+            66,
+            75
+          ],
+          "sprint": [
+            15,
+            35
+          ],
+          "approach": [
+            13,
+            50
+          ],
+          "approach_after_sleep": [
+            10,
+            33
+          ],
+          "approach_before_sleep": [
+            3,
+            17
+          ]
+        },
+        {
+          "day": 5,
+          "person": 13,
+          "seconds": 600,
+          "curiosity": 0.36802083253860474,
+          "patience": 0.6893090605735779,
+          "mobile": [
+            90,
+            240
+          ],
+          "continue_job": [
+            60,
+            90
+          ],
+          "sprint": [
+            1,
+            3
+          ],
+          "approach": [
+            1,
+            28
+          ],
+          "approach_after_sleep": [
+            0,
+            15
+          ],
+          "approach_before_sleep": [
+            1,
+            13
+          ]
+        },
+        {
+          "day": 5,
+          "person": 15,
+          "seconds": 600,
+          "curiosity": 0.24950769543647766,
+          "patience": 0.46848857402801514,
+          "mobile": [
+            109,
+            218
+          ],
+          "continue_job": [
+            60,
+            83
+          ],
+          "sprint": [
+            6,
+            28
+          ],
+          "approach": [
+            31,
+            102
+          ],
+          "approach_after_sleep": [
+            9,
+            34
+          ],
+          "approach_before_sleep": [
+            22,
+            68
+          ]
+        },
+        {
+          "day": 5,
+          "person": 16,
+          "seconds": 600,
+          "curiosity": 0.47263723611831665,
+          "patience": 0.18946652114391327,
+          "mobile": [
+            183,
+            274
+          ],
+          "continue_job": [
+            41,
+            55
+          ],
+          "sprint": [
+            2,
+            13
+          ],
+          "approach": [
+            35,
+            118
+          ],
+          "approach_after_sleep": [
+            35,
+            118
+          ],
+          "approach_before_sleep": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

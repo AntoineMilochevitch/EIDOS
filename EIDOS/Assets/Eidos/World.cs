@@ -32,12 +32,15 @@ namespace Eidos
         public Vector2 pos, heading;
         public float age, metabolism, fear, curiosity, strength, sociability, patience, impulsivity, pain, speed;
         public float energy = .85f, water = .85f, health = 1, stamina = 1, rest = .8f, safety = 1;
+        public Affect mood=new();
+        public Biography story=new();
         public float stress, dopamine, illness, injured, recovery, sleepTime;
         public bool sleeping, slept, alive = true;
         public Verb action;
         public float Fitness => Mathf.Lerp(1, .52f, Mathf.InverseLerp(55, lifespan, age));
         public float digesting, nausea, sleepDebt, inertia, wasted, actionCost;
         public int deepTicks, sleepBouts, failedAttempts;
+        public int bites, bitesAsleep;
         public bool deep;
         public bool Resting => sleepTime>0;
         public float Drive(Rules r) =>
@@ -57,8 +60,10 @@ namespace Eidos
     [Serializable]
     public partial class World
     {
+        [System.NonSerialized] public bool resilience, autonomy;
         public const int Size = 128, DayTicks = 6000, Capacity = 500;
         public const float Dt = .1f;
+        public bool affective, biographical;
         public int seed, tick, living, revision;
         public uint state;
         public Rules rules;

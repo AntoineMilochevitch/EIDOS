@@ -2,6 +2,10 @@
 
 Le lecteur Windows et l'environnement `.venv` du projet sont prêts à l'emploi sur cette machine. Sur une autre machine, installer les dépendances et reconstruire le lecteur selon le [README](../README.md). Le comportement attendu est `EidosPPO2`.
 
+## Choisir la politique
+
+Par défaut, le réseau MLP décide en fonction des perceptions actuelles. L'option `--arch gru` ajoute une mémoire par individu. Voir [PPO + GRU](GRU.md) pour transférer des poids, reprendre une expérience et mesurer l'effet de la mémoire. Le tableau de bord affiche l'architecture et la longueur des séquences d'apprentissage pour les nouvelles sessions.
+
 ## Démarrer
 
 Depuis la racine du dépôt dans PowerShell, commencer avec Eden, 16 habitants et les 16 places contrôlées par la politique commune.
@@ -91,7 +95,7 @@ Le premier essai CUDA a effectué trois mises à jour puis repris jusqu'à cinq,
 
 ## Détails expérimentaux
 
-- PPO partagé avec 120 entrées locales, deux réseaux distincts acteur et critique, chacun avec deux couches de 128 unités tanh. Aucun préentraînement par imitation. Manger, boire et tenter de dormir sont proposés indépendamment du besoin quand l'agent est libre. Les seuls ordres disponibles pendant un travail ou le repos sont continuer, annuler ou fuir. La poursuite d'une tâche reçoit un biais de 4 logits. Pour représenter une décision de dormir plus durable qu'un pas de marche, l'entrée en repos reçoit un biais de −3 et le maintien du repos de +4,9. Ce sont des choix de conception indépendants des jauges et modifiables par l'apprentissage.
+- Le modèle MLP de référence utilise PPO partagé avec 120 entrées locales, deux réseaux distincts acteur et critique, chacun avec deux couches de 128 unités tanh. Aucun préentraînement par imitation. Manger, boire et tenter de dormir sont proposés indépendamment du besoin quand l'agent est libre. Les seuls ordres disponibles pendant un travail ou le repos sont continuer, annuler ou fuir. La poursuite d'une tâche reçoit un biais de 4 logits. Pour représenter une décision de dormir plus durable qu'un pas de marche, l'entrée en repos reçoit un biais de −3 et le maintien du repos de +4,9. Ce sont des choix de conception indépendants des jauges et modifiables par l'apprentissage.
 - Les mouvements sont échantillonnés selon deux gaussiennes puis bornés par tanh. Ils contribuent au ratio uniquement pour marcher ou courir. Les trajectoires suivent les identités de vie ML-Agents, indépendamment de l'ordre des lignes.
 - L'actualisation vaut exp(−1/180) par seconde, avec GAE λ = 0,97, Adam à 0,0003, mini-lots de 512, coefficient d'entropie 0,005, écrêtage PPO de 0,2 et norme de gradient plafonnée à 0,5. Une fin de fenêtre conserve l'estimation de valeur future. Un décès annule cette valeur.
 - En cas d'extinction avant la fin du jour, les trajectoires restent en attente jusqu'à une fenêtre de collecte complète sur une autre carte. Après huit extinctions consécutives, le programme signale le blocage. Cette référence PPO utilise tous les agents à la frontière nocturne. La consolidation individuelle, LeWM et la curiosité prédictive restent des travaux distincts.

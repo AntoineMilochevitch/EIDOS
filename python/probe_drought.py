@@ -4,30 +4,23 @@ import json
 
 import torch
 
-from ppo import Policy
+from ppo import make_policy
 from rollout import DAY, ROOT, Simulator, collect
 
 
 class Probe:
-    def __init__(self, actor, hide):
-        self.actor = actor
+    def __init__(self, hide):
         self.hide = hide
         self.at_onset = None
-
-    def observe(self, obs):
-        if self.hide:
-            obs = obs.clone()
-            obs[:, 118] = obs[:, 119]  # Seul le préavis disparaît, le climat reste identique.
-        return obs
 
     def __call__(self, obs):
         if self.at_onset is None and obs[0, 119] > .5:
             self.at_onset = dict(alive=len(obs), stocked=int((obs[:, 65] > 0).sum()),
                                  hydration=obs[:, 1].mean().item())
-        return self.actor(self.observe(obs))
-
-    def value(self, obs):
-        return self.actor.value(self.observe(obs))
+        if self.hide:
+            obs = obs.clone()
+            obs[:, 118] = obs[:, 119]  # Seul le préavis disparaît, le climat reste identique.
+        return obs
 
 
 def main():
@@ -41,20 +34,19 @@ def main():
         parser.error("Nombre de cartes ou graine hors limites")
     folder = ROOT / "runs/ppo" / cfg.run
     saved = torch.load(folder / "best.pt", map_location="cpu", weights_only=True)
-    if saved["version"] != 2:
+    if saved["version"] not in (2, 3):
         parser.error("Ce test demande un modèle EidosPPO2")
     cfg.scenario, cfg.learners, cfg.population, cfg.show = "Drought", 16, 16, False
     torch.set_num_threads(1)
-    actor = Policy().eval()
-    actor.load_state_dict(saved["model"])
+    actor = make_policy("gru" if saved["version"] == 3 else "mlp", weights=saved["model"])
     rows = []
     sim = Simulator(cfg, folder)
     try:
         for seed in range(cfg.seed, cfg.seed + cfg.maps):
             for hide in (False, True):
                 torch.manual_seed(seed)
-                probe = Probe(actor, hide)
-                _, stats = collect(sim, probe, seed, DAY, cfg, False)
+                probe = Probe(hide)
+                _, stats = collect(sim, actor, seed, DAY, cfg, False, observe=probe)
                 rows.append(dict(seed=seed, warning=not hide, onset=probe.at_onset,
                                  survivors=round(cfg.learners * stats["survival"])))
     finally:

@@ -12,6 +12,14 @@ namespace Eidos
         public World.View[] views;
         public bool connected, paused, ppo;
         bool watch;
+        string lifeDir;
+        public bool Autonomy {get; private set;}
+        public bool Resilience {get; private set;}
+        public bool Predictive {get; private set;}
+        public bool Persistent => !string.IsNullOrEmpty(lifeDir);
+        bool affects, biography, longMemory, adaptiveMood;
+        bool[] managed;
+        public bool Managed(int index) => connected && managed[index];
         public int rate=1, count=100, seed=42, controlled;
         public WorldSettings settings;
         public Scenario scenario;
@@ -60,6 +68,14 @@ namespace Eidos
             seed=Argument("--seed",settings.seed);
             connected=Array.IndexOf(Environment.GetCommandLineArgs(),"--llapi")>=0;
             ppo=connected && Argument("--ppo",0)==1;
+            lifeDir=ppo ? Option("--life-dir","") : "";
+            affects=(!connected || Persistent) && Argument("--affect",settings.rules.enableAffect ? 1 : 0)!=0;
+            biography=affects && Argument("--biography",settings.rules.enableBiography ? 1 : 0)!=0;
+            longMemory=biography && Argument("--long-memory",settings.rules.longMemory ? 1 : 0)!=0;
+            adaptiveMood=longMemory && Argument("--adaptive-mood",settings.rules.adaptiveMood ? 1 : 0)!=0;
+            Predictive=Persistent && affects && Argument("--lewm",0)==1;
+            Resilience=Predictive && biography && Argument("--resilience",0)==1;
+            Autonomy=Resilience && Argument("--autonomy",0)==1;
             watch=ppo && Argument("--watch",0)==1;
             int preset=settings.Get(scenario).populationOverride;
             count=Mathf.Clamp(Argument("--population",preset>0 ? preset : connected ? settings.learners : settings.population),1,World.Capacity);
@@ -73,6 +89,7 @@ namespace Eidos
                 agents=new EidosAgent[controlled];
                 for(int i=0;i<controlled;i++) agents[i]=EidosAgent.Create(this,i);
                 academy.OnEnvironmentReset+=RemoteReset;
+                academy.AgentPreStep+=RequestLiving;
                 Application.runInBackground=true;
                 QualitySettings.vSyncCount=0;
                 Application.targetFrameRate=watch ? 60 : -1;
@@ -82,16 +99,61 @@ namespace Eidos
         }
         void OnDestroy()
         {
-            if(connected && Academy.IsInitialized) Academy.Instance.OnEnvironmentReset-=RemoteReset;
+            if(connected && Academy.IsInitialized)
+            {
+                Academy.Instance.OnEnvironmentReset-=RemoteReset;
+                Academy.Instance.AgentPreStep-=RequestLiving;
+            }
+        }
+        World decisionWorld;
+        public bool AcceptActions => decisionWorld==world;
+        void RequestLiving(int step)
+        {
+            // The very first Academy reset occurs before AgentPreStep. Subsequent
+            // remote resets can arrive later, while the communicator awaits actions.
+            decisionWorld=world;
+            foreach(var agent in agents)
+                if(agent.slot>=0 && world.people[agent.slot].alive) agent.RequestDecision();
         }
         void RemoteReset()
         {
             if(ppo) seed=Mathf.RoundToInt(Academy.Instance.EnvironmentParameters.GetWithDefault("map_seed",seed));
-            ResetWorld();
+            string input=Persistent ? Path.Combine(lifeDir,"start.json") : "";
+            if(Persistent && File.Exists(input))
+            {
+                var saved=JsonUtility.FromJson<World>(File.ReadAllText(input));
+                if(saved.seed!=seed || saved.people.Count!=count || saved.profile.scenario!=scenario ||
+                   saved.tick%World.DayTicks!=0 || saved.living==0 || saved.affective!=affects || saved.biographical!=biography || saved.rules.longMemory!=longMemory ||
+                   saved.rules.adaptiveMood!=adaptiveMood)
+                    throw new InvalidDataException("Monde persistant incompatible");
+                Bind(saved);
+            }
+            else ResetWorld();
         }
         public void ResetWorld()
         {
-            world=new World(seed,count,settings.rules,settings.Get(scenario));
+            var rules=settings.rules;
+            if(rules.longMemory!=longMemory || rules.adaptiveMood!=adaptiveMood)
+            {
+                rules=JsonUtility.FromJson<Rules>(JsonUtility.ToJson(rules));
+                rules.longMemory=longMemory;
+                rules.adaptiveMood=adaptiveMood;
+            }
+            Bind(new World(seed,count,rules,settings.Get(scenario)){affective=affects,biographical=biography});
+        }
+        void Bind(World saved)
+        {
+            world=saved;
+            world.resilience=Resilience;
+            world.autonomy=Autonomy;
+            managed=new bool[count];
+            int next=0;
+            for(int i=0;i<controlled;i++)
+            {
+                while(next<count && !world.people[next].alive) next++;
+                if(agents!=null) agents[i].slot=next<count ? next : -1;
+                if(next<count) managed[next++]=true;
+            }
             actions=new Intent[count]; views=new World.View[count]; drive=new float[count]; terminal=new bool[count];
             accumulator=0; orderSlot=-1;
             Sense();
@@ -117,8 +179,15 @@ namespace Eidos
         public void Save()
         {
             if(connected) return;
-            File.WriteAllText(SavePath,JsonUtility.ToJson(world));
+            WriteWorld(SavePath);
             status="Monde sauvegardé";
+        }
+        void WriteWorld(string path)
+        {
+            string pending=path+".writing";
+            File.WriteAllText(pending,JsonUtility.ToJson(world));
+            if(File.Exists(path)) File.Replace(pending,path,null);
+            else File.Move(pending,path);
         }
         public void Load()
         {
@@ -126,7 +195,7 @@ namespace Eidos
             var saved=JsonUtility.FromJson<World>(File.ReadAllText(SavePath));
             if(saved.cells.Length!=World.Size*World.Size || saved.people.Count==0) return;
             count=saved.people.Count; seed=saved.seed;
-            scenario=saved.profile.scenario; ResetWorld(); world=saved; Sense(); status="Monde restauré";
+            scenario=saved.profile.scenario; Bind(saved); status="Monde restauré";
         }
         void Update()
         {
@@ -150,11 +219,9 @@ namespace Eidos
             // PPO communicates every simulated second. Keep the physics clock at 10 Hz.
             if(connected && (!ppo || world.tick%10==0))
             {
-                var previous=world;
-                for(int i=0;i<controlled;i++) if(world.people[i].alive) agents[i].RequestDecision();
                 Academy.Instance.EnvironmentStep();
                 // Python may have reset the world instead of supplying actions.
-                if(ppo && previous!=world) return;
+                if(ppo && decisionWorld!=world) return;
             }
             for(int i=0;i<count;i++)
             {
@@ -167,7 +234,7 @@ namespace Eidos
                     world.interventions.Add($"{world.tick}|Action|{p.id}|{order}");
                     status="Ordre exécuté";
                 }
-                else if(i>=controlled) actions[i]=world.Demo(p,views[i]);
+                else if(!managed[i]) actions[i]=world.Demo(p,views[i]);
             }
             orderSlot=-1;
             world.Step(actions,views);
@@ -175,12 +242,13 @@ namespace Eidos
             if(connected)
             {
                 int active=0;
-                for(int i=0;i<controlled;i++)
+                foreach(var agent in agents)
                 {
-                    if(terminal[i]) continue;
+                    int i=agent.slot;
+                    if(i<0 || terminal[i]) continue;
                     Person p=world.people[i];
                     if(p.alive) active++;
-                    agents[i].AddReward(drive[i]-p.Drive(world.rules)-p.actionCost+(p.alive ? World.Dt*world.rules.livingPerSecond : -world.rules.deathPenalty));
+                    agent.AddReward(drive[i]-p.Drive(world.rules)-p.actionCost+(p.alive ? World.Dt*world.rules.livingPerSecond : -world.rules.deathPenalty));
                     // A timed action may finish partway through the second. Do not start it twice.
                     if(ppo && p.jobTotal==0 && actions[i].verb!=Verb.Sleep && actions[i].verb!=Verb.Run)
                     {
@@ -189,10 +257,24 @@ namespace Eidos
                     if(!p.alive)
                     {
                         views[i]=world.Observe(p);
-                        agents[i].EndEpisode(); terminal[i]=true;
+                        agent.EndEpisode(); terminal[i]=true;
                     }
                 }
-                if(active==0) { seed++; ResetWorld(); }
+                // The observer and the learners stop together at a day boundary. If the
+                // cohort dies earlier, let the other inhabitants finish the day unaided.
+                if(Persistent && active==0)
+                    while(world.living>0 && world.tick%World.DayTicks!=0)
+                    {
+                        for(int i=0;i<count;i++)
+                            if(world.people[i].alive) actions[i]=world.Demo(world.people[i],views[i]);
+                        world.Step(actions,views);
+                        Sense();
+                    }
+                if(Persistent && (world.tick%World.DayTicks==0 || world.living==0))
+                    WriteWorld(Path.Combine(lifeDir,"end.json"));
+                // LLAPI needs a decision packet after the final terminal. Python discards
+                // this placeholder and explicitly loads the committed snapshot on reset.
+                if(active==0) { if(!Persistent) seed++; ResetWorld(); }
             }
 
         }

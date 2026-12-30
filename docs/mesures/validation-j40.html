@@ -1,0 +1,5345 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIDOS · La survie après 40 jours</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a141b;color:#eff6fa;font:15px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;padding:34px 26px 56px;margin:auto}h1{font-size:clamp(28px,4vw,44px);line-height:1.13;letter-spacing:-.04em;margin:.4em 0}h2{font-size:20px;margin:0 0 8px}p{color:#b6c8d4;margin:5px 0 16px}.label{letter-spacing:.13em;font-weight:650;font-size:12px;color:#76e4c3}
+nav,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:23px 0 18px}button{background:#12232e;color:#cedfe8;border:1px solid #324752;border-radius:20px;padding:9px 16px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#0a231c;background:#7ceacf;border-color:#7ceacf;font-weight:600}.legend{margin:0 0 0 auto;gap:13px;font-size:14px}.a{color:#78ebc7}.b{color:#ffb574}
+.grid,.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:16px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}section,article{background:#101f29;border:1px solid #263d4a;border-radius:16px;padding:19px;min-width:0}article{padding:16px}article b{display:block;font-size:26px;margin:5px 0}article small,small{color:#b1c6d3;font-size:13px}section{margin-bottom:16px}.grid section{margin:0}svg{width:100%;display:block}text{fill:#adc3d2;font-size:13px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:9px 12px;text-align:right;border-top:1px solid #273c49}th{font-size:13px;font-weight:500;color:#b1c6d3}td:first-child,th:first-child{text-align:left;padding-left:1px}.scroll{overflow:auto}summary{cursor:pointer;color:#76e4c3}details{padding:12px 0}details p{max-width:88ch}p:last-child{margin-bottom:0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.legend{margin:8px 0 0;width:100%}main{padding:20px 14px}article{padding:12px}article b{font-size:22px}}
+</style>
+<main><div class="label">EIDOS &nbsp; / &nbsp; PHASE 8.1 &nbsp; • &nbsp; 40 JOURS</div>
+<h1>Apprendre à éviter les prédateurs</h1>
+<p>Trois cartes, chacune simulée deux fois avec les mêmes 16 adultes au départ. Seul le groupe adaptatif apprend à ajuster sa direction, la marche et la course face au danger.</p>
+<nav id="tabs"><div class="legend"><span class="a">● Adaptatif</span><span class="b">● Témoin</span></div></nav>
+<div id="results" aria-live="polite"></div>
+<details><summary>Comment lire ces résultats</summary>
+<p>Chaque point correspond à une fin de journée. Un même monde est simulé en modes adaptive et balanced. Les décisions ultérieures divergent, les agents partagent les mêmes ressources. Les individus ne sont donc pas des répétitions indépendantes. Les deux scénarios normaux ont cinq prédateurs, le scénario Hunt en a trente.</p>
+<p>Une alerte commence à l’état de veille quand l’agent perçoit un indice directionnel de menace après 30 secondes sans signal. Les débuts retenus sont espacés de plus de 60 secondes. Seuls les agents sous leur seuil de confort sont suivis pour la ressource concernée. Un apport correspond à un gain de plus de cinq points en une seconde, digestion comprise pour la nourriture.</p>
+<p>Pour la comparaison à situation proche, on cherche chez le même agent une période sans signal initial, à réserve, visibilité de la ressource et heure voisines. Un décès avant l’apport compte comme une absence de récupération. Les fenêtres tronquées à la fin de l’essai sont exclues.</p>
+<p>Pour reconnaître un profil on compare ses préférences relatives au groupe sur 6 000 situations identiques. La correction motrice est neutralisée. À chaque date on cherche si l’individu le plus proche à J40 reste lui-même. Une égalité ne compte pas. Moins de trois survivants rend ce test non interprétable.</p>
+</details></main>
+<script>
+const data=[
+  {
+    "name": "adaptive40Hunt43",
+    "settings": {
+      "population": 16,
+      "learners": 16,
+      "seed": 43,
+      "scenario": "Hunt",
+      "affect": true,
+      "learn": false,
+      "predictive": true,
+      "shadow": false,
+      "adapt_lewm": true,
+      "biography": true,
+      "emotion_policy": "adaptive"
+    },
+    "repeated_day5": true,
+    "days": 40,
+    "population": {
+      "alive": 3,
+      "thirst": 3,
+      "hunger": 0,
+      "attack": 10,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 142084,
+      "emotion_updates": 181,
+      "emotion_trials": 461,
+      "adapted": 179,
+      "consolidations": 487,
+      "policy_replayed": 17201,
+      "policy_checks": 223,
+      "policy_rejected": 42,
+      "world_replayed": 27913,
+      "world_checks": 474,
+      "world_rejected": 245
+    },
+    "decision_change": 0.04117007788444122,
+    "sleep_change": 0.008993280670594022,
+    "critical": 0.01754595827544357,
+    "stress": 0.26998041031733716,
+    "valence": -0.028691465870032535,
+    "thirst_critical": 0.007657442049538838,
+    "hunger_critical": 0.01082458272693793,
+    "lewm": [
+      {
+        "count": 47984,
+        "score": 0.5956754684448242,
+        "skill": {
+          "water": 0.3428179635733778,
+          "valence": 0.40731040750497904,
+          "alarm": 0.0848394122932481
+        }
+      },
+      {
+        "count": 47984,
+        "score": 0.6007963418960571,
+        "skill": {
+          "water": 0.33846120999945883,
+          "valence": 0.3874536051081865,
+          "alarm": 0.08189459226924989
+        }
+      }
+    ],
+    "ids": [
+      4,
+      7,
+      10
+    ],
+    "series": [
+      {
+        "day": 1,
+        "living": 11,
+        "transitions": 8081,
+        "bites": 72,
+        "attack_deaths": 5,
+        "thirst_deaths": 0,
+        "critical": 0.1347605437040329,
+        "alarm": 0.13689684867858887,
+        "mood": -0.2968111014501615,
+        "threat_direction": -1.028168797492981,
+        "threat_run": 1.367078423500061
+      },
+      {
+        "day": 2,
+        "living": 9,
+        "transitions": 5889,
+        "bites": 82,
+        "attack_deaths": 5,
+        "thirst_deaths": 2,
+        "critical": 0.08303616940975189,
+        "alarm": 0.07369169592857361,
+        "mood": -0.13183151268296772,
+        "threat_direction": -1.166869044303894,
+        "threat_run": 1.1541482210159302
+      },
+      {
+        "day": 3,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 89,
+        "attack_deaths": 5,
+        "thirst_deaths": 2,
+        "critical": 0.008148147724568844,
+        "alarm": 0.07276012003421783,
+        "mood": -0.008984468566874662,
+        "threat_direction": -1.1095579862594604,
+        "threat_run": 1.0807766914367676
+      },
+      {
+        "day": 4,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 91,
+        "attack_deaths": 5,
+        "thirst_deaths": 2,
+        "critical": 0.0,
+        "alarm": 0.04154856503009796,
+        "mood": -0.01278665123714341,
+        "threat_direction": -1.031456708908081,
+        "threat_run": 1.0539298057556152
+      },
+      {
+        "day": 5,
+        "living": 8,
+        "transitions": 5264,
+        "bites": 116,
+        "attack_deaths": 6,
+        "thirst_deaths": 2,
+        "critical": 0.0009498480358161032,
+        "alarm": 0.09243188053369522,
+        "mood": -0.076124350016471,
+        "threat_direction": -0.8504782319068909,
+        "threat_run": 0.7640240788459778
+      },
+      {
+        "day": 6,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 117,
+        "attack_deaths": 6,
+        "thirst_deaths": 2,
+        "critical": 0.04458333179354668,
+        "alarm": 0.048090603202581406,
+        "mood": -0.022275258088484406,
+        "threat_direction": -0.8658693432807922,
+        "threat_run": 0.8390149474143982
+      },
+      {
+        "day": 7,
+        "living": 7,
+        "transitions": 4359,
+        "bites": 118,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0364762544631958,
+        "alarm": 0.022204821929335594,
+        "mood": 0.06247098883613944,
+        "threat_direction": -0.8255922198295593,
+        "threat_run": 0.8173951506614685
+      },
+      {
+        "day": 8,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 119,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.03167813643813133,
+        "mood": 0.022302376638565744,
+        "threat_direction": -0.869748592376709,
+        "threat_run": 0.7386109232902527
+      },
+      {
+        "day": 9,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 120,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.021190475672483444,
+        "alarm": 0.05532941594719887,
+        "mood": 0.0040654675103724,
+        "threat_direction": -0.8472478985786438,
+        "threat_run": 0.8295817971229553
+      },
+      {
+        "day": 10,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 121,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0019047618843615055,
+        "alarm": 0.0341687835752964,
+        "mood": 0.022850904148072004,
+        "threat_direction": -0.7469700574874878,
+        "threat_run": 0.8658789992332458
+      },
+      {
+        "day": 11,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 121,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.018809523433446884,
+        "alarm": 0.022852953523397446,
+        "mood": 0.013203211394803864,
+        "threat_direction": -0.7717763185501099,
+        "threat_run": 0.8424295783042908
+      },
+      {
+        "day": 12,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 123,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0059523810632526875,
+        "alarm": 0.046715959906578064,
+        "mood": -0.010775413364171982,
+        "threat_direction": -0.8524803519248962,
+        "threat_run": 0.9074522256851196
+      },
+      {
+        "day": 13,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 125,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.051428571343421936,
+        "alarm": 0.1007508635520935,
+        "mood": -0.0853018734071936,
+        "threat_direction": -0.6384677886962891,
+        "threat_run": 0.6108651757240295
+      },
+      {
+        "day": 14,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 125,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.03617856651544571,
+        "mood": 0.04404980589502624,
+        "threat_direction": -0.6478748321533203,
+        "threat_run": 0.6064889430999756
+      },
+      {
+        "day": 15,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 125,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.022014383226633072,
+        "mood": 0.03618988447955677,
+        "threat_direction": -0.668170690536499,
+        "threat_run": 0.5298099517822266
+      },
+      {
+        "day": 16,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 125,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.017280761152505875,
+        "mood": 0.049945487757213414,
+        "threat_direction": -0.6735139489173889,
+        "threat_run": 0.4945879578590393
+      },
+      {
+        "day": 17,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 125,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.021742738783359528,
+        "mood": 0.03437605420393603,
+        "threat_direction": -0.6755994558334351,
+        "threat_run": 0.5327198505401611
+      },
+      {
+        "day": 18,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 129,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.05687428265810013,
+        "mood": 0.04356090085847037,
+        "threat_direction": -0.6842594742774963,
+        "threat_run": 0.6033486723899841
+      },
+      {
+        "day": 19,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 135,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0906955748796463,
+        "mood": 0.031451280627931864,
+        "threat_direction": -0.6223393678665161,
+        "threat_run": 0.7571023106575012
+      },
+      {
+        "day": 20,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 136,
+        "attack_deaths": 6,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.04847429320216179,
+        "mood": -0.014444730111530848,
+        "threat_direction": -0.660075843334198,
+        "threat_run": 0.6791480779647827
+      },
+      {
+        "day": 21,
+        "living": 6,
+        "transitions": 4189,
+        "bites": 146,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0019097636686637998,
+        "alarm": 0.0362631157040596,
+        "mood": -0.035799181293744674,
+        "threat_direction": -0.6224563717842102,
+        "threat_run": 0.6516136527061462
+      },
+      {
+        "day": 22,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 147,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.006666666828095913,
+        "alarm": 0.04193269833922386,
+        "mood": -0.07835678554450472,
+        "threat_direction": -0.6364147067070007,
+        "threat_run": 0.574995219707489
+      },
+      {
+        "day": 23,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 148,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.008055555634200573,
+        "alarm": 0.04207167029380798,
+        "mood": 0.14806121106569967,
+        "threat_direction": -0.6421669125556946,
+        "threat_run": 0.5819852948188782
+      },
+      {
+        "day": 24,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 149,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.03936333954334259,
+        "mood": 0.06334085389971733,
+        "threat_direction": -0.6647757887840271,
+        "threat_run": 0.6373457312583923
+      },
+      {
+        "day": 25,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 149,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.06180768832564354,
+        "mood": -0.047234086940685906,
+        "threat_direction": -0.713687539100647,
+        "threat_run": 0.4869277775287628
+      },
+      {
+        "day": 26,
+        "living": 5,
+        "transitions": 3323,
+        "bites": 160,
+        "attack_deaths": 8,
+        "thirst_deaths": 3,
+        "critical": 0.0015046644257381558,
+        "alarm": 0.09864260256290436,
+        "mood": -0.04940888658165932,
+        "threat_direction": -0.6959118247032166,
+        "threat_run": 0.4838288724422455
+      },
+      {
+        "day": 27,
+        "living": 4,
+        "transitions": 2768,
+        "bites": 170,
+        "attack_deaths": 9,
+        "thirst_deaths": 3,
+        "critical": 0.001806358341127634,
+        "alarm": 0.0776740089058876,
+        "mood": -0.1211935505270958,
+        "threat_direction": -0.6903964281082153,
+        "threat_run": 0.408995121717453
+      },
+      {
+        "day": 28,
+        "living": 3,
+        "transitions": 2011,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.002486325101926923,
+        "alarm": 0.016516704112291336,
+        "mood": 0.23526756465435028,
+        "threat_direction": -0.6867530941963196,
+        "threat_run": 0.4035000205039978
+      },
+      {
+        "day": 29,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.006042426452040672,
+        "mood": 0.29204562803109485,
+        "threat_direction": -0.6958881616592407,
+        "threat_run": 0.37109509110450745
+      },
+      {
+        "day": 30,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.00853660050779581,
+        "mood": 0.1406940221786499,
+        "threat_direction": -0.7137822508811951,
+        "threat_run": 0.44299396872520447
+      },
+      {
+        "day": 31,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0007923463708721101,
+        "mood": 0.12490240608652432,
+        "threat_direction": -0.7137822508811951,
+        "threat_run": 0.44299396872520447
+      },
+      {
+        "day": 32,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0020388599950820208,
+        "mood": 0.05125114011267821,
+        "threat_direction": -0.7107919454574585,
+        "threat_run": 0.43396902084350586
+      },
+      {
+        "day": 33,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.01683390885591507,
+        "mood": 0.05431725767751535,
+        "threat_direction": -0.714130163192749,
+        "threat_run": 0.42095887660980225
+      },
+      {
+        "day": 34,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.005231956951320171,
+        "mood": -0.11718770551184814,
+        "threat_direction": -0.7097108364105225,
+        "threat_run": 0.404239296913147
+      },
+      {
+        "day": 35,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.004454484209418297,
+        "mood": 0.06139604626999547,
+        "threat_direction": -0.711371898651123,
+        "threat_run": 0.3942459523677826
+      },
+      {
+        "day": 36,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0013257773825898767,
+        "mood": 0.10449058562517166,
+        "threat_direction": -0.711371898651123,
+        "threat_run": 0.3942459523677826
+      },
+      {
+        "day": 37,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0018223030492663383,
+        "mood": 0.146399877499789,
+        "threat_direction": -0.7090473771095276,
+        "threat_run": 0.42753151059150696
+      },
+      {
+        "day": 38,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0014908795710653067,
+        "mood": 0.14188209424416223,
+        "threat_direction": -0.7101375460624695,
+        "threat_run": 0.41897594928741455
+      },
+      {
+        "day": 39,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.004026423208415508,
+        "mood": -0.06536790976921718,
+        "threat_direction": -0.7101375460624695,
+        "threat_run": 0.41897594928741455
+      },
+      {
+        "day": 40,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 180,
+        "attack_deaths": 10,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.007429315708577633,
+        "mood": 0.0781429832180341,
+        "threat_direction": -0.7011290192604065,
+        "threat_run": 0.5018335580825806
+      }
+    ],
+    "profiles": {
+      "5": {
+        "self_similarity": 0.8149159550666809,
+        "others_similarity": -0.38470420241355896,
+        "matches": [
+          4,
+          7,
+          10
+        ],
+        "disagreement_start": 0.019722221419215202,
+        "disagreement_final": 0.060722220689058304,
+        "similarity": [
+          [
+            0.9456877708435059,
+            -0.9031894207000732,
+            -0.6313830018043518
+          ],
+          [
+            -0.7347104549407959,
+            0.8033186197280884,
+            0.09895141422748566
+          ],
+          [
+            -0.33250463008880615,
+            0.19461092352867126,
+            0.6957416534423828
+          ]
+        ]
+      },
+      "10": {
+        "self_similarity": 0.5749446749687195,
+        "others_similarity": -0.3501260578632355,
+        "matches": [
+          4,
+          7
+        ],
+        "disagreement_start": 0.04694444313645363,
+        "disagreement_final": 0.060722220689058304,
+        "similarity": [
+          [
+            0.9695398807525635,
+            -0.9324343800544739,
+            -0.6224040389060974
+          ],
+          [
+            -0.9689820408821106,
+            0.9699018001556396,
+            0.4756067097187042
+          ],
+          [
+            0.8434197306632996,
+            -0.8959623575210571,
+            -0.21460765600204468
+          ]
+        ]
+      },
+      "20": {
+        "self_similarity": 0.969865620136261,
+        "others_similarity": -0.3792341947555542,
+        "matches": [
+          4,
+          7,
+          10
+        ],
+        "disagreement_start": 0.04716666787862778,
+        "disagreement_final": 0.060722220689058304,
+        "similarity": [
+          [
+            0.9951814413070679,
+            -0.9755546450614929,
+            -0.5677303075790405
+          ],
+          [
+            -0.9614057540893555,
+            0.9834102988243103,
+            0.39061596989631653
+          ],
+          [
+            -0.6256519556045532,
+            0.46432146430015564,
+            0.9310051798820496
+          ]
+        ]
+      },
+      "30": {
+        "self_similarity": 0.9551200866699219,
+        "others_similarity": -0.38808634877204895,
+        "matches": [
+          4,
+          7,
+          10
+        ],
+        "disagreement_start": 0.05188889056444168,
+        "disagreement_final": 0.060722220689058304,
+        "similarity": [
+          [
+            0.9971328973770142,
+            -0.9742675423622131,
+            -0.5811743140220642
+          ],
+          [
+            -0.9538005590438843,
+            0.9893628358840942,
+            0.33461830019950867
+          ],
+          [
+            -0.5781570076942444,
+            0.42426300048828125,
+            0.8788644075393677
+          ]
+        ]
+      }
+    },
+    "alerts": {
+      "episodes": 275,
+      "run_at_onset": 47,
+      "food": {
+        "low": 98,
+        "restored": 33,
+        "died_without_recovery": 3,
+        "matched": 87,
+        "exposed": 31,
+        "quiet": 38
+      },
+      "water": {
+        "low": 119,
+        "restored": 70,
+        "died_without_recovery": 1,
+        "matched": 114,
+        "exposed": 67,
+        "quiet": 63
+      }
+    },
+    "hunger_cases": [],
+    "periods": {
+      "full": {
+        "seconds": 142084,
+        "living": 3,
+        "bites": 180,
+        "attacks": 10,
+        "bites_per_1000": 1.2668562258945413,
+        "critical": 0.01754595827544357,
+        "stress": 0.26998041031733716,
+        "alarm": 0.048775761551969624,
+        "thirst_critical": 0.007657442049538838,
+        "hunger_critical": 0.01082458272693793,
+        "valence": -0.028691465870032535
+      },
+      "first": {
+        "seconds": 30034,
+        "living": 8,
+        "bites": 116,
+        "attacks": 6,
+        "bites_per_1000": 3.862289405340614,
+        "critical": 0.05417193690815497,
+        "stress": 0.3199330368318324,
+        "alarm": 0.0880356312836027,
+        "thirst_critical": 0.03009922095680055,
+        "hunger_critical": 0.027235800234540496,
+        "valence": -0.20589648863403506
+      },
+      "after": {
+        "seconds": 112050,
+        "living": 3,
+        "bites": 64,
+        "attacks": 4,
+        "bites_per_1000": 0.571173583221776,
+        "critical": 0.007728692391866112,
+        "stress": 0.2565910557012162,
+        "alarm": 0.03825250472448308,
+        "thirst_critical": 0.0016421239977700004,
+        "hunger_critical": 0.006425702703525742,
+        "valence": 0.018806755046469493
+      },
+      "last": {
+        "seconds": 18000,
+        "living": 3,
+        "bites": 0,
+        "attacks": 0,
+        "bites_per_1000": 0.0,
+        "critical": 0.0,
+        "stress": 0.22498828917741776,
+        "alarm": 0.004544625530252233,
+        "thirst_critical": 0.0,
+        "hunger_critical": 0.0,
+        "valence": 0.1058747947216034
+      }
+    }
+  },
+  {
+    "name": "adaptive40Normal42",
+    "settings": {
+      "population": 16,
+      "learners": 16,
+      "seed": 42,
+      "scenario": "Normal",
+      "affect": true,
+      "learn": false,
+      "predictive": true,
+      "shadow": false,
+      "adapt_lewm": true,
+      "biography": true,
+      "emotion_policy": "adaptive"
+    },
+    "repeated_day5": true,
+    "days": 40,
+    "population": {
+      "alive": 8,
+      "thirst": 3,
+      "hunger": 5,
+      "attack": 0,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 240922,
+      "emotion_updates": 303,
+      "emotion_trials": 769,
+      "adapted": 274,
+      "consolidations": 835,
+      "policy_replayed": 29683,
+      "policy_checks": 404,
+      "policy_rejected": 101,
+      "world_replayed": 47495,
+      "world_checks": 819,
+      "world_rejected": 472
+    },
+    "decision_change": 0.06600373165974048,
+    "sleep_change": 0.00956131145117955,
+    "critical": 0.04299316798397719,
+    "stress": 0.28330869958999755,
+    "valence": -0.15112878112600134,
+    "thirst_critical": 0.013078921804960753,
+    "hunger_critical": 0.02622010451191549,
+    "lewm": [
+      {
+        "count": 47984,
+        "score": 0.5962334275245667,
+        "skill": {
+          "water": 0.34267011618265986,
+          "valence": 0.4073015446690452,
+          "alarm": 0.08459831334882606
+        }
+      },
+      {
+        "count": 47984,
+        "score": 0.6046499013900757,
+        "skill": {
+          "water": 0.33724374508083654,
+          "valence": 0.3759380225991751,
+          "alarm": 0.08490999160953083
+        }
+      }
+    ],
+    "ids": [
+      5,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      16
+    ],
+    "series": [
+      {
+        "day": 1,
+        "living": 16,
+        "transitions": 9600,
+        "bites": 1,
+        "attack_deaths": 0,
+        "thirst_deaths": 0,
+        "critical": 0.037812501192092896,
+        "alarm": 0.013016512617468834,
+        "mood": -0.09831042611040175,
+        "threat_direction": -0.7793334722518921,
+        "threat_run": 0.12861375510692596
+      },
+      {
+        "day": 2,
+        "living": 16,
+        "transitions": 9600,
+        "bites": 1,
+        "attack_deaths": 0,
+        "thirst_deaths": 0,
+        "critical": 0.06479166448116302,
+        "alarm": 0.008223538286983967,
+        "mood": -0.12394648135159514,
+        "threat_direction": -0.7399755120277405,
+        "threat_run": 0.9015545845031738
+      },
+      {
+        "day": 3,
+        "living": 14,
+        "transitions": 9351,
+        "bites": 1,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.11966634541749954,
+        "alarm": 0.0020235092379152775,
+        "mood": -0.10869200261575836,
+        "threat_direction": -0.7399755120277405,
+        "threat_run": 0.9015545845031738
+      },
+      {
+        "day": 4,
+        "living": 13,
+        "transitions": 7919,
+        "bites": 4,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.04823841527104378,
+        "alarm": 0.004116830416023731,
+        "mood": -0.18618360425954542,
+        "threat_direction": -0.7196328639984131,
+        "threat_run": 0.7941392660140991
+      },
+      {
+        "day": 5,
+        "living": 11,
+        "transitions": 7292,
+        "bites": 4,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.10244102776050568,
+        "alarm": 0.0009441732545383275,
+        "mood": -0.13265136392279106,
+        "threat_direction": -0.7196328639984131,
+        "threat_run": 0.7941392660140991
+      },
+      {
+        "day": 6,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 4,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.049242425709962845,
+        "alarm": 0.003930117469280958,
+        "mood": -0.1026496807621284,
+        "threat_direction": -0.6122184991836548,
+        "threat_run": 0.780396044254303
+      },
+      {
+        "day": 7,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 4,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.049242425709962845,
+        "alarm": 0.001832339446991682,
+        "mood": -0.17725995496254077,
+        "threat_direction": -0.6122184991836548,
+        "threat_run": 0.780396044254303
+      },
+      {
+        "day": 8,
+        "living": 10,
+        "transitions": 6107,
+        "bites": 5,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.09300802648067474,
+        "alarm": 0.00631361547857523,
+        "mood": -0.046386292204260826,
+        "threat_direction": -0.6122184991836548,
+        "threat_run": 0.780396044254303
+      },
+      {
+        "day": 9,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 5,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.006166666746139526,
+        "alarm": 0.0008157039410434663,
+        "mood": -0.10773017555475235,
+        "threat_direction": -0.6122184991836548,
+        "threat_run": 0.780396044254303
+      },
+      {
+        "day": 10,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.018833333626389503,
+        "alarm": 0.003007914638146758,
+        "mood": -0.09474446726962923,
+        "threat_direction": -0.7257499098777771,
+        "threat_run": 0.8585363030433655
+      },
+      {
+        "day": 11,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.019166667014360428,
+        "alarm": 0.0018102081958204508,
+        "mood": -0.002945695072412491,
+        "threat_direction": -0.7257499098777771,
+        "threat_run": 0.8585363030433655
+      },
+      {
+        "day": 12,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.0,
+        "alarm": 0.004728992469608784,
+        "mood": -0.01818130537867546,
+        "threat_direction": -0.6242491006851196,
+        "threat_run": 1.1296405792236328
+      },
+      {
+        "day": 13,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.015666667371988297,
+        "alarm": 0.0013299823040142655,
+        "mood": -0.15878612082451582,
+        "threat_direction": -0.6242491006851196,
+        "threat_run": 1.1296405792236328
+      },
+      {
+        "day": 14,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.13449999690055847,
+        "alarm": 0.0013114918256178498,
+        "mood": -0.07714566700160504,
+        "threat_direction": -0.6242491006851196,
+        "threat_run": 1.1296405792236328
+      },
+      {
+        "day": 15,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.0,
+        "alarm": 0.0008980539860203862,
+        "mood": 0.004732072632759809,
+        "threat_direction": -0.6242491006851196,
+        "threat_run": 1.1296405792236328
+      },
+      {
+        "day": 16,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.04233333468437195,
+        "alarm": 0.0009440949070267379,
+        "mood": -0.05051535395905375,
+        "threat_direction": -0.6242491006851196,
+        "threat_run": 1.1296405792236328
+      },
+      {
+        "day": 17,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 2,
+        "critical": 0.10000000149011612,
+        "alarm": 0.0014333638828247786,
+        "mood": -0.11415137690491975,
+        "threat_direction": -0.6242491006851196,
+        "threat_run": 1.1296405792236328
+      },
+      {
+        "day": 18,
+        "living": 9,
+        "transitions": 5546,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.04904435575008392,
+        "alarm": 0.001932723680511117,
+        "mood": -0.08182987899312542,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 19,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.00047296856064349413,
+        "mood": -0.03958332103987535,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 20,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.05166666582226753,
+        "alarm": 0.0007713375380262733,
+        "mood": -0.11432850557482904,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 21,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0004448428808245808,
+        "mood": -0.0012712315138843325,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 22,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0004453972214832902,
+        "mood": -0.10764537269521195,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 23,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.024259259924292564,
+        "alarm": 0.0004364130145404488,
+        "mood": -0.03968417334059874,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 24,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0006861500442028046,
+        "mood": -0.01855199183854792,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 25,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.02629629708826542,
+        "alarm": 0.0003351339837536216,
+        "mood": -0.08509797851244609,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 26,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0962962955236435,
+        "alarm": 0.000843461079057306,
+        "mood": 0.06585416389215323,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 27,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.07648148387670517,
+        "alarm": 0.0006864942843094468,
+        "mood": -0.022706143971946504,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 28,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.11296296119689941,
+        "alarm": 0.0006340870168060064,
+        "mood": -0.10873419687979752,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 29,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.08259259164333344,
+        "alarm": 0.0007853806600905955,
+        "mood": 0.004445777585109075,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 30,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.014814814552664757,
+        "alarm": 0.0005216275458224118,
+        "mood": -0.07935541537072924,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 31,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.027407407760620117,
+        "alarm": 0.000408978812629357,
+        "mood": -0.05129754212167528,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 32,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0003470801457297057,
+        "mood": 0.06679592260883914,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 33,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0005207116482779384,
+        "mood": -0.016500355468855962,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 34,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.00043199933134019375,
+        "mood": -0.012610856547123857,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 35,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0005805912078358233,
+        "mood": 0.0764320646930072,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 36,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.005185185000300407,
+        "alarm": 0.0005396942724473774,
+        "mood": -0.008111839079194598,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 37,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.00048758595949038863,
+        "mood": -0.07381660439487961,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 38,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.007037037052214146,
+        "alarm": 0.0003316148358862847,
+        "mood": -0.21566911000344488,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 39,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.06555555760860443,
+        "alarm": 0.0007414776482619345,
+        "mood": -0.032145707971519895,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      },
+      {
+        "day": 40,
+        "living": 8,
+        "transitions": 4907,
+        "bites": 6,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.0868147537112236,
+        "alarm": 0.0007164004491642118,
+        "mood": -0.08858390804380178,
+        "threat_direction": -0.6590049266815186,
+        "threat_run": 1.0025646686553955
+      }
+    ],
+    "profiles": {
+      "5": {
+        "self_similarity": 0.6560536623001099,
+        "others_similarity": -0.05613246560096741,
+        "matches": [
+          6,
+          7,
+          10,
+          11,
+          13
+        ],
+        "disagreement_start": 0.024071428924798965,
+        "disagreement_final": 0.03955952450633049,
+        "similarity": [
+          [
+            0.8481525182723999,
+            0.6691344976425171,
+            -0.6918928623199463,
+            -0.8171722888946533,
+            0.4396568536758423,
+            0.8619495034217834,
+            0.18477210402488708,
+            -0.5027005672454834
+          ],
+          [
+            0.5861162543296814,
+            0.9315989017486572,
+            -0.3181104063987732,
+            -0.9701504707336426,
+            0.12172951549291611,
+            0.6970784664154053,
+            -0.31187620759010315,
+            -0.0671473816037178
+          ],
+          [
+            -0.5068991184234619,
+            0.6248606443405151,
+            0.7367337942123413,
+            -0.4313181936740875,
+            -0.720731794834137,
+            -0.22262310981750488,
+            -0.7334887385368347,
+            0.5393019914627075
+          ],
+          [
+            -0.6223635077476501,
+            -0.9155595302581787,
+            0.35202568769454956,
+            0.9815413355827332,
+            -0.17058517038822174,
+            -0.7369847893714905,
+            0.24558021128177643,
+            0.14727939665317535
+          ],
+          [
+            0.7125582695007324,
+            -0.10926544666290283,
+            -0.8133907914161682,
+            -0.04456138238310814,
+            0.9003651142120361,
+            0.39248865842819214,
+            0.6350706219673157,
+            -0.7074082493782043
+          ],
+          [
+            0.7604011297225952,
+            0.23267269134521484,
+            -0.6974006295204163,
+            -0.5091331005096436,
+            0.5118160247802734,
+            0.8742043972015381,
+            0.4358123242855072,
+            -0.6743894219398499
+          ],
+          [
+            0.5277994871139526,
+            0.9367210268974304,
+            -0.23461487889289856,
+            -0.9910248517990112,
+            0.047785744071006775,
+            0.6972574591636658,
+            -0.332174688577652,
+            -0.05823599919676781
+          ],
+          [
+            -0.5562126636505127,
+            -0.8946614265441895,
+            0.3145160973072052,
+            0.9570173621177673,
+            -0.15889112651348114,
+            -0.7074530720710754,
+            0.1214265376329422,
+            0.3080079257488251
+          ]
+        ]
+      },
+      "10": {
+        "self_similarity": 0.7054580450057983,
+        "others_similarity": -0.07821371406316757,
+        "matches": [
+          5,
+          6,
+          7,
+          10,
+          13
+        ],
+        "disagreement_start": 0.03363095223903656,
+        "disagreement_final": 0.03955952450633049,
+        "similarity": [
+          [
+            0.6355456709861755,
+            0.2702025771141052,
+            -0.5534993410110474,
+            -0.38901376724243164,
+            0.23124398291110992,
+            0.5549230575561523,
+            0.1702178567647934,
+            -0.19812645018100739
+          ],
+          [
+            0.6830641627311707,
+            0.8683461546897888,
+            -0.4238615930080414,
+            -0.943522036075592,
+            0.2257727086544037,
+            0.7630851864814758,
+            -0.25820669531822205,
+            -0.11500515788793564
+          ],
+          [
+            -0.46566057205200195,
+            0.6680647134780884,
+            0.6706758737564087,
+            -0.4641566872596741,
+            -0.6727510094642639,
+            -0.20645883679389954,
+            -0.6186103224754333,
+            0.4177735149860382
+          ],
+          [
+            -0.6068748831748962,
+            -0.9119485020637512,
+            0.3220750093460083,
+            0.9924116134643555,
+            -0.1454077959060669,
+            -0.7507829666137695,
+            0.26813074946403503,
+            0.12753333151340485
+          ],
+          [
+            0.7333968281745911,
+            0.7731311917304993,
+            -0.49983879923820496,
+            -0.8953260183334351,
+            0.4454464018344879,
+            0.7681362628936768,
+            -0.04996892064809799,
+            -0.37553298473358154
+          ],
+          [
+            0.7600359320640564,
+            0.7091500163078308,
+            -0.5260190963745117,
+            -0.9008623957633972,
+            0.3406229019165039,
+            0.9205641150474548,
+            -0.015911241993308067,
+            -0.3805795907974243
+          ],
+          [
+            -0.09943759441375732,
+            -0.8019436001777649,
+            -0.2317533642053604,
+            0.7837681770324707,
+            0.29626044631004333,
+            -0.3893108367919922,
+            0.724936306476593,
+            -0.3265933096408844
+          ],
+          [
+            -0.5858795642852783,
+            -0.8620060682296753,
+            0.36025330424308777,
+            0.9301396608352661,
+            -0.20745502412319183,
+            -0.7124888300895691,
+            0.04784424602985382,
+            0.38573798537254333
+          ]
+        ]
+      },
+      "20": {
+        "self_similarity": 0.7607299089431763,
+        "others_similarity": -0.10568717867136002,
+        "matches": [
+          6,
+          7,
+          10,
+          11,
+          13
+        ],
+        "disagreement_start": 0.04598214104771614,
+        "disagreement_final": 0.03955952450633049,
+        "similarity": [
+          [
+            0.37381160259246826,
+            -0.6126436591148376,
+            -0.5713342428207397,
+            0.5034857988357544,
+            0.5494831204414368,
+            -0.009397519752383232,
+            0.6270222067832947,
+            -0.3556659519672394
+          ],
+          [
+            0.5606980323791504,
+            0.9423078894615173,
+            -0.28571319580078125,
+            -0.9788157939910889,
+            0.10404448211193085,
+            0.6915594339370728,
+            -0.31602275371551514,
+            -0.09062624722719193
+          ],
+          [
+            -0.5391222238540649,
+            0.4756711721420288,
+            0.8075864911079407,
+            -0.3665474057197571,
+            -0.7267292737960815,
+            -0.17995630204677582,
+            -0.7705508470535278,
+            0.5726006627082825
+          ],
+          [
+            -0.5498285293579102,
+            -0.9232404232025146,
+            0.24716058373451233,
+            0.9946110248565674,
+            -0.08090972900390625,
+            -0.7226977348327637,
+            0.3475573658943176,
+            0.055611949414014816
+          ],
+          [
+            0.3572593033313751,
+            0.20054686069488525,
+            -0.3667447865009308,
+            -0.17901891469955444,
+            0.6796290278434753,
+            0.05190753564238548,
+            0.21999438107013702,
+            -0.42376333475112915
+          ],
+          [
+            0.8203222751617432,
+            0.5596168041229248,
+            -0.6204258799552917,
+            -0.8058241605758667,
+            0.4021465480327606,
+            0.9851468205451965,
+            0.0612315759062767,
+            -0.4031658470630646
+          ],
+          [
+            -0.32131442427635193,
+            -0.8228490948677063,
+            -0.0414869450032711,
+            0.8839539885520935,
+            0.12073095142841339,
+            -0.5816978216171265,
+            0.6721798181533813,
+            -0.26648545265197754
+          ],
+          [
+            -0.6886983513832092,
+            -0.6975634098052979,
+            0.5335025191307068,
+            0.7984682321548462,
+            -0.44607898592948914,
+            -0.712047278881073,
+            -0.2060912549495697,
+            0.6305667757987976
+          ]
+        ]
+      },
+      "30": {
+        "self_similarity": 0.9297716021537781,
+        "others_similarity": -0.10557077080011368,
+        "matches": [
+          5,
+          6,
+          7,
+          10,
+          13,
+          15
+        ],
+        "disagreement_start": 0.04689285531640053,
+        "disagreement_final": 0.03955952450633049,
+        "similarity": [
+          [
+            0.9138972759246826,
+            0.17587487399578094,
+            -0.8420196771621704,
+            -0.4009751081466675,
+            0.6749181151390076,
+            0.748624861240387,
+            0.38783279061317444,
+            -0.5393009781837463
+          ],
+          [
+            0.3590811789035797,
+            0.9877020716667175,
+            -0.07362870872020721,
+            -0.9486957788467407,
+            -0.06578772515058517,
+            0.5087674856185913,
+            -0.45987868309020996,
+            0.061491239815950394
+          ],
+          [
+            -0.8462265133857727,
+            0.1419857144355774,
+            0.977689266204834,
+            0.05087505653500557,
+            -0.8235414624214172,
+            -0.5769976377487183,
+            -0.6561219096183777,
+            0.6371894478797913
+          ],
+          [
+            -0.5510773658752441,
+            -0.9213675260543823,
+            0.25279393792152405,
+            0.9971759915351868,
+            -0.07840218394994736,
+            -0.7304027676582336,
+            0.3137642741203308,
+            0.0881514847278595
+          ],
+          [
+            0.8819843530654907,
+            0.31868863105773926,
+            -0.8033372163772583,
+            -0.4976263642311096,
+            0.8765530586242676,
+            0.6766433119773865,
+            0.30237433314323425,
+            -0.589079737663269
+          ],
+          [
+            0.8839195370674133,
+            0.4140535593032837,
+            -0.7308375239372253,
+            -0.6902925968170166,
+            0.4981422424316406,
+            0.9941473603248596,
+            0.16563540697097778,
+            -0.4357777535915375
+          ],
+          [
+            0.41779908537864685,
+            -0.48466768860816956,
+            -0.7016408443450928,
+            0.3492138087749481,
+            0.5977879762649536,
+            0.1754096895456314,
+            0.9738531112670898,
+            -0.7786574363708496
+          ],
+          [
+            -0.8704716563224792,
+            -0.512239396572113,
+            0.7736926078796387,
+            0.6748340725898743,
+            -0.6788591146469116,
+            -0.7991888523101807,
+            -0.35639214515686035,
+            0.7171549201011658
+          ]
+        ]
+      }
+    },
+    "alerts": {
+      "episodes": 18,
+      "run_at_onset": 6,
+      "food": {
+        "low": 6,
+        "restored": 2,
+        "died_without_recovery": 0,
+        "matched": 4,
+        "exposed": 2,
+        "quiet": 0
+      },
+      "water": {
+        "low": 11,
+        "restored": 6,
+        "died_without_recovery": 0,
+        "matched": 8,
+        "exposed": 5,
+        "quiet": 4
+      }
+    },
+    "hunger_cases": [
+      {
+        "person": 2,
+        "day": 4,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 38,
+        "gather": 0,
+        "eat": 5
+      },
+      {
+        "person": 3,
+        "day": 5,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 64,
+        "gather": 0,
+        "eat": 17
+      },
+      {
+        "person": 4,
+        "day": 40,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 99,
+        "gather": 0,
+        "eat": 14
+      },
+      {
+        "person": 12,
+        "day": 3,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 9,
+        "gather": 0,
+        "eat": 14
+      },
+      {
+        "person": 14,
+        "day": 5,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 163,
+        "gather": 0,
+        "eat": 21
+      }
+    ],
+    "periods": {
+      "full": {
+        "seconds": 240922,
+        "living": 8,
+        "bites": 6,
+        "attacks": 0,
+        "bites_per_1000": 0.0249043258814056,
+        "critical": 0.04299316798397719,
+        "stress": 0.28330869958999755,
+        "alarm": 0.002127914135483355,
+        "thirst_critical": 0.013078921804960753,
+        "hunger_critical": 0.02622010451191549,
+        "valence": -0.15112878112600134
+      },
+      "first": {
+        "seconds": 43762,
+        "living": 11,
+        "bites": 4,
+        "attacks": 0,
+        "bites_per_1000": 0.09140350075407888,
+        "critical": 0.07387687883148161,
+        "stress": 0.3002624758271302,
+        "alarm": 0.005994068255634525,
+        "thirst_critical": 0.027603856898378774,
+        "hunger_critical": 0.03950916286955452,
+        "valence": -0.23907996168626813
+      },
+      "after": {
+        "seconds": 197160,
+        "living": 8,
+        "bites": 2,
+        "attacks": 0,
+        "bites_per_1000": 0.010144045445323595,
+        "critical": 0.03613816213031271,
+        "stress": 0.2795456079096902,
+        "alarm": 0.0012697753821558266,
+        "thirst_critical": 0.009854940218644262,
+        "hunger_critical": 0.023270440422612393,
+        "valence": -0.131606973641327
+      },
+      "last": {
+        "seconds": 53507,
+        "living": 8,
+        "bites": 0,
+        "attacks": 0,
+        "bites_per_1000": 0.0,
+        "critical": 0.01857700877526988,
+        "stress": 0.26564225707580014,
+        "alarm": 0.000508717361435016,
+        "thirst_critical": 0.006148728081981883,
+        "hunger_critical": 0.012428280575800052,
+        "valence": -0.08976155521313064
+      }
+    }
+  },
+  {
+    "name": "adaptive40Normal45",
+    "settings": {
+      "population": 16,
+      "learners": 16,
+      "seed": 45,
+      "scenario": "Normal",
+      "affect": true,
+      "learn": false,
+      "predictive": true,
+      "shadow": false,
+      "adapt_lewm": true,
+      "biography": true,
+      "emotion_policy": "adaptive"
+    },
+    "repeated_day5": null,
+    "days": 40,
+    "population": {
+      "alive": 6,
+      "thirst": 5,
+      "hunger": 5,
+      "attack": 0,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 213026,
+      "emotion_updates": 259,
+      "emotion_trials": 696,
+      "adapted": 255,
+      "consolidations": 740,
+      "policy_replayed": 27290,
+      "policy_checks": 355,
+      "policy_rejected": 96,
+      "world_replayed": 42844,
+      "world_checks": 727,
+      "world_rejected": 413
+    },
+    "decision_change": 0.07579669649488911,
+    "sleep_change": 0.01135909127218255,
+    "critical": 0.04867011582120632,
+    "stress": 0.27108231785344666,
+    "valence": -0.08010371730678717,
+    "thirst_critical": 0.01922770012457833,
+    "hunger_critical": 0.032578182878898874,
+    "lewm": [
+      {
+        "count": 47984,
+        "score": 0.5960654020309448,
+        "skill": {
+          "water": 0.3421768854902083,
+          "valence": 0.4065237867951492,
+          "alarm": 0.0845949255416445
+        }
+      },
+      {
+        "count": 47984,
+        "score": 0.6041362285614014,
+        "skill": {
+          "water": 0.33134542920751486,
+          "valence": 0.37231640958181733,
+          "alarm": 0.08762117841234052
+        }
+      }
+    ],
+    "ids": [
+      2,
+      7,
+      9,
+      10,
+      14,
+      16
+    ],
+    "series": [
+      {
+        "day": 1,
+        "living": 15,
+        "transitions": 9400,
+        "bites": 11,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.1655319184064865,
+        "alarm": 0.03093910403549671,
+        "mood": -0.24410244088309507,
+        "threat_direction": -1.5618106126785278,
+        "threat_run": 1.3123726844787598
+      },
+      {
+        "day": 2,
+        "living": 12,
+        "transitions": 7647,
+        "bites": 11,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.21537858247756958,
+        "alarm": 0.006497666705399752,
+        "mood": -0.1742785219103098,
+        "threat_direction": -1.5781406164169312,
+        "threat_run": 1.2291027307510376
+      },
+      {
+        "day": 3,
+        "living": 12,
+        "transitions": 7200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.03750000149011612,
+        "alarm": 0.027881095185875893,
+        "mood": -0.06140469418217739,
+        "threat_direction": -1.0246425867080688,
+        "threat_run": 0.9177977442741394
+      },
+      {
+        "day": 4,
+        "living": 12,
+        "transitions": 7200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.0006944444612599909,
+        "alarm": 0.0004098312638234347,
+        "mood": -0.12691845946634808,
+        "threat_direction": -1.0246425867080688,
+        "threat_run": 0.9177977442741394
+      },
+      {
+        "day": 5,
+        "living": 12,
+        "transitions": 7200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.010138888843357563,
+        "alarm": 0.003945301752537489,
+        "mood": -0.11455138283781707,
+        "threat_direction": -1.0008924007415771,
+        "threat_run": 0.7713539600372314
+      },
+      {
+        "day": 6,
+        "living": 12,
+        "transitions": 7200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.11500000208616257,
+        "alarm": 0.003485841676592827,
+        "mood": -0.31649810854772414,
+        "threat_direction": -0.9991120100021362,
+        "threat_run": 0.6312906742095947
+      },
+      {
+        "day": 7,
+        "living": 12,
+        "transitions": 7200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.11319444328546524,
+        "alarm": 0.0004901543143205345,
+        "mood": -0.028709689776102703,
+        "threat_direction": -0.9991120100021362,
+        "threat_run": 0.6312906742095947
+      },
+      {
+        "day": 8,
+        "living": 12,
+        "transitions": 7200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.1445833295583725,
+        "alarm": 0.0010245069861412048,
+        "mood": -0.1803214605897665,
+        "threat_direction": -0.9991120100021362,
+        "threat_run": 0.6312906742095947
+      },
+      {
+        "day": 9,
+        "living": 11,
+        "transitions": 6665,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.02850712649524212,
+        "alarm": 0.004611675161868334,
+        "mood": -0.08324200287461281,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 10,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.13363637030124664,
+        "alarm": 0.0005930493935011327,
+        "mood": -0.14611359791491518,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 11,
+        "living": 10,
+        "transitions": 6096,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.10875984281301498,
+        "alarm": 0.0011456143110990524,
+        "mood": -0.12956938780844213,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 12,
+        "living": 9,
+        "transitions": 5483,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.072040855884552,
+        "alarm": 0.0005748518742620945,
+        "mood": -0.08474678173661232,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 13,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004301332519389689,
+        "mood": -0.0001389542335851325,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 14,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.008888889104127884,
+        "alarm": 0.00045486653107218444,
+        "mood": 0.05816080110768477,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 15,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004208027967251837,
+        "mood": 0.050086947778860726,
+        "threat_direction": -1.031120777130127,
+        "threat_run": 0.7510883212089539
+      },
+      {
+        "day": 16,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0015465345932170749,
+        "mood": 0.08876211154792044,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 17,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0006299366941675544,
+        "mood": 0.060233700916998915,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 18,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.003703703638166189,
+        "alarm": 0.000361512677045539,
+        "mood": -0.03975690218309561,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 19,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0024074073880910873,
+        "alarm": 0.0010946091497316957,
+        "mood": 0.04332839511334896,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 20,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0006836800021119416,
+        "mood": -0.1541733785221974,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 21,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.07148148119449615,
+        "alarm": 0.0003128847456537187,
+        "mood": -0.0768491311205758,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 22,
+        "living": 8,
+        "transitions": 4958,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.05808793753385544,
+        "alarm": 0.0003969222598243505,
+        "mood": -0.044746395433321595,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 23,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.00026238971622660756,
+        "mood": 0.011432371335104108,
+        "threat_direction": -1.030576229095459,
+        "threat_run": 0.7508816123008728
+      },
+      {
+        "day": 24,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0011449267622083426,
+        "mood": 0.06267715524882078,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 25,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.028750000521540642,
+        "alarm": 0.0003406370524317026,
+        "mood": 0.0050035478780046105,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 26,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.004166666883975267,
+        "alarm": 0.00048205495113506913,
+        "mood": 0.0003033401444554329,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 27,
+        "living": 7,
+        "transitions": 4794,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.08802670240402222,
+        "alarm": 0.0003883450117427856,
+        "mood": -0.12680328504315444,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 28,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.059761904180049896,
+        "alarm": 0.0004973342875018716,
+        "mood": -0.01699544702257429,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 29,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.033095236867666245,
+        "alarm": 0.0003878148563671857,
+        "mood": -0.16085525282791682,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 30,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.011428571306169033,
+        "alarm": 0.0005041507538408041,
+        "mood": 0.05681808399302619,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 31,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004622973210643977,
+        "mood": 0.0005513817471052919,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 32,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0014285714132711291,
+        "alarm": 0.0006109476671554148,
+        "mood": 0.050136144272983074,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 33,
+        "living": 6,
+        "transitions": 4183,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.05187664180994034,
+        "alarm": 0.0004256810643710196,
+        "mood": 0.04422404306630293,
+        "threat_direction": -1.0289579629898071,
+        "threat_run": 0.6300687789916992
+      },
+      {
+        "day": 34,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.000999952550046146,
+        "mood": 0.12456418969668448,
+        "threat_direction": -1.023392677307129,
+        "threat_run": 0.6059442162513733
+      },
+      {
+        "day": 35,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0019444444915279746,
+        "alarm": 0.0011299621546640992,
+        "mood": -0.012041803449392319,
+        "threat_direction": -1.023708462715149,
+        "threat_run": 0.6083547472953796
+      },
+      {
+        "day": 36,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004075181786902249,
+        "mood": 0.13778443510333696,
+        "threat_direction": -1.023708462715149,
+        "threat_run": 0.6083547472953796
+      },
+      {
+        "day": 37,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0002936315140686929,
+        "mood": 0.05233197946411868,
+        "threat_direction": -1.023708462715149,
+        "threat_run": 0.6083547472953796
+      },
+      {
+        "day": 38,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.000318378210067749,
+        "mood": 0.028860677344103653,
+        "threat_direction": -1.023708462715149,
+        "threat_run": 0.6083547472953796
+      },
+      {
+        "day": 39,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.00028076846501789987,
+        "mood": -0.00011627624432245891,
+        "threat_direction": -1.023708462715149,
+        "threat_run": 0.6083547472953796
+      },
+      {
+        "day": 40,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 22,
+        "attack_deaths": 0,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.00039687505341134965,
+        "mood": 0.04235737398266792,
+        "threat_direction": -1.023708462715149,
+        "threat_run": 0.6083547472953796
+      }
+    ],
+    "profiles": {
+      "5": {
+        "self_similarity": 0.19084370136260986,
+        "others_similarity": -0.021602574735879898,
+        "matches": [
+          9,
+          14
+        ],
+        "disagreement_start": 0.016433333978056908,
+        "disagreement_final": 0.038633331656455994,
+        "similarity": [
+          [
+            0.09250634908676147,
+            0.6507104635238647,
+            0.8382224440574646,
+            -0.8100331425666809,
+            -0.673776388168335,
+            0.6908667087554932
+          ],
+          [
+            -0.4985440671443939,
+            -0.06253258883953094,
+            -0.011303449980914593,
+            0.340755820274353,
+            -0.5324295163154602,
+            -0.3962819576263428
+          ],
+          [
+            0.25030776858329773,
+            0.6868298053741455,
+            0.9395837783813477,
+            -0.8744049668312073,
+            -0.5347210764884949,
+            0.5274536609649658
+          ],
+          [
+            0.5193045139312744,
+            0.03815573826432228,
+            0.20884886384010315,
+            -0.38475683331489563,
+            0.04355008900165558,
+            0.5524774193763733
+          ],
+          [
+            0.04385583847761154,
+            -0.49540188908576965,
+            -0.5889989733695984,
+            0.5502041578292847,
+            0.8524356484413147,
+            -0.6521444916725159
+          ],
+          [
+            -0.2407572865486145,
+            -0.5266322493553162,
+            -0.9334781765937805,
+            0.7398601174354553,
+            0.4394269287586212,
+            -0.2921741008758545
+          ]
+        ]
+      },
+      "10": {
+        "self_similarity": 0.5541298985481262,
+        "others_similarity": -0.09600698947906494,
+        "matches": [
+          7,
+          9,
+          10,
+          16
+        ],
+        "disagreement_start": 0.02307777851819992,
+        "disagreement_final": 0.038633331656455994,
+        "similarity": [
+          [
+            0.08645924925804138,
+            0.7213181257247925,
+            0.8222066164016724,
+            -0.8471044898033142,
+            -0.6701253652572632,
+            0.7311780452728271
+          ],
+          [
+            0.06271199136972427,
+            0.6231749653816223,
+            0.2710385024547577,
+            -0.2885262370109558,
+            -0.31690090894699097,
+            -0.23480084538459778
+          ],
+          [
+            0.32317835092544556,
+            0.6820418834686279,
+            0.9203793406486511,
+            -0.8884994387626648,
+            -0.4988729655742645,
+            0.5507490038871765
+          ],
+          [
+            -0.17313100397586823,
+            -0.9062941670417786,
+            -0.6816316246986389,
+            0.7886305451393127,
+            0.5831777453422546,
+            -0.40619099140167236
+          ],
+          [
+            -0.20405684411525726,
+            -0.7573307752609253,
+            -0.7206991910934448,
+            0.8919384479522705,
+            0.5303566455841064,
+            -0.8331046104431152
+          ],
+          [
+            0.05287735164165497,
+            0.022485259920358658,
+            -0.5371977686882019,
+            0.06310376524925232,
+            0.30625253915786743,
+            0.3757787346839905
+          ]
+        ]
+      },
+      "20": {
+        "self_similarity": 0.6557425856590271,
+        "others_similarity": -0.12703590095043182,
+        "matches": [
+          7,
+          9,
+          10
+        ],
+        "disagreement_start": 0.0338333323597908,
+        "disagreement_final": 0.038633331656455994,
+        "similarity": [
+          [
+            0.4862211346626282,
+            0.357738196849823,
+            0.6393589973449707,
+            -0.6553555130958557,
+            -0.4456966817378998,
+            0.5999645590782166
+          ],
+          [
+            0.0962020754814148,
+            0.873647928237915,
+            0.8241954445838928,
+            -0.9044119119644165,
+            -0.6195244789123535,
+            0.6556600332260132
+          ],
+          [
+            0.1816931664943695,
+            0.5809835195541382,
+            0.9678900837898254,
+            -0.7551272511482239,
+            -0.4028928875923157,
+            0.2169232964515686
+          ],
+          [
+            -0.13298779726028442,
+            -0.855224072933197,
+            -0.8294364213943481,
+            0.8224806785583496,
+            0.5930994153022766,
+            -0.38530105352401733
+          ],
+          [
+            -0.05884290114045143,
+            -0.6460590362548828,
+            -0.7513562440872192,
+            0.7927375435829163,
+            0.6955604553222656,
+            -0.8043599724769592
+          ],
+          [
+            -0.41908684372901917,
+            -0.518463671207428,
+            -0.6714257001876831,
+            0.6207565665245056,
+            -0.11483757197856903,
+            0.08865522593259811
+          ]
+        ]
+      },
+      "30": {
+        "self_similarity": 0.8836475014686584,
+        "others_similarity": -0.12708072364330292,
+        "matches": [
+          2,
+          7,
+          9,
+          10,
+          14,
+          16
+        ],
+        "disagreement_start": 0.03502222150564194,
+        "disagreement_final": 0.038633331656455994,
+        "similarity": [
+          [
+            0.9036672115325928,
+            0.03813912719488144,
+            0.29533958435058594,
+            -0.3948352038860321,
+            0.03442211449146271,
+            0.2743087708950043
+          ],
+          [
+            -0.06583347171545029,
+            0.9067227840423584,
+            0.758349597454071,
+            -0.8093408346176147,
+            -0.6764281988143921,
+            0.5243676900863647
+          ],
+          [
+            0.07019316405057907,
+            0.5222950577735901,
+            0.9462960362434387,
+            -0.7191382050514221,
+            -0.6553663015365601,
+            0.4258496165275574
+          ],
+          [
+            -0.3167637586593628,
+            -0.8184451460838318,
+            -0.8797433376312256,
+            0.9614433646202087,
+            0.5064080953598022,
+            -0.6536790728569031
+          ],
+          [
+            0.00844742450863123,
+            -0.5628404021263123,
+            -0.5355294942855835,
+            0.6331855058670044,
+            0.7752853631973267,
+            -0.832547128200531
+          ],
+          [
+            0.31151366233825684,
+            0.10871585458517075,
+            -0.1623934507369995,
+            -0.28701624274253845,
+            0.04594328626990318,
+            0.8084704279899597
+          ]
+        ]
+      }
+    },
+    "alerts": {
+      "episodes": 24,
+      "run_at_onset": 2,
+      "food": {
+        "low": 7,
+        "restored": 5,
+        "died_without_recovery": 0,
+        "matched": 7,
+        "exposed": 5,
+        "quiet": 4
+      },
+      "water": {
+        "low": 12,
+        "restored": 6,
+        "died_without_recovery": 0,
+        "matched": 10,
+        "exposed": 4,
+        "quiet": 4
+      }
+    },
+    "hunger_cases": [
+      {
+        "person": 1,
+        "day": 33,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 12,
+        "gather": 0,
+        "eat": 17
+      },
+      {
+        "person": 6,
+        "day": 11,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 0,
+        "gather": 0,
+        "eat": 13
+      },
+      {
+        "person": 8,
+        "day": 22,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 60,
+        "gather": 0,
+        "eat": 35
+      },
+      {
+        "person": 11,
+        "day": 27,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 15,
+        "gather": 0,
+        "eat": 2
+      },
+      {
+        "person": 13,
+        "day": 12,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 0,
+        "gather": 0,
+        "eat": 12
+      }
+    ],
+    "periods": {
+      "full": {
+        "seconds": 213026,
+        "living": 6,
+        "bites": 22,
+        "attacks": 0,
+        "bites_per_1000": 0.10327377878756584,
+        "critical": 0.04867011582120632,
+        "stress": 0.27108231785344666,
+        "alarm": 0.00340751614570288,
+        "thirst_critical": 0.01922770012457833,
+        "hunger_critical": 0.032578182878898874,
+        "valence": -0.08010371730678717
+      },
+      "first": {
+        "seconds": 38647,
+        "living": 12,
+        "bites": 22,
+        "attacks": 0,
+        "bites_per_1000": 0.5692550521385877,
+        "critical": 0.09188294211061739,
+        "stress": 0.30449815504757044,
+        "alarm": 0.014816572522730512,
+        "thirst_critical": 0.08453437665993915,
+        "hunger_critical": 0.018009159575322578,
+        "valence": -0.1942174808133616
+      },
+      "after": {
+        "seconds": 174379,
+        "living": 6,
+        "bites": 0,
+        "attacks": 0,
+        "bites_per_1000": 0.0,
+        "critical": 0.03909301022014845,
+        "stress": 0.2636764842379236,
+        "alarm": 0.0008789673995637985,
+        "thirst_critical": 0.004754012765079252,
+        "hunger_critical": 0.03580706390019911,
+        "valence": -0.05481308817002998
+      },
+      "last": {
+        "seconds": 37783,
+        "living": 6,
+        "bites": 0,
+        "attacks": 0,
+        "bites_per_1000": 0.0,
+        "critical": 0.006087393610783153,
+        "stress": 0.23249109506991977,
+        "alarm": 0.0005310791333738817,
+        "thirst_critical": 0.0,
+        "hunger_critical": 0.006087393610783153,
+        "valence": 0.04980866315705873
+      }
+    }
+  },
+  {
+    "name": "balanced40Hunt43",
+    "settings": {
+      "population": 16,
+      "learners": 16,
+      "seed": 43,
+      "scenario": "Hunt",
+      "affect": true,
+      "learn": false,
+      "predictive": true,
+      "shadow": false,
+      "adapt_lewm": true,
+      "biography": true,
+      "emotion_policy": "balanced"
+    },
+    "repeated_day5": true,
+    "days": 40,
+    "population": {
+      "alive": 1,
+      "thirst": 4,
+      "hunger": 0,
+      "attack": 11,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 73835,
+      "emotion_updates": 125,
+      "emotion_trials": 253,
+      "adapted": 135,
+      "consolidations": 259,
+      "policy_replayed": 8963,
+      "policy_checks": 136,
+      "policy_rejected": 11,
+      "world_replayed": 13945,
+      "world_checks": 248,
+      "world_rejected": 97
+    },
+    "decision_change": 0.0224646105450318,
+    "sleep_change": 0.00939987375633791,
+    "critical": 0.018284011883535647,
+    "stress": 0.24546371396663041,
+    "valence": 0.054565228546496015,
+    "thirst_critical": 0.013922935971396003,
+    "hunger_critical": 0.006988555598751002,
+    "ids": [
+      10
+    ],
+    "series": [
+      {
+        "day": 1,
+        "living": 8,
+        "transitions": 7195,
+        "bites": 78,
+        "attack_deaths": 6,
+        "thirst_deaths": 2,
+        "critical": 0.1317581683397293,
+        "alarm": 0.14361126720905304,
+        "mood": -0.13881008187308908,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 2,
+        "living": 5,
+        "transitions": 3930,
+        "bites": 100,
+        "attack_deaths": 8,
+        "thirst_deaths": 3,
+        "critical": 0.014758269302546978,
+        "alarm": 0.06409220397472382,
+        "mood": -0.04125057086348534,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 3,
+        "living": 4,
+        "transitions": 2578,
+        "bites": 110,
+        "attack_deaths": 9,
+        "thirst_deaths": 3,
+        "critical": 0.006594259291887283,
+        "alarm": 0.027818264439702034,
+        "mood": -0.1519029582850635,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 4,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 113,
+        "attack_deaths": 9,
+        "thirst_deaths": 3,
+        "critical": 0.11083333194255829,
+        "alarm": 0.05225032940506935,
+        "mood": -0.21907184645533562,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 5,
+        "living": 3,
+        "transitions": 1843,
+        "bites": 114,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.023331524804234505,
+        "alarm": 0.0691797062754631,
+        "mood": -0.1810880253712336,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 6,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 114,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.029273604974150658,
+        "mood": 0.08313588021943967,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 7,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 114,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.03802553564310074,
+        "mood": -0.0034418944269418716,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 8,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 114,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.01838926039636135,
+        "mood": 0.05113784223794937,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 9,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 115,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.03388004004955292,
+        "mood": 0.024762461582819622,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 10,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.05664551630616188,
+        "mood": -0.004816801597674687,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 11,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.009629670530557632,
+        "mood": -0.014547310769557953,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 12,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.00902394950389862,
+        "mood": 0.009002776816487312,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 13,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.014912160113453865,
+        "mood": 0.07191814718923221,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 14,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.019340697675943375,
+        "mood": 0.09420597180724144,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 15,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.04656297340989113,
+        "mood": 0.027620792388916016,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 16,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.006221896503120661,
+        "mood": 0.1767647241552671,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 17,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.029731137678027153,
+        "mood": -0.017467940226197243,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 18,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.004444444552063942,
+        "alarm": 0.02299557998776436,
+        "mood": -0.02966158837080002,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 19,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 116,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.00825548730790615,
+        "mood": 0.12520228823026022,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 20,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 117,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.031818024814128876,
+        "mood": -0.04023712625106176,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 21,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 117,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.038644298911094666,
+        "mood": 0.22043988667428493,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 22,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 117,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.008700412698090076,
+        "mood": 0.19745763639609018,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 23,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 117,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.010422691702842712,
+        "mood": 0.037044018507003784,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 24,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.04393324255943298,
+        "mood": 0.08276662478844325,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 25,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.01812908798456192,
+        "mood": 0.11491931726535161,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 26,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.015428242273628712,
+        "mood": 0.2566472738981247,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 27,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.010359694249927998,
+        "mood": -0.011863326032956442,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 28,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.021943045780062675,
+        "mood": 0.06604836011926334,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 29,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.010523014701902866,
+        "mood": 0.014394463039934635,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 30,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 118,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.003393415827304125,
+        "mood": 0.10280872881412506,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 31,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 120,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.043394748121500015,
+        "mood": 0.1326921358704567,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 32,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 126,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.07389616221189499,
+        "mood": 0.16808840384085974,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 33,
+        "living": 3,
+        "transitions": 1800,
+        "bites": 129,
+        "attack_deaths": 9,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.02938912622630596,
+        "mood": 0.07249347120523453,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 34,
+        "living": 2,
+        "transitions": 1319,
+        "bites": 139,
+        "attack_deaths": 10,
+        "thirst_deaths": 4,
+        "critical": 0.0037907506339251995,
+        "alarm": 0.06481942534446716,
+        "mood": 0.07572967186570168,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 35,
+        "living": 1,
+        "transitions": 1170,
+        "bites": 149,
+        "attack_deaths": 11,
+        "thirst_deaths": 4,
+        "critical": 0.004273504484444857,
+        "alarm": 0.025944996625185013,
+        "mood": 0.007086366415023804,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 36,
+        "living": 1,
+        "transitions": 600,
+        "bites": 149,
+        "attack_deaths": 11,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.0009329192689619958,
+        "mood": 0.04163433238863945,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 37,
+        "living": 1,
+        "transitions": 600,
+        "bites": 149,
+        "attack_deaths": 11,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.0013195923529565334,
+        "mood": 0.16778431832790375,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 38,
+        "living": 1,
+        "transitions": 600,
+        "bites": 149,
+        "attack_deaths": 11,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.005377447698265314,
+        "mood": 0.1304975003004074,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 39,
+        "living": 1,
+        "transitions": 600,
+        "bites": 149,
+        "attack_deaths": 11,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.004043241497129202,
+        "mood": -0.0339677669107914,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 40,
+        "living": 1,
+        "transitions": 600,
+        "bites": 149,
+        "attack_deaths": 11,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.001161944237537682,
+        "mood": 0.16040195524692535,
+        "threat_direction": null,
+        "threat_run": null
+      }
+    ],
+    "profiles": {},
+    "alerts": {
+      "episodes": 111,
+      "run_at_onset": 18,
+      "food": {
+        "low": 35,
+        "restored": 14,
+        "died_without_recovery": 3,
+        "matched": 23,
+        "exposed": 12,
+        "quiet": 13
+      },
+      "water": {
+        "low": 48,
+        "restored": 26,
+        "died_without_recovery": 4,
+        "matched": 39,
+        "exposed": 22,
+        "quiet": 26
+      }
+    },
+    "hunger_cases": [],
+    "periods": {
+      "full": {
+        "seconds": 73835,
+        "living": 1,
+        "bites": 149,
+        "attacks": 11,
+        "bites_per_1000": 2.0180131374009616,
+        "critical": 0.018284011883535647,
+        "stress": 0.24546371396663041,
+        "alarm": 0.04061063658053161,
+        "thirst_critical": 0.013922935971396003,
+        "hunger_critical": 0.006988555598751002,
+        "valence": 0.054565228546496015
+      },
+      "first": {
+        "seconds": 17946,
+        "living": 3,
+        "bites": 114,
+        "attacks": 9,
+        "bites_per_1000": 6.352390504847877,
+        "critical": 0.0742226689454024,
+        "stress": 0.305630975037026,
+        "alarm": 0.08970132085997982,
+        "thirst_critical": 0.05683717693381861,
+        "hunger_critical": 0.02875292558975706,
+        "valence": -0.1533043372541231
+      },
+      "after": {
+        "seconds": 55889,
+        "living": 1,
+        "bites": 35,
+        "attacks": 2,
+        "bites_per_1000": 0.626241299719086,
+        "critical": 0.00032206696356461767,
+        "stress": 0.22614396111420293,
+        "alarm": 0.024847580879428035,
+        "thirst_critical": 0.00014314087197328805,
+        "hunger_critical": 0.0,
+        "valence": 0.12131230270881616
+      },
+      "last": {
+        "seconds": 10889,
+        "living": 1,
+        "bites": 31,
+        "attacks": 2,
+        "bites_per_1000": 2.846909725410965,
+        "critical": 0.0009183580065155497,
+        "stress": 0.22506745969343803,
+        "alarm": 0.035593499946844596,
+        "thirst_critical": 0.0,
+        "hunger_critical": 0.0,
+        "valence": 0.16765870936338084
+      }
+    }
+  },
+  {
+    "name": "balanced40Normal42",
+    "settings": {
+      "population": 16,
+      "learners": 16,
+      "seed": 42,
+      "scenario": "Normal",
+      "affect": true,
+      "learn": false,
+      "predictive": true,
+      "shadow": false,
+      "adapt_lewm": true,
+      "biography": true,
+      "emotion_policy": "balanced"
+    },
+    "repeated_day5": true,
+    "days": 40,
+    "population": {
+      "alive": 4,
+      "thirst": 3,
+      "hunger": 2,
+      "attack": 7,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 188673,
+      "emotion_updates": 230,
+      "emotion_trials": 634,
+      "adapted": 264,
+      "consolidations": 673,
+      "policy_replayed": 22973,
+      "policy_checks": 302,
+      "policy_rejected": 72,
+      "world_replayed": 37102,
+      "world_checks": 658,
+      "world_rejected": 325
+    },
+    "decision_change": 0.059693499217269505,
+    "sleep_change": 0.010787110191861005,
+    "critical": 0.023023961886903335,
+    "stress": 0.2716670671499505,
+    "valence": -0.08476146430920146,
+    "thirst_critical": 0.006259507094844658,
+    "hunger_critical": 0.015614316635382706,
+    "lewm": [
+      {
+        "count": 47984,
+        "score": 0.5968453884124756,
+        "skill": {
+          "water": 0.3418148324913427,
+          "valence": 0.40554036417216766,
+          "alarm": 0.08336251657359184
+        }
+      },
+      {
+        "count": 47984,
+        "score": 0.6065956354141235,
+        "skill": {
+          "water": 0.33413337193864223,
+          "valence": 0.36164414645490084,
+          "alarm": 0.08455546386169621
+        }
+      }
+    ],
+    "ids": [
+      5,
+      9,
+      10,
+      11
+    ],
+    "series": [
+      {
+        "day": 1,
+        "living": 13,
+        "transitions": 8689,
+        "bites": 30,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.0029922891408205032,
+        "alarm": 0.022634148597717285,
+        "mood": -0.04163958742999686,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 2,
+        "living": 13,
+        "transitions": 7800,
+        "bites": 30,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.0,
+        "alarm": 0.007502757012844086,
+        "mood": -0.049504467501090124,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 3,
+        "living": 13,
+        "transitions": 7800,
+        "bites": 30,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.0056410254910588264,
+        "alarm": 0.001008255872875452,
+        "mood": -0.007084996439516544,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 4,
+        "living": 13,
+        "transitions": 7800,
+        "bites": 30,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.05410256236791611,
+        "alarm": 0.002505708020180464,
+        "mood": -0.19777230667666748,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 5,
+        "living": 12,
+        "transitions": 7201,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.031384531408548355,
+        "alarm": 0.00900641456246376,
+        "mood": -0.06378952506929636,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 6,
+        "living": 11,
+        "transitions": 7109,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.07722605019807816,
+        "alarm": 0.0015934358816593885,
+        "mood": -0.03043146930973638,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 7,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.00863636378198862,
+        "alarm": 0.007057249080389738,
+        "mood": -0.16733087256381457,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 8,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.00045454545761458576,
+        "alarm": 0.0010378715815022588,
+        "mood": -0.08357243883338841,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 9,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.004242424387484789,
+        "alarm": 0.0009647984988987446,
+        "mood": 0.041866505349224266,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 10,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 0,
+        "critical": 0.0,
+        "alarm": 0.00041248826892115176,
+        "mood": -0.09182624307207087,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 11,
+        "living": 10,
+        "transitions": 6460,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 1,
+        "critical": 0.05897832661867142,
+        "alarm": 0.0014859165530651808,
+        "mood": 0.05852002650499344,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 12,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 1,
+        "critical": 0.01733333244919777,
+        "alarm": 0.0008162152953445911,
+        "mood": 0.008806001022458076,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 13,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 31,
+        "attack_deaths": 3,
+        "thirst_deaths": 1,
+        "critical": 0.013166666962206364,
+        "alarm": 0.0009671257575973868,
+        "mood": -0.040222833305597304,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 14,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 36,
+        "attack_deaths": 3,
+        "thirst_deaths": 1,
+        "critical": 0.01666666753590107,
+        "alarm": 0.025002675130963326,
+        "mood": -0.09026668586302548,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 15,
+        "living": 10,
+        "transitions": 6000,
+        "bites": 36,
+        "attack_deaths": 3,
+        "thirst_deaths": 1,
+        "critical": 0.03266666829586029,
+        "alarm": 0.0005999235436320305,
+        "mood": -0.05344440713524819,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 16,
+        "living": 9,
+        "transitions": 5809,
+        "bites": 49,
+        "attack_deaths": 4,
+        "thirst_deaths": 1,
+        "critical": 0.051471855491399765,
+        "alarm": 0.012746913358569145,
+        "mood": -0.07535218675103453,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 17,
+        "living": 8,
+        "transitions": 5112,
+        "bites": 49,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.06514084339141846,
+        "alarm": 0.004184546414762735,
+        "mood": -0.08297648231382482,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 18,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 49,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.07312499731779099,
+        "alarm": 0.00036192117840982974,
+        "mood": -0.14356064959429204,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 19,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 52,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.05062500014901161,
+        "alarm": 0.010766558349132538,
+        "mood": 0.06696245197963435,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 20,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 52,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.0,
+        "alarm": 0.005297714378684759,
+        "mood": 0.06481512167374603,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 21,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 52,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.0,
+        "alarm": 0.0035042758099734783,
+        "mood": 0.021762698888778687,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 22,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 52,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.0,
+        "alarm": 0.0010834570275619626,
+        "mood": -0.05148512654886872,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 23,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 57,
+        "attack_deaths": 4,
+        "thirst_deaths": 2,
+        "critical": 0.016249999403953552,
+        "alarm": 0.021179331466555595,
+        "mood": -0.11275211774045601,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 24,
+        "living": 6,
+        "transitions": 4558,
+        "bites": 83,
+        "attack_deaths": 6,
+        "thirst_deaths": 2,
+        "critical": 0.005046072881668806,
+        "alarm": 0.04671478271484375,
+        "mood": 0.048677586019039154,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 25,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 95,
+        "attack_deaths": 6,
+        "thirst_deaths": 2,
+        "critical": 0.008611110970377922,
+        "alarm": 0.03906472772359848,
+        "mood": -0.05040749907493591,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 26,
+        "living": 5,
+        "transitions": 3156,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 2,
+        "critical": 0.001584283891133964,
+        "alarm": 0.03371967002749443,
+        "mood": -0.10034936275333166,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 27,
+        "living": 5,
+        "transitions": 3000,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 2,
+        "critical": 0.19333332777023315,
+        "alarm": 0.002370862988755107,
+        "mood": -0.16219116896390914,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 28,
+        "living": 4,
+        "transitions": 2579,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.06940674781799316,
+        "alarm": 0.0007819544989615679,
+        "mood": 0.08374405791983008,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 29,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.007577180862426758,
+        "mood": 0.025758923031389713,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 30,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0008563692099414766,
+        "mood": 0.1808538343757391,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 31,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0008470595930702984,
+        "mood": 0.2370435670018196,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 32,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.004280142951756716,
+        "mood": 0.08772264700382948,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 33,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0009688431164249778,
+        "mood": 0.16490674950182438,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 34,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0007676280802115798,
+        "mood": 0.1933105776552111,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 35,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0008386484696529806,
+        "mood": 0.1121855661040172,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 36,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0008166960906237364,
+        "mood": -0.12826369609683752,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 37,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 110,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.00473709125071764,
+        "mood": 0.03943811170756817,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 38,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 115,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.030169611796736717,
+        "mood": 0.12338964641094208,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 39,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 115,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.002916666679084301,
+        "alarm": 0.0022167162969708443,
+        "mood": 0.18093195650726557,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 40,
+        "living": 4,
+        "transitions": 2400,
+        "bites": 115,
+        "attack_deaths": 7,
+        "thirst_deaths": 3,
+        "critical": 0.0,
+        "alarm": 0.0015228062402456999,
+        "mood": 0.008662364212796092,
+        "threat_direction": null,
+        "threat_run": null
+      }
+    ],
+    "profiles": {
+      "5": {
+        "self_similarity": 0.6493991613388062,
+        "others_similarity": -0.22775612771511078,
+        "matches": [
+          9,
+          10,
+          11
+        ],
+        "disagreement_start": 0.02474999986588955,
+        "disagreement_final": 0.03894444555044174,
+        "similarity": [
+          [
+            -0.05895445495843887,
+            0.805648148059845,
+            0.07972592115402222,
+            -0.888964056968689
+          ],
+          [
+            -0.056977927684783936,
+            0.9262007474899292,
+            -0.07354144006967545,
+            -0.9483653903007507
+          ],
+          [
+            -0.8323473334312439,
+            0.3034519553184509,
+            0.7715715169906616,
+            -0.2914501428604126
+          ],
+          [
+            0.20373255014419556,
+            -0.919398307800293,
+            -0.11458739638328552,
+            0.9587789177894592
+          ]
+        ]
+      },
+      "10": {
+        "self_similarity": 0.6547770500183105,
+        "others_similarity": -0.22735388576984406,
+        "matches": [
+          5,
+          9,
+          11
+        ],
+        "disagreement_start": 0.02313888818025589,
+        "disagreement_final": 0.03894444555044174,
+        "similarity": [
+          [
+            0.864396333694458,
+            -0.13207408785820007,
+            -0.6270475387573242,
+            0.019522855058312416
+          ],
+          [
+            0.12426582723855972,
+            0.45748257637023926,
+            -0.6435622572898865,
+            -0.25314268469810486
+          ],
+          [
+            -0.5031797885894775,
+            0.7947374582290649,
+            0.41123533248901367,
+            -0.8173837065696716
+          ],
+          [
+            -0.037952970713377,
+            -0.9045356512069702,
+            0.25210580229759216,
+            0.8859940767288208
+          ]
+        ]
+      },
+      "20": {
+        "self_similarity": 0.7003622055053711,
+        "others_similarity": -0.24328450858592987,
+        "matches": [
+          5,
+          9,
+          10,
+          11
+        ],
+        "disagreement_start": 0.021638888865709305,
+        "disagreement_final": 0.03894444555044174,
+        "similarity": [
+          [
+            0.7153492569923401,
+            0.3042413592338562,
+            -0.47049206495285034,
+            -0.4585937559604645
+          ],
+          [
+            0.09887387603521347,
+            0.328222393989563,
+            -0.6802433133125305,
+            -0.08199625462293625
+          ],
+          [
+            -0.8285263180732727,
+            0.4178715646266937,
+            0.8295286297798157,
+            -0.4459666311740875
+          ],
+          [
+            0.37585580348968506,
+            -0.9168230891227722,
+            -0.23361515998840332,
+            0.9283486008644104
+          ]
+        ]
+      },
+      "30": {
+        "self_similarity": 0.8010625839233398,
+        "others_similarity": -0.26518765091896057,
+        "matches": [
+          5,
+          9,
+          10,
+          11
+        ],
+        "disagreement_start": 0.024444444105029106,
+        "disagreement_final": 0.03894444555044174,
+        "similarity": [
+          [
+            0.8733301758766174,
+            0.07723259180784225,
+            -0.6236069202423096,
+            -0.2150810956954956
+          ],
+          [
+            0.3867954611778259,
+            0.511059045791626,
+            -0.7935120463371277,
+            -0.3688724637031555
+          ],
+          [
+            -0.7451618909835815,
+            0.10644636303186417,
+            0.9755492210388184,
+            -0.2165474146604538
+          ],
+          [
+            -0.37638717889785767,
+            -0.7520450949668884,
+            0.3384877145290375,
+            0.8443120121955872
+          ]
+        ]
+      }
+    },
+    "alerts": {
+      "episodes": 49,
+      "run_at_onset": 6,
+      "food": {
+        "low": 14,
+        "restored": 5,
+        "died_without_recovery": 1,
+        "matched": 10,
+        "exposed": 3,
+        "quiet": 4
+      },
+      "water": {
+        "low": 26,
+        "restored": 18,
+        "died_without_recovery": 0,
+        "matched": 24,
+        "exposed": 17,
+        "quiet": 10
+      }
+    },
+    "hunger_cases": [
+      {
+        "person": 3,
+        "day": 5,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 2,
+        "gather": 0,
+        "eat": 10
+      },
+      {
+        "person": 15,
+        "day": 6,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 70,
+        "gather": 0,
+        "eat": 3
+      }
+    ],
+    "periods": {
+      "full": {
+        "seconds": 188673,
+        "living": 4,
+        "bites": 115,
+        "attacks": 7,
+        "bites_per_1000": 0.6095201751177964,
+        "critical": 0.023023961886903335,
+        "stress": 0.2716670671499505,
+        "alarm": 0.007927602301551321,
+        "thirst_critical": 0.006259507094844658,
+        "hunger_critical": 0.015614316635382706,
+        "valence": -0.08476146430920146
+      },
+      "first": {
+        "seconds": 39290,
+        "living": 12,
+        "bites": 31,
+        "attacks": 3,
+        "bites_per_1000": 0.7890048358360906,
+        "critical": 0.018274369974994924,
+        "stress": 0.2730210054562455,
+        "alarm": 0.00884331207675966,
+        "thirst_critical": 0.00035632475896666885,
+        "hunger_critical": 0.017536268377575628,
+        "valence": -0.12008324149504425
+      },
+      "after": {
+        "seconds": 149383,
+        "living": 4,
+        "bites": 84,
+        "attacks": 4,
+        "bites_per_1000": 0.562312980727392,
+        "critical": 0.024273176765563433,
+        "stress": 0.271310960792103,
+        "alarm": 0.007686756709563372,
+        "thirst_critical": 0.007812133792505344,
+        "hunger_critical": 0.015108814108651015,
+        "valence": -0.07547129992883847
+      },
+      "last": {
+        "seconds": 24000,
+        "living": 4,
+        "bites": 5,
+        "attacks": 0,
+        "bites_per_1000": 0.20833333333333334,
+        "critical": 0.0002916666679084301,
+        "stress": 0.22905037850141524,
+        "alarm": 0.004716524388641119,
+        "thirst_critical": 0.0002916666679084301,
+        "hunger_critical": 0.0,
+        "valence": 0.1237115286057815
+      }
+    }
+  },
+  {
+    "name": "balanced40Normal45",
+    "settings": {
+      "population": 16,
+      "learners": 16,
+      "seed": 45,
+      "scenario": "Normal",
+      "affect": true,
+      "learn": false,
+      "predictive": true,
+      "shadow": false,
+      "adapt_lewm": true,
+      "biography": true,
+      "emotion_policy": "balanced"
+    },
+    "repeated_day5": null,
+    "days": 40,
+    "population": {
+      "alive": 6,
+      "thirst": 5,
+      "hunger": 4,
+      "attack": 1,
+      "disease": 0,
+      "age": 0
+    },
+    "totals": {
+      "transitions": 197794,
+      "emotion_updates": 252,
+      "emotion_trials": 658,
+      "adapted": 260,
+      "consolidations": 679,
+      "policy_replayed": 25569,
+      "policy_checks": 339,
+      "policy_rejected": 87,
+      "world_replayed": 38723,
+      "world_checks": 665,
+      "world_rejected": 357
+    },
+    "decision_change": 0.0637873094998946,
+    "sleep_change": 0.009973805715812236,
+    "critical": 0.034399425373843356,
+    "stress": 0.2738341988266091,
+    "valence": -0.07267925908305621,
+    "thirst_critical": 0.019166404980811402,
+    "hunger_critical": 0.018241200492101137,
+    "lewm": [
+      {
+        "count": 47984,
+        "score": 0.5958420038223267,
+        "skill": {
+          "water": 0.34277885389933704,
+          "valence": 0.40881262884861314,
+          "alarm": 0.08448237505861222
+        }
+      },
+      {
+        "count": 47984,
+        "score": 0.6033510565757751,
+        "skill": {
+          "water": 0.33250717886918413,
+          "valence": 0.3771903824026104,
+          "alarm": 0.08771829555154564
+        }
+      }
+    ],
+    "ids": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      14
+    ],
+    "series": [
+      {
+        "day": 1,
+        "living": 15,
+        "transitions": 9400,
+        "bites": 15,
+        "attack_deaths": 0,
+        "thirst_deaths": 1,
+        "critical": 0.16404254734516144,
+        "alarm": 0.050033096224069595,
+        "mood": -0.30202291059152536,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 2,
+        "living": 13,
+        "transitions": 8000,
+        "bites": 17,
+        "attack_deaths": 0,
+        "thirst_deaths": 3,
+        "critical": 0.16224999725818634,
+        "alarm": 0.011633367277681828,
+        "mood": -0.09938437945227353,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 3,
+        "living": 12,
+        "transitions": 7613,
+        "bites": 18,
+        "attack_deaths": 0,
+        "thirst_deaths": 4,
+        "critical": 0.06436359137296677,
+        "alarm": 0.004588748328387737,
+        "mood": -0.11402741121128201,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 4,
+        "living": 11,
+        "transitions": 6624,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.010114734061062336,
+        "alarm": 0.004312819801270962,
+        "mood": -0.08812890608202327,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 5,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.04727272689342499,
+        "alarm": 0.0007949425489641726,
+        "mood": -0.07287635772743008,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 6,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.03378788009285927,
+        "alarm": 0.0003501202736515552,
+        "mood": -0.12021440267562866,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 7,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.057575758546590805,
+        "alarm": 0.0004977262578904629,
+        "mood": -0.006531282730231231,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 8,
+        "living": 11,
+        "transitions": 6600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0342424251139164,
+        "alarm": 0.0003008797357324511,
+        "mood": -0.009966801047663797,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 9,
+        "living": 10,
+        "transitions": 6062,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.010227647610008717,
+        "alarm": 0.0004286868788767606,
+        "mood": -0.04726900607347488,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 10,
+        "living": 9,
+        "transitions": 5877,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.09069252759218216,
+        "alarm": 0.00040308485040441155,
+        "mood": -0.06033887714147568,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 11,
+        "living": 9,
+        "transitions": 5400,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.00592592591419816,
+        "alarm": 0.00027136196149513125,
+        "mood": -0.08406010176986456,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 12,
+        "living": 8,
+        "transitions": 5105,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.05974534898996353,
+        "alarm": 0.0002696732699405402,
+        "mood": -0.05504021345404908,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 13,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0016666667070239782,
+        "alarm": 0.00033787134452722967,
+        "mood": -0.09527443931438029,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 14,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.00029187207110226154,
+        "mood": -0.15391234017442912,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 15,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.002291666576638818,
+        "alarm": 0.00027102985768578947,
+        "mood": -0.026368040591478348,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 16,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.01229166705161333,
+        "alarm": 0.0003235521726310253,
+        "mood": 0.0085507103940472,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 17,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.00022907712263986468,
+        "mood": -0.1092572808265686,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 18,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.018958333879709244,
+        "alarm": 0.00029434135649353266,
+        "mood": 0.014832739485427737,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 19,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.0003320857067592442,
+        "mood": -0.03201142477337271,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 20,
+        "living": 8,
+        "transitions": 4800,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.006666666828095913,
+        "alarm": 0.00034440806484781206,
+        "mood": -0.039397962274961174,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 21,
+        "living": 7,
+        "transitions": 4752,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.05429292842745781,
+        "alarm": 0.00048478494863957167,
+        "mood": 0.05151454718517406,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 22,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.008095238357782364,
+        "alarm": 0.0003434069803915918,
+        "mood": 0.055978164076805115,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 23,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.00043160177301615477,
+        "mood": -0.0885879345504301,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 24,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.000372198031982407,
+        "mood": 0.03317432717553207,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 25,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.0003668493591248989,
+        "mood": -0.17565691444490636,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 26,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.00040591691504232585,
+        "mood": 0.016591272183826992,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 27,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.0003665381809696555,
+        "mood": -0.031304720123963695,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 28,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.004761904943734407,
+        "alarm": 0.00043155575986020267,
+        "mood": -0.013482439290133439,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 29,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0,
+        "alarm": 0.0006047522183507681,
+        "mood": -0.04566204907106502,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 30,
+        "living": 7,
+        "transitions": 4200,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 4,
+        "critical": 0.0954761877655983,
+        "alarm": 0.0007490873103961349,
+        "mood": -0.113836300692388,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 31,
+        "living": 6,
+        "transitions": 3961,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.09113860130310059,
+        "alarm": 0.0010847062803804874,
+        "mood": -0.05367273216446241,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 32,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.013611110858619213,
+        "alarm": 0.0006839936249889433,
+        "mood": 0.10239809021974604,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 33,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004587183939293027,
+        "mood": 0.09355986459801595,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 34,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004493207379709929,
+        "mood": 0.04604151751846075,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 35,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004437736060936004,
+        "mood": 0.07349505135789514,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 36,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0005821337108500302,
+        "mood": -0.03206795050452153,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 37,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0005334134912118316,
+        "mood": 0.0679312866802017,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 38,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.00039050268242135644,
+        "mood": 0.055428806808777153,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 39,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0,
+        "alarm": 0.0004964235704392195,
+        "mood": 0.02747552003711462,
+        "threat_direction": null,
+        "threat_run": null
+      },
+      {
+        "day": 40,
+        "living": 6,
+        "transitions": 3600,
+        "bites": 27,
+        "attack_deaths": 1,
+        "thirst_deaths": 5,
+        "critical": 0.0027777778450399637,
+        "alarm": 0.0005918414099141955,
+        "mood": -0.01689056307077408,
+        "threat_direction": null,
+        "threat_run": null
+      }
+    ],
+    "profiles": {
+      "5": {
+        "self_similarity": 0.5336565971374512,
+        "others_similarity": -0.10191009938716888,
+        "matches": [
+          6,
+          12
+        ],
+        "disagreement_start": 0.032055556774139404,
+        "disagreement_final": 0.05220000073313713,
+        "similarity": [
+          [
+            0.9391019344329834,
+            0.6027420163154602,
+            -0.8246555328369141,
+            0.788341224193573,
+            -0.7733954191207886,
+            -0.7837749719619751
+          ],
+          [
+            -0.8390053510665894,
+            -0.45811060070991516,
+            0.8437435030937195,
+            -0.6821653246879578,
+            0.6071567535400391,
+            0.6237655878067017
+          ],
+          [
+            0.38670381903648376,
+            0.6500102877616882,
+            0.37657630443573,
+            -0.10820303112268448,
+            -0.689084529876709,
+            -0.5596745014190674
+          ],
+          [
+            0.9628937840461731,
+            0.7707609534263611,
+            -0.6603151559829712,
+            0.6909322142601013,
+            -0.9034516215324402,
+            -0.8489850759506226
+          ],
+          [
+            -0.9281066656112671,
+            -0.8610299825668335,
+            0.4170457124710083,
+            -0.5449345707893372,
+            0.9853827357292175,
+            0.8995871543884277
+          ],
+          [
+            -0.6879698038101196,
+            -0.29631978273391724,
+            0.727489709854126,
+            -0.885016679763794,
+            0.5385448932647705,
+            0.6680569648742676
+          ]
+        ]
+      },
+      "10": {
+        "self_similarity": 0.6073314547538757,
+        "others_similarity": -0.11003175377845764,
+        "matches": [
+          6,
+          8,
+          12
+        ],
+        "disagreement_start": 0.03813333436846733,
+        "disagreement_final": 0.05220000073313713,
+        "similarity": [
+          [
+            0.9387950897216797,
+            0.61456298828125,
+            -0.8179396986961365,
+            0.7439880967140198,
+            -0.7676700949668884,
+            -0.7687223553657532
+          ],
+          [
+            -0.4507673680782318,
+            0.16316483914852142,
+            0.799316942691803,
+            -0.7223079800605774,
+            0.13359957933425903,
+            0.2634541988372803
+          ],
+          [
+            -0.2782718539237976,
+            0.10284624993801117,
+            0.8608869314193726,
+            -0.538802444934845,
+            -0.09719783812761307,
+            0.02840903401374817
+          ],
+          [
+            0.9634480476379395,
+            0.7210216522216797,
+            -0.7185152769088745,
+            0.7430445551872253,
+            -0.8752745985984802,
+            -0.8309265375137329
+          ],
+          [
+            -0.9039226174354553,
+            -0.8921020030975342,
+            0.33264264464378357,
+            -0.44551870226860046,
+            0.9926517605781555,
+            0.8701803684234619
+          ],
+          [
+            0.030878467485308647,
+            0.4944876432418823,
+            0.49613380432128906,
+            -0.48210954666137695,
+            -0.30587324500083923,
+            -0.0545542910695076
+          ]
+        ]
+      },
+      "20": {
+        "self_similarity": 0.6771374344825745,
+        "others_similarity": -0.1276286393404007,
+        "matches": [
+          6,
+          7,
+          8,
+          11,
+          12
+        ],
+        "disagreement_start": 0.04837777838110924,
+        "disagreement_final": 0.05220000073313713,
+        "similarity": [
+          [
+            0.9770995378494263,
+            0.7037035822868347,
+            -0.7310246825218201,
+            0.6868604421615601,
+            -0.8560857772827148,
+            -0.8343974351882935
+          ],
+          [
+            0.049282707273960114,
+            0.5391473174095154,
+            0.11728836596012115,
+            -0.2457427978515625,
+            -0.15453869104385376,
+            -0.1509300172328949
+          ],
+          [
+            -0.7927266359329224,
+            -0.39622098207473755,
+            0.9727412462234497,
+            -0.8030903935432434,
+            0.5066359639167786,
+            0.5875036120414734
+          ],
+          [
+            0.8187727332115173,
+            0.3735145330429077,
+            -0.8130172491073608,
+            0.9671697020530701,
+            -0.6616092324256897,
+            -0.740122377872467
+          ],
+          [
+            -0.9194549918174744,
+            -0.8627563118934631,
+            0.3597756326198578,
+            -0.4997784197330475,
+            0.9979826211929321,
+            0.8973771333694458
+          ],
+          [
+            0.4747476875782013,
+            0.7871191501617432,
+            0.13143162429332733,
+            -0.1956508606672287,
+            -0.665725588798523,
+            -0.3913155794143677
+          ]
+        ]
+      },
+      "30": {
+        "self_similarity": 0.9369053244590759,
+        "others_similarity": -0.17799177765846252,
+        "matches": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          14
+        ],
+        "disagreement_start": 0.05054444447159767,
+        "disagreement_final": 0.05220000073313713,
+        "similarity": [
+          [
+            0.9977970123291016,
+            0.7671216726303101,
+            -0.6458076238632202,
+            0.6494656205177307,
+            -0.9240524768829346,
+            -0.9011757969856262
+          ],
+          [
+            0.5259786248207092,
+            0.7994768619537354,
+            -0.3630357086658478,
+            0.1482001096010208,
+            -0.5115278959274292,
+            -0.4573882818222046
+          ],
+          [
+            -0.695709228515625,
+            -0.28374552726745605,
+            0.9822313785552979,
+            -0.7597374320030212,
+            0.3721505403518677,
+            0.4722811281681061
+          ],
+          [
+            0.8300315141677856,
+            0.39968615770339966,
+            -0.8142849802970886,
+            0.9604708552360535,
+            -0.6727297306060791,
+            -0.7636098861694336
+          ],
+          [
+            -0.9262288808822632,
+            -0.8511539101600647,
+            0.38245004415512085,
+            -0.5315596461296082,
+            0.9973428249359131,
+            0.9051409363746643
+          ],
+          [
+            -0.7679112553596497,
+            -0.43378525972366333,
+            0.6084702610969543,
+            -0.7396544218063354,
+            0.6423684358596802,
+            0.8841132521629333
+          ]
+        ]
+      }
+    },
+    "alerts": {
+      "episodes": 13,
+      "run_at_onset": 3,
+      "food": {
+        "low": 2,
+        "restored": 0,
+        "died_without_recovery": 0,
+        "matched": 2,
+        "exposed": 0,
+        "quiet": 1
+      },
+      "water": {
+        "low": 6,
+        "restored": 3,
+        "died_without_recovery": 0,
+        "matched": 6,
+        "exposed": 3,
+        "quiet": 4
+      }
+    },
+    "hunger_cases": [
+      {
+        "person": 1,
+        "day": 10,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 23,
+        "gather": 0,
+        "eat": 28
+      },
+      {
+        "person": 9,
+        "day": 12,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 78,
+        "gather": 0,
+        "eat": 23
+      },
+      {
+        "person": 13,
+        "day": 9,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 8,
+        "gather": 0,
+        "eat": 5
+      },
+      {
+        "person": 16,
+        "day": 21,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 33,
+        "gather": 0,
+        "eat": 23
+      }
+    ],
+    "periods": {
+      "full": {
+        "seconds": 197794,
+        "living": 6,
+        "bites": 27,
+        "attacks": 1,
+        "bites_per_1000": 0.13650565740113452,
+        "critical": 0.034399425373843356,
+        "stress": 0.2738341988266091,
+        "alarm": 0.003536635018768763,
+        "thirst_critical": 0.019166404980811402,
+        "hunger_critical": 0.018241200492101137,
+        "valence": -0.07267925908305621
+      },
+      "first": {
+        "seconds": 38237,
+        "living": 11,
+        "bites": 27,
+        "attacks": 1,
+        "bites_per_1000": 0.7061223422339619,
+        "critical": 0.09700028611422146,
+        "stress": 0.3060957021467836,
+        "alarm": 0.016531812719055027,
+        "thirst_critical": 0.07895493679303743,
+        "hunger_critical": 0.027041870371915244,
+        "valence": -0.18580951245544652
+      },
+      "after": {
+        "seconds": 159557,
+        "living": 6,
+        "bites": 0,
+        "attacks": 0,
+        "bites_per_1000": 0.0,
+        "critical": 0.019397456722327993,
+        "stress": 0.26610289839821355,
+        "alarm": 0.0004224086938450936,
+        "thirst_critical": 0.004838396238455462,
+        "hunger_critical": 0.016132166014175053,
+        "valence": -0.04556818593552845
+      },
+      "last": {
+        "seconds": 36361,
+        "living": 6,
+        "bites": 0,
+        "attacks": 0,
+        "bites_per_1000": 0.0,
+        "critical": 0.011550837410818032,
+        "stress": 0.2539628959440404,
+        "alarm": 0.0005765781468259182,
+        "thirst_critical": 0.010203239734983232,
+        "hunger_critical": 0.008250598118575092,
+        "valence": 0.0419960997205524
+      }
+    }
+  }
+]
+;
+const dec=(n,d=0)=>n==null?'—':n.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}),pct=n=>n==null?'—':dec(100*n,1)+' %',sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),fraction=(a,b)=>b?a+' / '+b+' · '+pct(a/b):'—';
+const mode=r=>r.settings.emotion_policy==='adaptive'?0:1, names=['Adaptatif','Témoin'],colors=['#78ebc7','#ffb574'],cls=['a','b'];
+const label=r=>(r.settings.scenario==='Hunt'?'Prédation':'Normal')+' · '+r.settings.seed;
+const filters=['Ensemble','Normal · 42','Normal · 45','Prédation · 43'];
+function curve(groups,key,title,desc){
+ const series=groups.map(g=>Array.from({length:41},(_,i)=>sum(g,r=>i===0?key==='living'?16:0:(r.series[i-1]||r.series.at(-1))[key])));
+ const max=Math.max(1,...series.flat()),X=i=>41+i*10,Y=v=>176-151*v/max;
+ let svg=[0,.5,1].map(t=>'<line x1="41" x2="441" y1="'+Y(Math.round(t*max))+'" y2="'+Y(Math.round(t*max))+'" stroke="#2b4351"/><text x="33" text-anchor="end" y="'+(Y(Math.round(t*max))+5)+'">'+Math.round(t*max)+'</text>').join('');
+ svg += [0,10,20,30,40].map(i=>'<text x="'+X(i)+'" y="200" text-anchor="middle">J'+i+'</text>').join('');
+ for(const k of [1,0])svg+='<polyline stroke="'+colors[k]+'" fill="none" stroke-width="2.6" '+(k?'stroke-dasharray="6 4"':'')+' points="'+series[k].map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/><circle cx="441" cy="'+Y(series[k][40])+'" r="4" fill="'+colors[k]+'"/>';
+ return '<section><h2>'+title+'</h2><small>'+desc+'</small><svg role="img" aria-label="'+title+'" viewBox="0 0 460 211">'+svg+'</svg></section>'
+}
+function tbl(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function render(index){
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ const g=[0,1].map(k=>data.filter(r=>mode(r)===k&&(!index||label(r)===filters[index])));
+ const cards=[['Survivants à J40',a=>sum(a,r=>r.population.alive)+' / '+16*a.length],['Décès par attaque',a=>sum(a,r=>r.population.attack)],['Morsures pour 1 000 s',a=>dec(1000*sum(a,r=>r.periods.full.bites)/sum(a,r=>r.periods.full.seconds),2)],['Temps critique',a=>pct(sum(a,r=>r.periods.full.seconds*r.critical)/sum(a,r=>r.periods.full.seconds))]];
+ const tag=k=>'<span class="'+cls[k]+'">'+names[k]+'</span>';
+ let html='<div class="tiles">'+cards.map(([name,f])=>'<article>'+name+'<b class="a">'+f(g[0])+'</b><small class="b">Témoin &nbsp; '+f(g[1])+'</small></article>').join('')+'</div>';
+ html+='<div class="grid">'+curve(g,'living','Population restante','Adultes encore vivants en fin de journée')+curve(g,'bites','Morsures cumulées','Toutes les morsures, mortelles ou non')+'</div>';
+ html+='<section><h2>Survie et causes de décès</h2>'+tbl(['Carte','Groupe','J5','J20','J40','Attaque','Faim','Soif','Morsures après J5'],g[0].flatMap(a=>g.map((arr,k)=>{const r=arr.find(x=>label(x)===label(a));return [label(r),tag(k),r.series[4]?.living??0,r.series[19]?.living??0,r.population.alive,r.population.attack,r.population.hunger,r.population.thirst,r.periods.after?.bites??0]})))+'</section>';
+ html+='<section><h2>Retrouver des ressources dans les 60 secondes</h2><p>Les deux dernières colonnes comparent des moments proches chez un même agent. Les alertes sans situation comparable figurent uniquement dans la première mesure.</p>'+tbl(['Ressource','Groupe','Toutes les alertes avec besoin','Alertes appariées','Sans alerte initiale'],['food','water'].flatMap(res=>g.map((a,k)=>{let n=key=>sum(a,r=>r.alerts[res][key]);return [res==='food'?'Nourriture':'Eau',tag(k),fraction(n('restored'),n('low')),fraction(n('exposed'),n('matched')),fraction(n('quiet'),n('matched'))]})))+'</section>';
+ html+='<section><h2>Préférences des survivants</h2><p>Nombre de profils reconnus à J40 à partir de chaque date. En choisissant au hasard, on attend en moyenne un profil correct par groupe.</p>'+tbl(['Carte','Groupe','Depuis J5','Depuis J10','Depuis J20','Depuis J30','Désaccord à J40'],g[0].flatMap(a=>g.map((arr,k)=>{const r=arr.find(x=>label(x)===label(a));return [label(r),tag(k),...[5,10,20,30].map(day=>r.profiles[day]?r.profiles[day].matches.length+' / '+r.ids.length:'—'),pct(r.profiles[5]?.disagreement_final)]})))+'</section>';
+ document.getElementById('results').innerHTML=html
+}
+filters.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>render(i);document.querySelector('.legend').before(b)});render(0);
+</script></html>

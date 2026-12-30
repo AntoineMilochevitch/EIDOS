@@ -6,7 +6,35 @@ namespace Eidos
     public sealed partial class Observer
     {
         int tab;
-        static readonly string[] Tabs={"Corps","Sens","Objets","Bilan"};
+        bool showStory;
+        static readonly string[] Events={"Menace","Soulagement","Besoin satisfait","Échec","Réussite","Présence calme","Aide reçue"};
+        void ProfileDetails(float x,Person p)
+        {
+            var s=p.story;
+            Text(x,173,"Naissance  →  Acquis",14,Mint);
+            void Trait(int y,string label,float initial,float delta)
+            {
+                Text(x,y,label,13,Soft);
+                Text(x+105,y,$"{initial*100:F0} → {Mathf.Clamp01(initial+delta)*100:F0} %",13,delta>=0 ? Mint : Amber);
+            }
+            Trait(199,"Vigilance",p.fear,s.vigilance);
+            Trait(222,"Exploration",p.curiosity,s.exploration);
+            Trait(245,"Tolérance",1-p.impulsivity,s.tolerance);
+            Trait(268,"Sociabilité",p.sociability,s.sociability);
+            Text(x,296,W.rules.longMemory ? $"Humeur {s.mood:+0.00;-0.00;0}   ·   {s.consolidations} cycles" : $"{s.consolidations} consolidations",13,Sky);
+            Text(x,318,$"{s.episodes.Count} souvenirs · {s.events} vécus",13,Soft);
+            Episode latest=null;
+            foreach(var e in s.episodes) if(latest==null || e.tick>latest.tick) latest=e;
+            if(latest!=null)
+            {
+                Text(x,341,$"J{1+latest.tick/World.DayTicks}   {Events[(int)latest.kind]}"+(latest.other>0 ? $"  #{latest.other}" : ""),13,Amber);
+                Text(x,363,$"Force {latest.strength:P0}   ·   {latest.repetitions} fois",13,Soft);
+            }
+            Text(x,390,$"Danger rappelé   {s.warning:P0}",13,Coral);
+            Text(x,412,$"Réconfort local   {s.comfort:P0}",13,Mint);
+            Text(x,434,$"Reconnaissance   {s.recognition:P0}",13,Sky);
+        }
+        static readonly string[] Tabs={"Corps","Sens","Objets","Affect","Bilan"};
         static readonly string[] Verbs={"Marche","Course","Cueillir","Manger","Boire","Dormir","Déposer","Retirer",
             "Donner","Couper","Bâtir","Extraire","Glaner","Gourde","Remplir","Gorgée","Hache","Panier","Pêcher","Soins",
             "Feu","Lit","Coffre","Annuler"};
@@ -58,7 +86,7 @@ namespace Eidos
         }
         void Details(float x,Person p,World.View v)
         {
-            Text(x,17,sim.connected && selected<sim.controlled ? "PYTHON    /    LLAPI" : "OBSERVATOIRE    /    AUTO",14,Mint);
+            Text(x,17,sim.Managed(selected) ? "PYTHON    /    LLAPI" : "OBSERVATOIRE    /    AUTO",14,Mint);
             Text(x,61,$"Individu {p.id:000}",23,Color.white);
             Text(x,94,$"{p.age:F1} j    ·    {Regions[(int)W.Region(p.pos)]}    ·    "+
                 (!p.alive ? Causes[(int)p.death] : p.deep ? "Profond" : p.sleeping ? "Léger" : p.Resting ? "Endorm." : Verbs[(int)p.action]),14,Soft);
@@ -108,6 +136,26 @@ namespace Eidos
                 }
                 GUI.enabled=true;
             }
+            else if(tab==3 && W.biographical && showStory) ProfileDetails(x,p);
+            else if(tab==3)
+            {
+                if(!W.affective) Text(x,182,"Affects désactivés",15,Soft);
+                else
+                {
+                    var a=p.mood;
+                    Meter(x,172,"Exploration",a.seeking,Mint);
+                    Meter(x,202,"Peur",a.alarm,Coral);
+                    Meter(x,232,"Frustration",a.anger,Amber);
+                    Meter(x,262,"Soin",a.care,Sky);
+                    Meter(x,292,"Séparation",a.separation,Coral);
+                    Meter(x,322,"Jeu",a.play,Mint);
+                    Meter(x,352,"Désir",a.desire,Amber);
+                    Text(x,381,$"Valence {a.valence:+0.00;-0.00;0}   Éveil {a.activation:P0}",13,Soft);
+                    Text(x,404,$"Défense {a.hostility:P0}   Ouverture {a.openness:P0}",13,Soft);
+                    Text(x,427,a.familiar>0 ? $"Lien #{a.familiar}   {a.bond:P0}" : "Aucun lien établi",13,Mint);
+                    Text(x,448,$"Trace de danger {a.dangerTrace:P0}",13,Soft);
+                }
+            }
             else
             {
                 var deaths=new int[6];
@@ -120,13 +168,24 @@ namespace Eidos
                 Text(x,414,$"Pertes par péremption   {W.spoiled}",14,Soft);
                 Text(x,438,$"Prises de pêche   {W.catches}",14,Soft);
             }
+            if(tab==3 && W.biographical && GUI.Button(new Rect(x,636,216,29),showStory ? "Voir les émotions" : "Profil et souvenirs"))
+                showStory=!showStory;
+            if(sim.Predictive && tab==3 && sim.Managed(selected))
+            {
+                var a=p.mood;
+                Text(x,476,"LeWM   /   Horizon 5 s",14,Mint);
+                Meter(x,503,"Appréhension",a.apprehension,Coral);
+                Meter(x,534,"Sollicitude",a.concern,Sky);
+                Text(x,568,$"Attente {a.anticipation:+0.00;-0.00;0}",14,Soft);
+                Text(x,592,$"Écart de valence {a.reaction:+0.00;-0.00;0}",14,Soft);
+            }
             if(!sim.connected)
             {
                 Text(x,476,"INTERVENTIONS",13,Mint);
                 mode=GUI.SelectionGrid(new Rect(x,501,216,85),mode,Tools,2);
                 if(GUI.Button(new Rect(x,598,105,30),"Sauvegarder")) sim.Save();
                 if(GUI.Button(new Rect(x+110,598,106,30),"Charger")) {sim.Load();selected=Math.Min(selected,sim.count-1);}
-                Text(x,636,sim.status,13,Soft);
+                if(tab!=3 || !W.biographical) Text(x,636,sim.status,13,Soft);
             }
             Text(x,674,"Clic droit · déplacer la vue",13,Soft);
             Text(x,695,follow ? "Molette · zoom     F · détacher" : "Molette · zoom     F · suivre",13,Soft);

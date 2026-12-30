@@ -17,9 +17,9 @@ namespace Eidos
             obj.SetActive(false);
             obj.transform.SetParent(owner.transform);
             var bp=obj.AddComponent<BehaviorParameters>();
-            bp.BehaviorName=owner.ppo ? "EidosPPO2" : "EidosV3";
-            bp.BrainParameters.VectorObservationSize=Width;
-            bp.BrainParameters.ActionSpec=new ActionSpec(2,new[]{Branch});
+            bp.BehaviorName=owner.Autonomy ? "EidosMind3" : owner.Resilience ? "EidosMind2" : owner.Predictive ? "EidosMind1" : owner.Persistent ? "EidosLife1" : owner.ppo ? "EidosPPO2" : "EidosV3";
+            bp.BrainParameters.VectorObservationSize=Width+(owner.Persistent ? 25 : 0)+(owner.Resilience ? 4 : 0)+(owner.Autonomy ? 6 : 0);
+            bp.BrainParameters.ActionSpec=new ActionSpec(owner.Predictive ? 6 : 2,new[]{Branch});
             var agent=obj.AddComponent<EidosAgent>();
             agent.sim=owner; agent.slot=index;
             obj.SetActive(true);
@@ -43,8 +43,11 @@ namespace Eidos
             sensor.AddObservation(v.other/v.range);
             sensor.AddObservation(v.camp!=null && v.camp.stock>0);
             sensor.AddObservation(v.range/14f);
-            sensor.AddObservation(p.fear); sensor.AddObservation(p.curiosity);
-            sensor.AddObservation(p.strength); sensor.AddObservation(p.sociability);
+            var history=w.biographical ? p.story : null;
+            sensor.AddObservation(Mathf.Clamp01(p.fear+(history?.vigilance ?? 0)));
+            sensor.AddObservation(Mathf.Clamp01(p.curiosity+(history?.exploration ?? 0)));
+            sensor.AddObservation(p.strength);
+            sensor.AddObservation(Mathf.Clamp01(p.sociability+(history?.sociability ?? 0)));
             sensor.AddObservation(World.Solid(w.At(p.pos+Vector2.right)));
             sensor.AddObservation(World.Solid(w.At(p.pos+Vector2.up)));
             sensor.AddObservation(World.Solid(w.At(p.pos+Vector2.left)));
@@ -73,14 +76,52 @@ namespace Eidos
             sensor.AddObservation(p.sleeping && !p.deep); sensor.AddObservation(p.deep);
             sensor.AddObservation(p.sleepDebt); sensor.AddObservation(p.inertia);
             sensor.AddObservation(w.Dryness); sensor.AddObservation(w.Dry);
-            // Counters for diagnostics only. The policy never receives these six fields.
+            if(sim.Persistent)
+            {
+                if(w.affective)
+                {
+                    var a=p.mood;
+                    sensor.AddObservation(a.seeking); sensor.AddObservation(a.alarm);
+                    sensor.AddObservation(a.anger); sensor.AddObservation(a.care);
+                    sensor.AddObservation(a.separation); sensor.AddObservation(a.play); sensor.AddObservation(a.desire);
+                    void Signal(Vector4 s)
+                    {
+                        sensor.AddObservation(s.x); sensor.AddObservation(s.y);
+                        sensor.AddObservation(s.z); sensor.AddObservation(s.w);
+                    }
+                    Signal(a.Signal); Signal(v.signal);
+                    sensor.AddObservation(a.trust); sensor.AddObservation(a.calm);
+                    sensor.AddObservation(a.relief); sensor.AddObservation(a.surprise);
+                    sensor.AddObservation(p.patience); sensor.AddObservation(Mathf.Clamp01(p.impulsivity-(history?.tolerance ?? 0))); sensor.AddObservation(p.pain);
+                    sensor.AddObservation(v.friend!=null && v.friend.id==a.familiar ? a.bond : 0);
+                    sensor.AddObservation(w.rules.emotionalGain);
+                }
+                else for(int i=0;i<24;i++) sensor.AddObservation(0f);
+            }
+            // Counters and identity are excluded from the policy.
             sensor.AddObservation((float)p.meals); sensor.AddObservation((float)p.drinks);
             sensor.AddObservation(p.wasted); sensor.AddObservation((float)p.sleepBouts);
             sensor.AddObservation(p.deepTicks*World.Dt); sensor.AddObservation(p.sleepingTicks*World.Dt);
+            if(sim.Resilience)
+            {
+                sensor.AddObservation(p.story.recallOffset);
+                sensor.AddObservation(p.story.remembered);
+                sensor.AddObservation(p.story.reassurance);
+            }
+            if(sim.Autonomy)
+            {
+                sensor.AddObservation(p.story.RecallSite(p,true));
+                sensor.AddObservation(p.story.RecallSite(p,false));
+            }
+            if(sim.Persistent) sensor.AddObservation((float)p.id);
         }
         public override void OnActionReceived(ActionBuffers actions)
         {
+            // A reset can retire several slots while ML-Agents still dispatches the old batch.
+            if(slot<0 || !sim.AcceptActions) return;
             var c=actions.ContinuousActions;
+            if(sim.Predictive)
+                sim.world.people[slot].mood.Forecast(c[2],c[3],c[4],c[5]);
             sim.actions[slot]=new Intent(new Vector2(c[0],c[1]),(Verb)actions.DiscreteActions[0]);
         }
     }

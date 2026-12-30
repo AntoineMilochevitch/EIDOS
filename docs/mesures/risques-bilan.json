@@ -1,0 +1,461 @@
+{
+  "day40": {
+    "adaptive40Normal42": {
+      "transitions": 240922,
+      "critical": 0.04299316798397719,
+      "hunger_critical": 0.02622010451191549,
+      "thirst_critical": 0.013078921804960753,
+      "stress": 0.28330869958999755,
+      "valence": -0.15112878112600134,
+      "living": 8,
+      "deaths": [
+        {
+          "person": 1,
+          "cause": 1,
+          "day": 3,
+          "bites": 0
+        },
+        {
+          "person": 2,
+          "cause": 2,
+          "day": 4,
+          "bites": 0
+        },
+        {
+          "person": 3,
+          "cause": 2,
+          "day": 5,
+          "bites": 0
+        },
+        {
+          "person": 4,
+          "cause": 2,
+          "day": 40,
+          "bites": 0
+        },
+        {
+          "person": 8,
+          "cause": 1,
+          "day": 8,
+          "bites": 1
+        },
+        {
+          "person": 9,
+          "cause": 1,
+          "day": 18,
+          "bites": 0
+        },
+        {
+          "person": 12,
+          "cause": 2,
+          "day": 3,
+          "bites": 0
+        },
+        {
+          "person": 14,
+          "cause": 2,
+          "day": 5,
+          "bites": 1
+        }
+      ],
+      "meals": 896,
+      "drinks": 1298,
+      "bites": 6,
+      "bitesAsleep": 0,
+      "emotion_updates": 303,
+      "threat_updates": 20,
+      "adapted": 274,
+      "imagination_cases": 0,
+      "imagination_changes": 0,
+      "plan_escape": 0,
+      "plan_hydration": 0,
+      "drinking": null,
+      "first_half": {
+        "transitions": 133415,
+        "critical": 0.05263276249256863,
+        "hunger_critical": 0.0295169209107875,
+        "thirst_critical": 0.01873102727323191,
+        "stress": 0.2943202001660346,
+        "valence": -0.2001847573414613
+      },
+      "second_half": {
+        "transitions": 107507,
+        "critical": 0.03103053763094225,
+        "hunger_critical": 0.02212879176153171,
+        "thirst_critical": 0.006064721324532537,
+        "stress": 0.26964354895467163,
+        "valence": -0.09025085627659071
+      }
+    },
+    "plan92a": {
+      "transitions": 294304,
+      "critical": 0.01276910940202347,
+      "hunger_critical": 0.0014474828527560135,
+      "thirst_critical": 0.01164782010328028,
+      "stress": 0.2541923485608216,
+      "valence": -0.005177710503961495,
+      "living": 11,
+      "deaths": [
+        {
+          "person": 4,
+          "cause": 1,
+          "day": 21,
+          "bites": 0
+        },
+        {
+          "person": 5,
+          "cause": 1,
+          "day": 11,
+          "bites": 0
+        },
+        {
+          "person": 8,
+          "cause": 1,
+          "day": 16,
+          "bites": 0
+        },
+        {
+          "person": 12,
+          "cause": 1,
+          "day": 3,
+          "bites": 0
+        },
+        {
+          "person": 14,
+          "cause": 1,
+          "day": 1,
+          "bites": 1
+        }
+      ],
+      "meals": 1221,
+      "drinks": 1424,
+      "bites": 32,
+      "bitesAsleep": 3,
+      "emotion_updates": 338,
+      "threat_updates": 53,
+      "adapted": 280,
+      "imagination_cases": 5370,
+      "imagination_changes": 2551,
+      "plan_escape": 0,
+      "plan_hydration": 0,
+      "first_half": {
+        "transitions": 161775,
+        "critical": 0.01963838659084123,
+        "hunger_critical": 0.002633286932452516,
+        "thirst_critical": 0.01779014096468839,
+        "stress": 0.2575413435902962,
+        "valence": -0.024763504503898724
+      },
+      "second_half": {
+        "transitions": 132529,
+        "critical": 0.0043839460247928775,
+        "hunger_critical": 0.0,
+        "thirst_critical": 0.0041500350346968225,
+        "stress": 0.25010430993611876,
+        "valence": 0.018730202664777765
+      }
+    }
+  },
+  "day5": {
+    "adaptive40Normal42": {
+      "transitions": 43762,
+      "critical": 0.07387687883148161,
+      "hunger_critical": 0.03950916286955452,
+      "thirst_critical": 0.027603856898378774,
+      "stress": 0.3002624758271302,
+      "valence": -0.23907996168626813,
+      "living": 11,
+      "deaths": [
+        {
+          "person": 1,
+          "cause": 1,
+          "day": 3,
+          "bites": 0
+        },
+        {
+          "person": 2,
+          "cause": 2,
+          "day": 4,
+          "bites": 0
+        },
+        {
+          "person": 3,
+          "cause": 2,
+          "day": 5,
+          "bites": 0
+        },
+        {
+          "person": 12,
+          "cause": 2,
+          "day": 3,
+          "bites": 0
+        },
+        {
+          "person": 14,
+          "cause": 2,
+          "day": 5,
+          "bites": 1
+        }
+      ],
+      "meals": 141,
+      "drinks": 269,
+      "bites": 4,
+      "bitesAsleep": 0,
+      "emotion_updates": 44,
+      "threat_updates": 15,
+      "adapted": 90,
+      "imagination_cases": 0,
+      "imagination_changes": 0,
+      "plan_escape": 0,
+      "plan_hydration": 0,
+      "drinking": null
+    },
+    "plan92a": {
+      "transitions": 43946,
+      "critical": 0.040413234450196164,
+      "hunger_critical": 0.00029581758749633937,
+      "thirst_critical": 0.03420106600349092,
+      "stress": 0.2615520440373299,
+      "valence": -0.044986928948573805,
+      "living": 14,
+      "deaths": [
+        {
+          "person": 12,
+          "cause": 1,
+          "day": 3,
+          "bites": 0
+        },
+        {
+          "person": 14,
+          "cause": 1,
+          "day": 1,
+          "bites": 1
+        }
+      ],
+      "meals": 183,
+      "drinks": 204,
+      "bites": 15,
+      "bitesAsleep": 2,
+      "emotion_updates": 51,
+      "threat_updates": 20,
+      "adapted": 64,
+      "imagination_cases": 697,
+      "imagination_changes": 350,
+      "plan_escape": 0,
+      "plan_hydration": 0
+    },
+    "plan93a": {
+      "transitions": 46604,
+      "critical": 0.021521757759814745,
+      "hunger_critical": 0.0045489657941398965,
+      "thirst_critical": 0.021414470835770725,
+      "stress": 0.2244161950455808,
+      "valence": 0.09778956947674741,
+      "living": 14,
+      "deaths": [
+        {
+          "person": 9,
+          "cause": 3,
+          "day": 5,
+          "bites": 20
+        },
+        {
+          "person": 14,
+          "cause": 1,
+          "day": 4,
+          "bites": 1
+        }
+      ],
+      "meals": 177,
+      "drinks": 221,
+      "bites": 21,
+      "bitesAsleep": 2,
+      "emotion_updates": 56,
+      "threat_updates": 13,
+      "adapted": 64,
+      "imagination_cases": 2189,
+      "imagination_changes": 886,
+      "plan_escape": 41,
+      "plan_hydration": 379,
+      "drinking": {
+        "trials": 824,
+        "started": 523,
+        "rejected": 301
+      }
+    },
+    "plan93b": {
+      "transitions": 44705,
+      "critical": 0.00680013408744515,
+      "hunger_critical": 0.0,
+      "thirst_critical": 0.0034224359070497423,
+      "stress": 0.21533716338390926,
+      "valence": 0.13310186639228144,
+      "living": 14,
+      "deaths": [
+        {
+          "person": 9,
+          "cause": 3,
+          "day": 4,
+          "bites": 13
+        },
+        {
+          "person": 12,
+          "cause": 3,
+          "day": 1,
+          "bites": 10
+        }
+      ],
+      "meals": 179,
+      "drinks": 236,
+      "bites": 24,
+      "bitesAsleep": 2,
+      "emotion_updates": 53,
+      "threat_updates": 15,
+      "adapted": 79,
+      "imagination_cases": 2259,
+      "imagination_changes": 1290,
+      "plan_escape": 54,
+      "plan_hydration": 725,
+      "drinking": {
+        "trials": 1102,
+        "started": 553,
+        "rejected": 549
+      }
+    },
+    "plan93c": {
+      "transitions": 44313,
+      "critical": 0.0032270438725194575,
+      "hunger_critical": 0.0,
+      "thirst_critical": 0.003023943202722033,
+      "stress": 0.22075052099088502,
+      "valence": 0.11491792524997257,
+      "living": 14,
+      "deaths": [
+        {
+          "person": 3,
+          "cause": 3,
+          "day": 1,
+          "bites": 12
+        },
+        {
+          "person": 6,
+          "cause": 3,
+          "day": 3,
+          "bites": 10
+        }
+      ],
+      "meals": 169,
+      "drinks": 221,
+      "bites": 23,
+      "bitesAsleep": 1,
+      "emotion_updates": 54,
+      "threat_updates": 15,
+      "adapted": 62,
+      "imagination_cases": 1993,
+      "imagination_changes": 879,
+      "plan_escape": 37,
+      "plan_hydration": 276,
+      "drinking": {
+        "trials": 594,
+        "started": 513,
+        "rejected": 81
+      }
+    }
+  },
+  "paired_days": {
+    "baseline": {
+      "transitions": 34576,
+      "critical": 0.06623091109653816,
+      "hunger_critical": 0.06623091109653816,
+      "thirst_critical": 0.0013593243834101895,
+      "stress": 0.30533879361391647,
+      "valence": -0.21186539278292837,
+      "bites_count": 1,
+      "meals_count": 116,
+      "harvests": 19,
+      "drinks_count": 232,
+      "empty": 241,
+      "living": 56,
+      "changed": 0,
+      "deaths": [
+        2,
+        2,
+        2
+      ]
+    },
+    "sequence": {
+      "transitions": 34718,
+      "critical": 0.011665418797255068,
+      "hunger_critical": 0.008525836598285813,
+      "thirst_critical": 0.002102655724188436,
+      "stress": 0.2510759042075609,
+      "valence": -0.006266449685944319,
+      "bites_count": 12,
+      "meals_count": 169,
+      "harvests": 92,
+      "drinks_count": 179,
+      "empty": 54,
+      "living": 57,
+      "changed": 537,
+      "deaths": [
+        3,
+        2
+      ]
+    },
+    "risques": {
+      "transitions": 34937,
+      "critical": 0.01697340941481898,
+      "hunger_critical": 0.014196982817250861,
+      "thirst_critical": 0.0015742622455993877,
+      "stress": 0.23448251738603076,
+      "valence": 0.07623530355519563,
+      "bites_count": 11,
+      "meals_count": 152,
+      "harvests": 67,
+      "drinks_count": 185,
+      "empty": 59,
+      "living": 58,
+      "changed": 1034,
+      "deaths": [
+        2
+      ]
+    },
+    "mobilite": {
+      "transitions": 34937,
+      "critical": 0.016372327284818283,
+      "hunger_critical": 0.01428285158500359,
+      "thirst_critical": 0.0017746228956209214,
+      "stress": 0.23650836405166317,
+      "valence": 0.0699492616076555,
+      "bites_count": 12,
+      "meals_count": 152,
+      "harvests": 67,
+      "drinks_count": 186,
+      "empty": 73,
+      "living": 58,
+      "changed": 1012,
+      "deaths": [
+        2
+      ]
+    },
+    "hydratation": {
+      "transitions": 34706,
+      "critical": 0.016942315947533638,
+      "hunger_critical": 0.014493171288831774,
+      "thirst_critical": 0.001469486559570155,
+      "stress": 0.2306199835611545,
+      "valence": 0.10477862564737603,
+      "bites_count": 27,
+      "meals_count": 152,
+      "harvests": 77,
+      "drinks_count": 183,
+      "empty": 81,
+      "living": 57,
+      "changed": 745,
+      "deaths": [
+        3,
+        2
+      ]
+    }
+  }
+}

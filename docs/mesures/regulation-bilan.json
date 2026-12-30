@@ -1,0 +1,176 @@
+{
+  "day5": {
+    "plan94a": {
+      "transitions": 47862,
+      "critical": 0.0029668630192961586,
+      "hunger_critical": 0.0,
+      "thirst_critical": 0.0015670051281017603,
+      "stress": 0.21279974927187295,
+      "valence": 0.14504556279217104,
+      "living": 15,
+      "deaths": [
+        {
+          "person": 6,
+          "cause": 4,
+          "day": 5,
+          "bites": 9
+        }
+      ],
+      "meals": 184,
+      "drinks": 254,
+      "bites": 29,
+      "bitesAsleep": 1,
+      "emotion_updates": 50,
+      "threat_updates": 20,
+      "adapted": 92,
+      "imagination_cases": 2149,
+      "imagination_changes": 1007,
+      "plan_escape": 131,
+      "plan_hydration": 339,
+      "drinking": {
+        "trials": 739,
+        "started": 598,
+        "rejected": 141
+      },
+      "coping": {
+        "coping_attempts": 62,
+        "coping_successes": 9,
+        "coping_failures": 53,
+        "coping_updates": 306,
+        "strength": 0.08850180096924305
+      },
+      "verbs": {
+        "2": {
+          "attempts": 3,
+          "started": 3,
+          "interruptions": 1
+        },
+        "3": {
+          "attempts": 14,
+          "started": 14,
+          "interruptions": 11
+        },
+        "4": {
+          "attempts": 27,
+          "started": 3,
+          "interruptions": 1
+        },
+        "15": {
+          "attempts": 18,
+          "started": 14,
+          "interruptions": 11
+        }
+      }
+    },
+    "plan94b": {
+      "transitions": 42578,
+      "critical": 0.0002818356893553842,
+      "hunger_critical": 0.0,
+      "thirst_critical": 0.0,
+      "stress": 0.2008119055621497,
+      "valence": 0.2016738644118676,
+      "living": 13,
+      "deaths": [
+        {
+          "person": 3,
+          "cause": 3,
+          "day": 1,
+          "bites": 10
+        },
+        {
+          "person": 13,
+          "cause": 3,
+          "day": 1,
+          "bites": 10
+        },
+        {
+          "person": 16,
+          "cause": 3,
+          "day": 5,
+          "bites": 10
+        }
+      ],
+      "meals": 193,
+      "drinks": 250,
+      "bites": 31,
+      "bitesAsleep": 2,
+      "emotion_updates": 38,
+      "threat_updates": 12,
+      "adapted": 83,
+      "imagination_cases": 1344,
+      "imagination_changes": 674,
+      "plan_escape": 64,
+      "plan_hydration": 89,
+      "drinking": {
+        "trials": 363,
+        "started": 296,
+        "rejected": 67
+      },
+      "coping": {
+        "coping_attempts": 9,
+        "coping_successes": 2,
+        "coping_failures": 7,
+        "coping_updates": 280,
+        "coping_reconsidered": 352,
+        "coping_continued": 290,
+        "strength": 0.057516602584375784
+      },
+      "verbs": {
+        "2": {
+          "attempts": 1,
+          "started": 1,
+          "interruptions": 0
+        },
+        "3": {
+          "attempts": 0,
+          "started": 0,
+          "interruptions": 0
+        },
+        "4": {
+          "attempts": 7,
+          "started": 0,
+          "interruptions": 0
+        },
+        "15": {
+          "attempts": 1,
+          "started": 1,
+          "interruptions": 0
+        }
+      }
+    }
+  },
+  "paired_days": {
+    "hydratation": {
+      "transitions": 34706,
+      "critical": 0.016942315947533638,
+      "hunger_critical": 0.014493171288831774,
+      "thirst_critical": 0.001469486559570155,
+      "stress": 0.2306199835611545,
+      "valence": 0.10477862564737603,
+      "bites_count": 27,
+      "living": 57,
+      "meals_count": 152,
+      "drinks_count": 183,
+      "deaths": [
+        3,
+        2
+      ]
+    },
+    "regulation": {
+      "transitions": 34773,
+      "critical": 0.025508296813189005,
+      "hunger_critical": 0.025335749138700618,
+      "thirst_critical": 0.0015241710128287226,
+      "stress": 0.23174810090036344,
+      "valence": 0.08021831994800899,
+      "bites_count": 2,
+      "living": 57,
+      "meals_count": 150,
+      "drinks_count": 185,
+      "deaths": [
+        2,
+        2
+      ]
+    }
+  }
+}

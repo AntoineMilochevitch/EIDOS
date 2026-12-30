@@ -1,0 +1,27 @@
+{
+  "checkpoint": "last.pt",
+  "arch": "gru",
+  "reset_memory": true,
+  "update": 4,
+  "scenario": "Normal",
+  "days": 2,
+  "maps": 8,
+  "first_seed": 11000000,
+  "metrics": {
+    "reward": -0.7021074797958136,
+    "survival": 0.796875,
+    "life": 1087.25,
+    "critical": 0.07436759246047586,
+    "water": 0.6709393262863159,
+    "energy": 0.7144444063305855,
+    "sleep": 0.38999321234691564,
+    "transitions": 17396.0,
+    "meals": 2.1168828784526417,
+    "drinks": 2.611746411299895,
+    "waste": 1.2816432343659172,
+    "bouts": 10.4398747133956,
+    "duration": 22.44926732533975,
+    "deep": 0.16348258686517114,
+    "debt": 0.11955183651298285
+  }
+}

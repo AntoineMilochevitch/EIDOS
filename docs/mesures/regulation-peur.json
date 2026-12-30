@@ -1,0 +1,66 @@
+{
+  "9.3C": {
+    "0.0": {
+      "n": 512,
+      "considered": 512,
+      "changed": 472,
+      "food": 408
+    },
+    "0.119": {
+      "n": 512,
+      "considered": 512,
+      "changed": 430,
+      "food": 372
+    },
+    "0.121": {
+      "n": 512,
+      "considered": 512,
+      "changed": 0,
+      "food": 0
+    },
+    "0.4": {
+      "n": 512,
+      "considered": 0,
+      "changed": 0,
+      "food": 0
+    },
+    "0.8": {
+      "n": 512,
+      "considered": 0,
+      "changed": 0,
+      "food": 0
+    }
+  },
+  "9.4": {
+    "0.0": {
+      "n": 512,
+      "considered": 512,
+      "changed": 477,
+      "food": 413
+    },
+    "0.119": {
+      "n": 512,
+      "considered": 512,
+      "changed": 459,
+      "food": 400
+    },
+    "0.121": {
+      "n": 512,
+      "considered": 512,
+      "changed": 459,
+      "food": 399
+    },
+    "0.4": {
+      "n": 512,
+      "considered": 512,
+      "changed": 455,
+      "food": 366
+    },
+    "0.8": {
+      "n": 512,
+      "considered": 512,
+      "changed": 381,
+      "food": 273
+    }
+  }
+}

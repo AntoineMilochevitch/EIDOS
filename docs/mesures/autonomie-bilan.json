@@ -1,0 +1,1096 @@
+{
+  "short": {
+    "Normal": {
+      "seed": 97041,
+      "Base": {
+        "bites": 11,
+        "living": 14,
+        "attack_deaths": 1,
+        "thirst_deaths": 1,
+        "critical": 0.07939081433684805,
+        "thirst_critical": 0.07910128114469436,
+        "hunger_critical": 0.0,
+        "alarm": 0.018113869404322858,
+        "seconds": 17269,
+        "bite_rate": 0.6369795587468875
+      },
+      "Water": {
+        "bites": 11,
+        "living": 12,
+        "attack_deaths": 1,
+        "thirst_deaths": 3,
+        "critical": 0.03449784491217462,
+        "thirst_critical": 0.034185363737236865,
+        "hunger_critical": 0.0006249609688686532,
+        "alarm": 0.021102763301951388,
+        "seconds": 16001,
+        "bite_rate": 0.687457033935379
+      },
+      "Auto": {
+        "bites": 13,
+        "living": 14,
+        "attack_deaths": 1,
+        "thirst_deaths": 1,
+        "critical": 0.010640143040318394,
+        "thirst_critical": 0.010351008978862274,
+        "hunger_critical": 0.0021395939705219236,
+        "alarm": 0.01999704992484896,
+        "route_trials": 74,
+        "route_found": 16,
+        "route_updates": 8,
+        "route_recalled": 66,
+        "route_toward": 30,
+        "seconds": 17293,
+        "bite_rate": 0.7517492627074539
+      }
+    },
+    "Hunt": {
+      "seed": 97042,
+      "Base": {
+        "bites": 30,
+        "living": 14,
+        "attack_deaths": 2,
+        "thirst_deaths": 0,
+        "critical": 0.022996241431924636,
+        "thirst_critical": 0.0228279760475978,
+        "hunger_critical": 0.0,
+        "alarm": 0.06126520743218412,
+        "seconds": 17829,
+        "bite_rate": 1.6826518593303046
+      },
+      "Water": {
+        "bites": 46,
+        "living": 14,
+        "attack_deaths": 2,
+        "thirst_deaths": 0,
+        "critical": 0.004783908524035346,
+        "thirst_critical": 0.0033161185112811947,
+        "hunger_critical": 0.0,
+        "alarm": 0.06389711007139676,
+        "seconds": 18395,
+        "bite_rate": 2.5006795324816524
+      },
+      "Auto": {
+        "bites": 21,
+        "living": 15,
+        "attack_deaths": 1,
+        "thirst_deaths": 0,
+        "critical": 0.0028683734511513125,
+        "thirst_critical": 0.001274832649716254,
+        "hunger_critical": 0.0,
+        "alarm": 0.04574998814015425,
+        "route_trials": 60,
+        "route_found": 14,
+        "route_updates": 8,
+        "route_recalled": 322,
+        "route_toward": 164,
+        "seconds": 18826,
+        "bite_rate": 1.1154785934346116
+      }
+    },
+    "Drought": {
+      "seed": 97043,
+      "Base": {
+        "bites": 21,
+        "living": 12,
+        "attack_deaths": 2,
+        "thirst_deaths": 2,
+        "critical": 0.302404679945285,
+        "thirst_critical": 0.26791573733089574,
+        "hunger_critical": 0.0,
+        "alarm": 0.02712910166038602,
+        "seconds": 16759,
+        "bite_rate": 1.253058058356704
+      },
+      "Water": {
+        "bites": 10,
+        "living": 8,
+        "attack_deaths": 1,
+        "thirst_deaths": 7,
+        "critical": 0.14224170398293337,
+        "thirst_critical": 0.11869568197348714,
+        "hunger_critical": 0.0,
+        "alarm": 0.015347124174226736,
+        "seconds": 13463,
+        "bite_rate": 0.7427764985515858
+      },
+      "Auto": {
+        "bites": 10,
+        "living": 8,
+        "attack_deaths": 1,
+        "thirst_deaths": 7,
+        "critical": 0.12910885131736355,
+        "thirst_critical": 0.12205980431821692,
+        "hunger_critical": 0.0,
+        "alarm": 0.014819204272411958,
+        "route_trials": 341,
+        "route_found": 13,
+        "route_updates": 10,
+        "route_recalled": 732,
+        "route_toward": 447,
+        "seconds": 13477,
+        "bite_rate": 0.7420048972323218
+      }
+    }
+  },
+  "arena": {
+    "open": {
+      "n": 64,
+      "before": 0,
+      "after": 0,
+      "avoided": 0,
+      "new": 0
+    },
+    "tired": {
+      "n": 64,
+      "before": 3,
+      "after": 3,
+      "avoided": 0,
+      "new": 0
+    },
+    "behind": {
+      "n": 64,
+      "before": 4,
+      "after": 4,
+      "avoided": 0,
+      "new": 0
+    },
+    "wall": {
+      "n": 64,
+      "before": 40,
+      "after": 0,
+      "avoided": 40,
+      "new": 0
+    },
+    "all": {
+      "n": 256,
+      "before": 47,
+      "after": 7,
+      "avoided": 40,
+      "new": 0
+    }
+  },
+  "unseen": {
+    "open": {
+      "n": 64,
+      "before": 0,
+      "after": 0,
+      "avoided": 0,
+      "new": 0
+    },
+    "tired": {
+      "n": 64,
+      "before": 3,
+      "after": 3,
+      "avoided": 0,
+      "new": 0
+    },
+    "behind": {
+      "n": 64,
+      "before": 1,
+      "after": 1,
+      "avoided": 0,
+      "new": 0
+    },
+    "wall": {
+      "n": 64,
+      "before": 40,
+      "after": 5,
+      "avoided": 35,
+      "new": 0
+    },
+    "all": {
+      "n": 256,
+      "before": 44,
+      "after": 9,
+      "avoided": 35,
+      "new": 0
+    }
+  },
+  "drought": {
+    "Base": [
+      {
+        "day": 1,
+        "start": 307,
+        "end": 554.5,
+        "alive": 15,
+        "stocked": 4,
+        "loss_stocked": 0,
+        "loss_empty": 1,
+        "seconds": 3509,
+        "moving": 1352,
+        "critical": 1160
+      },
+      {
+        "day": 2,
+        "start": 284,
+        "end": 531.5,
+        "alive": 13,
+        "stocked": 7,
+        "loss_stocked": 0,
+        "loss_empty": 1,
+        "seconds": 3220,
+        "moving": 822,
+        "critical": 1212
+      }
+    ],
+    "Water": [
+      {
+        "day": 1,
+        "start": 307,
+        "end": 554.5,
+        "alive": 15,
+        "stocked": 3,
+        "loss_stocked": 0,
+        "loss_empty": 6,
+        "seconds": 3534,
+        "moving": 2154,
+        "critical": 994
+      },
+      {
+        "day": 2,
+        "start": 284,
+        "end": 531.5,
+        "alive": 8,
+        "stocked": 6,
+        "loss_stocked": 0,
+        "loss_empty": 0,
+        "seconds": 1984,
+        "moving": 788,
+        "critical": 39
+      }
+    ],
+    "Auto": [
+      {
+        "day": 1,
+        "start": 307,
+        "end": 554.5,
+        "alive": 14,
+        "stocked": 2,
+        "loss_stocked": 0,
+        "loss_empty": 4,
+        "seconds": 3095,
+        "moving": 1887,
+        "critical": 837,
+        "search": 1234,
+        "stale": 569
+      },
+      {
+        "day": 2,
+        "start": 284,
+        "end": 531.5,
+        "alive": 9,
+        "stocked": 7,
+        "loss_stocked": 0,
+        "loss_empty": 1,
+        "seconds": 2164,
+        "moving": 850,
+        "critical": 147,
+        "search": 253,
+        "stale": 153
+      }
+    ]
+  },
+  "days": [
+    {
+      "bites": 12,
+      "living": 14,
+      "attack_deaths": 1,
+      "thirst_deaths": 1,
+      "critical": 0.0206904299557209,
+      "thirst_critical": 0.020128190517425537,
+      "hunger_critical": 0.004160575568675995,
+      "alarm": 0.015982504934072495,
+      "route_trials": 66,
+      "route_found": 11,
+      "route_updates": 7,
+      "route_recalled": 37,
+      "route_toward": 10,
+      "seconds": 8893,
+      "bite_rate": 1.3493759136399415
+    },
+    {
+      "bites": 13,
+      "living": 14,
+      "attack_deaths": 1,
+      "thirst_deaths": 1,
+      "critical": 0.010640143040318394,
+      "thirst_critical": 0.010351008978862274,
+      "hunger_critical": 0.0021395939705219236,
+      "alarm": 0.01999704992484896,
+      "route_trials": 74,
+      "route_found": 16,
+      "route_updates": 8,
+      "route_recalled": 66,
+      "route_toward": 30,
+      "seconds": 17293,
+      "bite_rate": 0.7517492627074539
+    },
+    {
+      "bites": 23,
+      "living": 13,
+      "attack_deaths": 2,
+      "thirst_deaths": 1,
+      "critical": 0.007425450586303275,
+      "thirst_critical": 0.007032569766686257,
+      "hunger_critical": 0.0014536596288152919,
+      "alarm": 0.02493104303446457,
+      "route_trials": 74,
+      "route_found": 16,
+      "route_updates": 8,
+      "route_recalled": 66,
+      "route_toward": 30,
+      "seconds": 25453,
+      "bite_rate": 0.9036262915962755
+    },
+    {
+      "bites": 24,
+      "living": 13,
+      "attack_deaths": 2,
+      "thirst_deaths": 1,
+      "critical": 0.005683697524228709,
+      "thirst_critical": 0.005382972912863961,
+      "hunger_critical": 0.0011126815184264766,
+      "alarm": 0.024846145450603735,
+      "route_trials": 74,
+      "route_found": 16,
+      "route_updates": 8,
+      "route_recalled": 66,
+      "route_toward": 30,
+      "seconds": 33253,
+      "bite_rate": 0.7217393919345623
+    },
+    {
+      "bites": 26,
+      "living": 13,
+      "attack_deaths": 2,
+      "thirst_deaths": 1,
+      "critical": 0.0046038046859712385,
+      "thirst_critical": 0.004360217237996378,
+      "hunger_critical": 0.0009012739271730598,
+      "alarm": 0.025937884844464076,
+      "route_trials": 86,
+      "route_found": 18,
+      "route_updates": 9,
+      "route_recalled": 93,
+      "route_toward": 54,
+      "seconds": 41053,
+      "bite_rate": 0.6333276496236572
+    },
+    {
+      "bites": 26,
+      "living": 13,
+      "attack_deaths": 2,
+      "thirst_deaths": 1,
+      "critical": 0.004093914262803553,
+      "thirst_critical": 0.0038892186350690853,
+      "hunger_critical": 0.0007573741332617367,
+      "alarm": 0.027012138237672543,
+      "route_trials": 90,
+      "route_found": 19,
+      "route_updates": 10,
+      "route_recalled": 128,
+      "route_toward": 83,
+      "seconds": 48853,
+      "bite_rate": 0.5322088715124966
+    },
+    {
+      "bites": 26,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.005965763007344788,
+      "thirst_critical": 0.00578873747136943,
+      "hunger_critical": 0.0006549947517611504,
+      "alarm": 0.025937795074068588,
+      "route_trials": 126,
+      "route_found": 21,
+      "route_updates": 11,
+      "route_recalled": 309,
+      "route_toward": 186,
+      "seconds": 56489,
+      "bite_rate": 0.4602666005771035
+    },
+    {
+      "bites": 26,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.005291337381995317,
+      "thirst_critical": 0.005134324467650422,
+      "hunger_critical": 0.0005809480213574656,
+      "alarm": 0.02433558786506517,
+      "route_trials": 126,
+      "route_found": 21,
+      "route_updates": 11,
+      "route_recalled": 309,
+      "route_toward": 186,
+      "seconds": 63689,
+      "bite_rate": 0.40823376093202907
+    },
+    {
+      "bites": 26,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.004753910853896933,
+      "thirst_critical": 0.004612845307737276,
+      "hunger_critical": 0.0005219427348705105,
+      "alarm": 0.024552373069543096,
+      "route_trials": 126,
+      "route_found": 21,
+      "route_updates": 11,
+      "route_recalled": 309,
+      "route_toward": 186,
+      "seconds": 70889,
+      "bite_rate": 0.36677058499908305
+    },
+    {
+      "bites": 26,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.00431558845063837,
+      "thirst_critical": 0.004187529498651381,
+      "hunger_critical": 0.00047381831669294805,
+      "alarm": 0.024620855987279224,
+      "route_trials": 126,
+      "route_found": 21,
+      "route_updates": 11,
+      "route_recalled": 309,
+      "route_toward": 186,
+      "seconds": 78089,
+      "bite_rate": 0.3329534249382115
+    },
+    {
+      "bites": 26,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.004959607797518171,
+      "thirst_critical": 0.004842359436044687,
+      "hunger_critical": 0.00043381911538692707,
+      "alarm": 0.023629340058142753,
+      "route_trials": 162,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 348,
+      "route_toward": 217,
+      "seconds": 85289,
+      "bite_rate": 0.3048458769595141
+    },
+    {
+      "bites": 28,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.004573516736504095,
+      "thirst_critical": 0.004465395819403554,
+      "hunger_critical": 0.00040004755735531387,
+      "alarm": 0.025113189081202848,
+      "route_trials": 162,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 348,
+      "route_toward": 217,
+      "seconds": 92489,
+      "bite_rate": 0.3027387040621047
+    },
+    {
+      "bites": 28,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.004243196234715237,
+      "thirst_critical": 0.004142884309611044,
+      "hunger_critical": 0.0003711542751179731,
+      "alarm": 0.025678653499452583,
+      "route_trials": 162,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 348,
+      "route_toward": 217,
+      "seconds": 99689,
+      "bite_rate": 0.28087351663674026
+    },
+    {
+      "bites": 32,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.003957376244913202,
+      "thirst_critical": 0.003863821290692357,
+      "hunger_critical": 0.0003461534725952682,
+      "alarm": 0.026389627951753748,
+      "route_trials": 162,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 348,
+      "route_toward": 217,
+      "seconds": 106889,
+      "bite_rate": 0.29937598817464844
+    },
+    {
+      "bites": 33,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.003707631668631746,
+      "thirst_critical": 0.0036199808390012652,
+      "hunger_critical": 0.00032430820265087453,
+      "alarm": 0.026327085122893834,
+      "route_trials": 162,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 348,
+      "route_toward": 217,
+      "seconds": 114089,
+      "bite_rate": 0.28924786789261014
+    },
+    {
+      "bites": 35,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.003487537941961161,
+      "thirst_critical": 0.003405090271507023,
+      "hunger_critical": 0.0003050565058021389,
+      "alarm": 0.026853351276461428,
+      "route_trials": 162,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 348,
+      "route_toward": 217,
+      "seconds": 121289,
+      "bite_rate": 0.28856697639522133
+    },
+    {
+      "bites": 35,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.0032921105265238835,
+      "thirst_critical": 0.003214282887568705,
+      "hunger_critical": 0.0002879623822446717,
+      "alarm": 0.0271539245599884,
+      "route_trials": 167,
+      "route_found": 23,
+      "route_updates": 13,
+      "route_recalled": 385,
+      "route_toward": 239,
+      "seconds": 128489,
+      "bite_rate": 0.2723968588750788
+    },
+    {
+      "bites": 35,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.0032942979167336524,
+      "thirst_critical": 0.003220600008268619,
+      "hunger_critical": 0.00027268237316389405,
+      "alarm": 0.02734614767043095,
+      "route_trials": 183,
+      "route_found": 25,
+      "route_updates": 15,
+      "route_recalled": 488,
+      "route_toward": 283,
+      "seconds": 135689,
+      "bite_rate": 0.25794279565771727
+    },
+    {
+      "bites": 35,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.0031283023187486272,
+      "thirst_critical": 0.003058317956749369,
+      "hunger_critical": 0.0002589422456048795,
+      "alarm": 0.027384419372429542,
+      "route_trials": 183,
+      "route_found": 25,
+      "route_updates": 15,
+      "route_recalled": 488,
+      "route_toward": 283,
+      "seconds": 142889,
+      "bite_rate": 0.24494537718088866
+    },
+    {
+      "bites": 35,
+      "living": 12,
+      "attack_deaths": 2,
+      "thirst_deaths": 2,
+      "critical": 0.002978232848667608,
+      "thirst_critical": 0.0029116057440715885,
+      "hunger_critical": 0.0002465203881179542,
+      "alarm": 0.027537268043277833,
+      "route_trials": 183,
+      "route_found": 25,
+      "route_updates": 15,
+      "route_recalled": 488,
+      "route_toward": 283,
+      "seconds": 150089,
+      "bite_rate": 0.2331949709838829
+    }
+  ],
+  "profiles": {
+    "run": "p97AutoNormal",
+    "days": [
+      5,
+      10,
+      20
+    ],
+    "water": {
+      "n": 559,
+      "without_site": 0.31305903398926654,
+      "with_site": 0.5384615384615384,
+      "site_effect": 0.2880143112701252,
+      "individual_effect": 0.016825412174249384,
+      "stability": {
+        "5-20": {
+          "n": 12,
+          "same": 0.007901013714967204,
+          "other": 0.027524800780614738,
+          "advantage": 0.019623787065647533,
+          "permutation_p": 0.0004
+        },
+        "10-20": {
+          "n": 12,
+          "same": 0.008348240906380441,
+          "other": 0.030303030303030304,
+          "advantage": 0.02195478939664986,
+          "permutation_p": 0.0002
+        }
+      }
+    },
+    "danger": {
+      "n": 2560,
+      "individual_effect": 0.08389991554054053,
+      "stability": {
+        "5-20": {
+          "n": 12,
+          "same": 0.08170572916666667,
+          "other": 0.12883226799242425,
+          "advantage": 0.04712653882575758,
+          "permutation_p": 0.0068
+        },
+        "10-20": {
+          "n": 12,
+          "same": 0.0662109375,
+          "other": 0.1433209043560606,
+          "advantage": 0.0771099668560606,
+          "permutation_p": 0.003
+        }
+      }
+    },
+    "individuals": [
+      {
+        "day": 5,
+        "person": 1,
+        "water_weights": [
+          0.012073000892996788,
+          0.15252454578876495,
+          0.17138344049453735
+        ],
+        "sprint": 0.410546875,
+        "away": 0.64453125
+      },
+      {
+        "day": 5,
+        "person": 3,
+        "water_weights": [
+          0.0,
+          -0.028875885531306267,
+          -0.0018809025641530752
+        ],
+        "sprint": 0.58984375,
+        "away": 0.64921875
+      },
+      {
+        "day": 5,
+        "person": 5,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.6953125,
+        "away": 0.6515625
+      },
+      {
+        "day": 5,
+        "person": 6,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.578125,
+        "away": 0.645703125
+      },
+      {
+        "day": 5,
+        "person": 7,
+        "water_weights": [
+          0.0,
+          -0.005712550599128008,
+          -0.0756211057305336
+        ],
+        "sprint": 0.591796875,
+        "away": 0.647265625
+      },
+      {
+        "day": 5,
+        "person": 9,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.58828125,
+        "away": 0.646484375
+      },
+      {
+        "day": 5,
+        "person": 10,
+        "water_weights": [
+          0.0,
+          0.014464400708675385,
+          0.16220808029174805
+        ],
+        "sprint": 0.703515625,
+        "away": 0.65390625
+      },
+      {
+        "day": 5,
+        "person": 11,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.69921875,
+        "away": 0.6515625
+      },
+      {
+        "day": 5,
+        "person": 12,
+        "water_weights": [
+          0.04913925752043724,
+          0.13957272469997406,
+          0.16115055978298187
+        ],
+        "sprint": 0.574609375,
+        "away": 0.64453125
+      },
+      {
+        "day": 5,
+        "person": 13,
+        "water_weights": [
+          0.08303643763065338,
+          -0.0020799338817596436,
+          0.015031073242425919
+        ],
+        "sprint": 0.577734375,
+        "away": 0.644140625
+      },
+      {
+        "day": 5,
+        "person": 14,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.576171875,
+        "away": 0.64453125
+      },
+      {
+        "day": 5,
+        "person": 15,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.61484375,
+        "away": 0.647265625
+      },
+      {
+        "day": 5,
+        "person": 16,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.71953125,
+        "away": 0.656640625
+      },
+      {
+        "day": 10,
+        "person": 1,
+        "water_weights": [
+          0.012073000892996788,
+          0.15252454578876495,
+          0.17138344049453735
+        ],
+        "sprint": 0.20703125,
+        "away": 0.646484375
+      },
+      {
+        "day": 10,
+        "person": 3,
+        "water_weights": [
+          0.0,
+          -0.028875885531306267,
+          -0.0018809025641530752
+        ],
+        "sprint": 0.598828125,
+        "away": 0.646484375
+      },
+      {
+        "day": 10,
+        "person": 5,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.69375,
+        "away": 0.656640625
+      },
+      {
+        "day": 10,
+        "person": 6,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.644921875,
+        "away": 0.648046875
+      },
+      {
+        "day": 10,
+        "person": 7,
+        "water_weights": [
+          0.0,
+          -0.005712550599128008,
+          -0.0756211057305336
+        ],
+        "sprint": 0.6234375,
+        "away": 0.648046875
+      },
+      {
+        "day": 10,
+        "person": 9,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.5625,
+        "away": 0.64765625
+      },
+      {
+        "day": 10,
+        "person": 10,
+        "water_weights": [
+          0.0,
+          0.014464400708675385,
+          0.16220808029174805
+        ],
+        "sprint": 0.644140625,
+        "away": 0.655078125
+      },
+      {
+        "day": 10,
+        "person": 11,
+        "water_weights": [
+          0.03640991449356079,
+          0.1208215206861496,
+          0.2005416303873062
+        ],
+        "sprint": 0.690234375,
+        "away": 0.6515625
+      },
+      {
+        "day": 10,
+        "person": 12,
+        "water_weights": [
+          0.04913925752043724,
+          0.13957272469997406,
+          0.16115055978298187
+        ],
+        "sprint": 0.57578125,
+        "away": 0.64453125
+      },
+      {
+        "day": 10,
+        "person": 14,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.5765625,
+        "away": 0.64453125
+      },
+      {
+        "day": 10,
+        "person": 15,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.612890625,
+        "away": 0.64765625
+      },
+      {
+        "day": 10,
+        "person": 16,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.7015625,
+        "away": 0.6578125
+      },
+      {
+        "day": 20,
+        "person": 1,
+        "water_weights": [
+          0.012073000892996788,
+          0.15252454578876495,
+          0.17138344049453735
+        ],
+        "sprint": 0.25546875,
+        "away": 0.648046875
+      },
+      {
+        "day": 20,
+        "person": 3,
+        "water_weights": [
+          0.0,
+          -0.028875885531306267,
+          -0.0018809025641530752
+        ],
+        "sprint": 0.721875,
+        "away": 0.65703125
+      },
+      {
+        "day": 20,
+        "person": 5,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.618359375,
+        "away": 0.65703125
+      },
+      {
+        "day": 20,
+        "person": 6,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.481640625,
+        "away": 0.65
+      },
+      {
+        "day": 20,
+        "person": 7,
+        "water_weights": [
+          0.0,
+          -0.005712550599128008,
+          -0.0756211057305336
+        ],
+        "sprint": 0.568359375,
+        "away": 0.653125
+      },
+      {
+        "day": 20,
+        "person": 9,
+        "water_weights": [
+          0.0,
+          -0.058859627693891525,
+          -0.0709424614906311
+        ],
+        "sprint": 0.561328125,
+        "away": 0.64765625
+      },
+      {
+        "day": 20,
+        "person": 10,
+        "water_weights": [
+          -0.06631608307361603,
+          0.03240976482629776,
+          0.03867730870842934
+        ],
+        "sprint": 0.47265625,
+        "away": 0.65546875
+      },
+      {
+        "day": 20,
+        "person": 11,
+        "water_weights": [
+          0.0434907004237175,
+          0.07983998209238052,
+          0.09722964465618134
+        ],
+        "sprint": 0.68515625,
+        "away": 0.651953125
+      },
+      {
+        "day": 20,
+        "person": 12,
+        "water_weights": [
+          0.04913925752043724,
+          0.13957272469997406,
+          0.16115055978298187
+        ],
+        "sprint": 0.596875,
+        "away": 0.649609375
+      },
+      {
+        "day": 20,
+        "person": 14,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.577734375,
+        "away": 0.644140625
+      },
+      {
+        "day": 20,
+        "person": 15,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.6109375,
+        "away": 0.647265625
+      },
+      {
+        "day": 20,
+        "person": 16,
+        "water_weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sprint": 0.68359375,
+        "away": 0.661328125
+      }
+    ]
+  }
+}

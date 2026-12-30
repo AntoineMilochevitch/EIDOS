@@ -15,11 +15,12 @@ import traceback
 
 import torch
 
-from ppo import Policy, WIDTH, optimize
+from ppo import make_policy, WIDTH, optimize
 from rollout import DAY, ROOT, Simulator, collect
 
 BASE = ROOT / "runs" / "ppo"
-SCENARIOS = ["Eden", "Normal", "Drought", "Famine", "Hunt", "LongNight", "Scarcity", "Crowd"]
+# Ordre sérialisé par l'énumération Scenario de Unity.
+SCENARIOS = ["Normal", "Eden", "Drought", "Famine", "Hunt", "LongNight", "Scarcity", "Crowd"]
 
 
 def arguments():
@@ -34,6 +35,9 @@ def arguments():
     parser.add_argument("--watch-seconds", type=int, help="Durée maximale de la visualisation en secondes simulées")
     parser.add_argument("--best", action="store_true", help="Utiliser le meilleur modèle pour --watch ou --test")
     parser.add_argument("--scenario", choices=SCENARIOS, default="Eden")
+    parser.add_argument("--arch", choices=("mlp", "gru"), help="Architecture, MLP par défaut")
+    parser.add_argument("--seq-len", type=int, default=128, help="Longueur des séquences GRU")
+    parser.add_argument("--reset-memory", action="store_true", help="Test GRU avec mémoire effacée à chaque décision")
     parser.add_argument("--population", type=int)
     parser.add_argument("--learners", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
@@ -71,6 +75,8 @@ def arguments():
         parser.error("--watch-seconds attend une durée positive avec --watch")
     if cfg.best and not (cfg.watch or cfg.test):
         parser.error("--best accompagne --watch ou --test")
+    if cfg.reset_memory and not cfg.test:
+        parser.error("--reset-memory s'utilise avec --test")
     return cfg
 
 
@@ -94,9 +100,13 @@ def atomic(path, write):
 
 
 def dashboard(folder, cfg, history, status):
-    payload = dict(run=cfg.run, scenario=cfg.scenario, learners=cfg.learners, population=cfg.population,
+    payload = dict(arch=getattr(cfg, "arch", "mlp"), seq_len=getattr(cfg, "seq_len", None), run=cfg.run, scenario=cfg.scenario, learners=cfg.learners, population=cfg.population,
                    device=cfg.device, goal=cfg.updates, train_days=cfg.train_days, eval_days=cfg.eval_days, maps=cfg.eval_maps,
                    status=status, updated=datetime.now().isoformat(timespec="seconds"), history=history)
+    if getattr(cfg, "persistent", False):
+        payload.update(emotion_policy=getattr(cfg, "emotion_policy", None), persistent=True, affect=cfg.affect, learning=cfg.learn, biography=getattr(cfg, "biography", False),
+                       predictive=getattr(cfg, "predictive", False), shadow=getattr(cfg, "shadow", False),
+                       adapt_lewm=getattr(cfg, "adapt_lewm", False))
     data = json.dumps(payload, allow_nan=False, separators=(",", ":"))
     for name, content in (("metrics.json", data), ("metrics.js", "render(" + data + ")")):
         try:
@@ -117,7 +127,7 @@ def evaluate(sim, actor, cfg, first=9000000):
 
 
 def save(folder, model, optimizer, cfg, history, best):
-    state = dict(version=1 if cfg.legacy else 2, config={**vars(cfg), "init": str(cfg.init) if cfg.init else None},
+    state = dict(version=1 if cfg.legacy else (3 if cfg.arch == "gru" else 2), config={**vars(cfg), "init": str(cfg.init) if cfg.init else None},
                  model=model.state_dict(), optimizer=optimizer.state_dict(), history=history, best=best,
                  rng=torch.get_rng_state(),
                  cuda_rng=torch.cuda.get_rng_state() if cfg.device == "cuda" else None)
@@ -128,18 +138,27 @@ def run(cfg):
     folder = BASE / cfg.run
     checkpoint = folder / ("best.pt" if cfg.best else "last.pt")
     saved = None
+    source_arch = "mlp"
     if cfg.resume or cfg.watch or cfg.test or cfg.init:
         if not (cfg.init or checkpoint).is_file():
             raise SystemExit(f"Checkpoint introuvable dans {cfg.init or checkpoint}")
         saved = torch.load(cfg.init or checkpoint, map_location="cpu", weights_only=True)
-        if saved["version"] not in (1, 2):
+        if saved["version"] not in (1, 2, 3):
             raise ValueError("Format de checkpoint incompatible")
+        source_arch = "gru" if saved["version"] == 3 else "mlp"
+        if cfg.arch and cfg.arch != source_arch and not (cfg.init and cfg.arch == "gru"):
+            raise SystemExit("Architecture incompatible. Pour ajouter la GRU, choisir un nouveau --run avec --init.")
+    cfg.arch = cfg.arch or source_arch
+    if cfg.reset_memory and cfg.arch != "gru":
+        raise SystemExit("--reset-memory requiert un modèle GRU")
     if cfg.resume or cfg.watch or cfg.test:
         for k, v in saved["config"].items():
-            if cfg.test and k in ("eval_maps", "eval_days"):
+            if k == "reset_memory" or (cfg.test and k in ("eval_maps", "eval_days")):
                 continue
             if k not in ("updates", "worker", "device", "show", "watch", "resume", "init", "best", "open", "test", "watch_seconds"):
                 setattr(cfg, k, v)
+    if cfg.arch == "gru" and not 1 <= cfg.seq_len <= cfg.batch_size:
+        raise SystemExit("--seq-len doit être compris entre 1 et --batch-size")
     cfg.legacy = bool(saved and saved["version"] == 1 and not cfg.init)
     if cfg.legacy:
         cfg.train_days = 1
@@ -150,21 +169,23 @@ def run(cfg):
         raise RuntimeError("CUDA indisponible. Utiliser --device cpu")
     torch.set_num_threads(1)
     torch.manual_seed(cfg.seed)
-    actor = Policy(111 if cfg.legacy else WIDTH).eval()
+    weights = None
     if saved:
         weights = saved["model"]
         if cfg.init and saved["version"] == 1:
             for name in ("actor.0.weight", "critic.0.0.weight"):
                 weights[name] = torch.nn.functional.pad(weights[name], (0, WIDTH - 111))
-        actor.load_state_dict(weights)
+    actor = make_policy(cfg.arch, cfg.legacy, weights)
     if cfg.test:
         sim = Simulator(cfg, folder)
         try:
             stats = evaluate(sim, actor, cfg, first=11000000)
-            output = dict(checkpoint=checkpoint.name, scenario=cfg.scenario, days=cfg.eval_days,
+            output = dict(checkpoint=checkpoint.name, arch=cfg.arch, reset_memory=cfg.reset_memory,
+                          update=saved["update"] if cfg.best else saved["history"][-1]["update"],
+                          scenario=cfg.scenario, days=cfg.eval_days,
                           maps=cfg.eval_maps, first_seed=11000000, metrics=stats)
             print(json.dumps(output, indent=2))
-            atomic(folder / "test.json", lambda p: p.write_text(json.dumps(output, indent=2), encoding="utf-8"))
+            atomic(folder / ("test-reset.json" if cfg.reset_memory else "test.json"), lambda p: p.write_text(json.dumps(output, indent=2), encoding="utf-8"))
         finally:
             sim.close()
         return
@@ -194,7 +215,7 @@ def run(cfg):
     else:
         folder.mkdir(parents=True)
     shutil.copyfile(Path(__file__).with_name("dashboard.html"), folder / "dashboard.html")
-    print(f"Dashboard   {(folder / 'dashboard.html').as_uri()}\nOptimisation {cfg.device} | {cfg.scenario}", flush=True)
+    print(f"Dashboard   {(folder / 'dashboard.html').as_uri()}\nOptimisation {cfg.device} | {cfg.scenario} | {cfg.arch.upper()}", flush=True)
     dashboard(folder, cfg, history, "Démarrage")
     if cfg.open:
         import webbrowser
@@ -208,7 +229,7 @@ def run(cfg):
             score = (ev["survival"], ev["life"], -ev["critical"])
             if best is None or score > best:
                 best = score
-                state = dict(version=1 if cfg.legacy else 2, config={**vars(cfg), "init": None}, model=model.state_dict(),
+                state = dict(version=1 if cfg.legacy else (3 if cfg.arch == "gru" else 2), config={**vars(cfg), "init": None}, model=model.state_dict(),
                              update=row["update"], evaluation=ev)
                 atomic(folder / "best.pt", lambda p: torch.save(state, p))
             print(f"Évaluation {row['update']} | survie J{cfg.eval_days} {ev['survival']:.1%} | "
@@ -239,7 +260,7 @@ def run(cfg):
             else:
                 raise RuntimeError("Huit extinctions avant la fin du lot. Essayer Eden ou --train-days 1.")
             batch = {key: torch.cat([b[key] for b in chunks]) for key in chunks[0]}
-            count = len(batch["obs"])
+            count = sum(row["transitions"] for row in stats)
             train = {k: sum(row[k] for row in stats) / len(stats) for k in metrics}
             train["transitions"] = count
             dashboard(folder, cfg, history, f"Optimisation · {update}")

@@ -12,7 +12,7 @@ namespace Eidos
                 p.knowsWater=true;
                 p.lastWater=p.pos+v.water;
             }
-            if(v.seesPredator && v.danger.magnitude<4+4*p.fear || v.sound!=default && !v.seesPredator)
+            if(v.seesPredator && v.danger.magnitude<4+4*p.fear+(affective ? 3*p.mood.alarm : 0) || v.sound!=default && !v.seesPredator)
                 return Navigate(p,v.seesPredator ? -v.danger : -v.sound,true);
             if(p.jobTotal>0) return new Intent(default,p.action);
             if(p.Resting)
@@ -47,7 +47,7 @@ namespace Eidos
                     return v.fruit.magnitude<=rules.reach ? new Intent(default,Verb.Gather) : Navigate(p,v.fruit);
                 if(v.scent!=default && p.Inventory==0) return Navigate(p,v.scent);
             }
-            if(p.Inventory>1 && v.friend!=null && v.other.magnitude<rules.reach && v.friend.Inventory==0 && p.sociability>.55f)
+            if(p.Inventory>1 && v.friend!=null && v.other.magnitude<rules.reach && v.friend.Inventory==0 && p.sociability+(affective ? p.mood.care : 0)>.55f)
                 return new Intent(default,Verb.Share);
             if(tick>=p.nextTurn) {p.nextTurn=tick+80+(int)(Random01()*100);p.explore=Direction();}
             return Navigate(p,p.explore);

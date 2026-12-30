@@ -12,6 +12,7 @@ namespace Eidos
             public Patch bush;
             public Camp camp;
             public Person friend;
+            public Vector4 signal;
             public bool seesWater, seesPredator, seesPrey, hasTree, hasRock;
             public float range;
             public int bushId, campId;
@@ -142,7 +143,7 @@ namespace Eidos
                     if(q==p || !q.alive) continue;
                     var d=q.pos-p.pos; float s=d.sqrMagnitude;
                     if(s<loud && s<q.noise*q.noise) { loud=s; v.footsteps=Bearing(d); }
-                    if(s<otherBest && Visible(p,d,radius)) {otherBest=s;v.other=d;v.friend=q;}
+                    if(s<otherBest && Visible(p,d,radius)) {otherBest=s;v.other=d;v.friend=q; if(affective) v.signal=q.mood.Signal;}
                 }
             }
             if(people.Count<64) ScanPeople(people);

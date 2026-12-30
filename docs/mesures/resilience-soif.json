@@ -1,0 +1,350 @@
+{
+  "days": 2,
+  "summary": {
+    "reference": {
+      "bites": 18,
+      "living": 15,
+      "attack_deaths": 1,
+      "thirst_deaths": 0,
+      "critical_water": 0.006443163903987239,
+      "drink_started": 179,
+      "drink_rejected": 137
+    },
+    "memory": {
+      "bites": 14,
+      "living": 15,
+      "attack_deaths": 1,
+      "thirst_deaths": 0,
+      "critical_water": 0.007351739987702984,
+      "drink_started": 211,
+      "drink_rejected": 88
+    },
+    "escape": {
+      "bites": 0,
+      "living": 13,
+      "attack_deaths": 0,
+      "thirst_deaths": 3,
+      "critical_water": 0.12382845540288429,
+      "drink_started": 158,
+      "drink_rejected": 168
+    },
+    "both": {
+      "bites": 4,
+      "living": 14,
+      "attack_deaths": 0,
+      "thirst_deaths": 2,
+      "critical_water": 0.1439591555517266,
+      "drink_started": 176,
+      "drink_rejected": 206
+    },
+    "search": {
+      "bites": 10,
+      "living": 15,
+      "attack_deaths": 1,
+      "thirst_deaths": 0,
+      "critical_water": 0.009821380416655957,
+      "drink_started": 215,
+      "drink_rejected": 53
+    }
+  },
+  "first_difference": {
+    "reference-memory": {
+      "day": 1,
+      "t": 75,
+      "fields": {
+        "fear": 7
+      }
+    },
+    "reference-escape": {
+      "day": 1,
+      "t": 34,
+      "fields": {
+        "verb": 7
+      }
+    },
+    "escape-both": {
+      "day": 1,
+      "t": 74,
+      "fields": {
+        "fear": 7
+      }
+    },
+    "memory-both": {
+      "day": 1,
+      "t": 34,
+      "fields": {
+        "verb": 7,
+        "move": 7
+      }
+    },
+    "both-search": {
+      "day": 1,
+      "t": 173,
+      "fields": {
+        "verb": 5,
+        "move": 5
+      }
+    }
+  },
+  "last_seconds": {
+    "memory": [],
+    "escape": [
+      {
+        "person": 3,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 8,
+        "free_drink": 8,
+        "empty": 180,
+        "water_gains": 0,
+        "stream": 108,
+        "doses": 0,
+        "contact": 0,
+        "toward": 0
+      },
+      {
+        "person": 5,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 4,
+        "free_drink": 4,
+        "empty": 180,
+        "water_gains": 0,
+        "stream": 0,
+        "doses": 0,
+        "contact": 3,
+        "toward": 0
+      },
+      {
+        "person": 15,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 18,
+        "free_drink": 18,
+        "empty": 109,
+        "water_gains": 0,
+        "stream": 0,
+        "doses": 0,
+        "contact": 41,
+        "toward": 0
+      }
+    ],
+    "both": [
+      {
+        "person": 3,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 12,
+        "free_drink": 12,
+        "empty": 180,
+        "water_gains": 0
+      },
+      {
+        "person": 15,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 18,
+        "free_drink": 18,
+        "empty": 109,
+        "water_gains": 0
+      }
+    ],
+    "search": [],
+    "normal5": [
+      {
+        "person": 3,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 12,
+        "free_drink": 12,
+        "empty": 180,
+        "water_gains": 0
+      },
+      {
+        "person": 5,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 19,
+        "free_drink": 19,
+        "empty": 180,
+        "water_gains": 0
+      },
+      {
+        "person": 15,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 18,
+        "free_drink": 18,
+        "empty": 109,
+        "water_gains": 0
+      }
+    ],
+    "hunt5": [
+      {
+        "person": 3,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": 557,
+        "cues": 38,
+        "recall": 168,
+        "drink_commands": 19,
+        "free_drink": 19,
+        "empty": 138,
+        "water_gains": 0
+      },
+      {
+        "person": 5,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": null,
+        "cues": 17,
+        "recall": 78,
+        "drink_commands": 22,
+        "free_drink": 22,
+        "empty": 125,
+        "water_gains": 0
+      },
+      {
+        "person": 7,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": 180,
+        "cues": 14,
+        "recall": 176,
+        "drink_commands": 41,
+        "free_drink": 41,
+        "empty": 156,
+        "water_gains": 0
+      },
+      {
+        "person": 8,
+        "seconds": 180,
+        "water_seen": 0,
+        "since_last_sighting": 577,
+        "cues": 0,
+        "recall": 0,
+        "drink_commands": 18,
+        "free_drink": 18,
+        "empty": 126,
+        "water_gains": 0
+      }
+    ],
+    "search5": []
+  },
+  "day5": {
+    "reference": {
+      "run": "plan95Normal45",
+      "seconds": 46090,
+      "alive": 15,
+      "bites": 18,
+      "victims": 4,
+      "bites_after_first": 14,
+      "bites_per_1000": 0.39054024734215664,
+      "attacks": 1,
+      "thirst": 0,
+      "bites_by_person": [
+        1,
+        5,
+        0,
+        0,
+        10,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "critical_water": 0.0035799522115328637
+    },
+    "both": {
+      "run": "plan96Normal45",
+      "seconds": 41731,
+      "alive": 12,
+      "bites": 14,
+      "victims": 3,
+      "bites_after_first": 11,
+      "bites_per_1000": 0.33548201576765474,
+      "attacks": 1,
+      "thirst": 3,
+      "bites_by_person": [
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "critical_water": 0.14749227271234902
+    },
+    "search": {
+      "run": "plan96Water45",
+      "seconds": 45531,
+      "alive": 15,
+      "bites": 19,
+      "victims": 3,
+      "bites_after_first": 16,
+      "bites_per_1000": 0.41729810458808286,
+      "attacks": 1,
+      "thirst": 0,
+      "bites_by_person": [
+        0,
+        0,
+        0,
+        6,
+        10,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "critical_water": 0.004875798938517208
+    }
+  }
+}

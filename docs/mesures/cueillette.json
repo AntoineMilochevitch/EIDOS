@@ -1,0 +1,96 @@
+[
+  {
+    "seed": 42,
+    "days": 5,
+    "same_history": true,
+    "reach": 1.5499999523162842,
+    "cases": [
+      {
+        "person": 2,
+        "day": 4,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 38,
+        "gather": 0,
+        "eat": 5,
+        "gather_allowed": 0,
+        "within_reach": 0,
+        "closest_fruit": 6.113378047943115,
+        "eat_without_stock": 5
+      },
+      {
+        "person": 3,
+        "day": 5,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 64,
+        "gather": 0,
+        "eat": 17,
+        "gather_allowed": 0,
+        "within_reach": 0,
+        "closest_fruit": 5.358893871307373,
+        "eat_without_stock": 17
+      },
+      {
+        "person": 12,
+        "day": 3,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 9,
+        "gather": 0,
+        "eat": 14,
+        "gather_allowed": 0,
+        "within_reach": 0,
+        "closest_fruit": 4.020982265472412,
+        "eat_without_stock": 14
+      },
+      {
+        "person": 14,
+        "day": 5,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 163,
+        "gather": 0,
+        "eat": 21,
+        "gather_allowed": 0,
+        "within_reach": 0,
+        "closest_fruit": 3.1389381885528564,
+        "eat_without_stock": 21
+      }
+    ]
+  },
+  {
+    "seed": 45,
+    "days": 12,
+    "same_history": true,
+    "reach": 1.5499999523162842,
+    "cases": [
+      {
+        "person": 6,
+        "day": 11,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 0,
+        "gather": 0,
+        "eat": 13,
+        "gather_allowed": 0,
+        "within_reach": 0,
+        "closest_fruit": null,
+        "eat_without_stock": 13
+      },
+      {
+        "person": 13,
+        "day": 12,
+        "exposure_last_day": 0,
+        "seconds": 180,
+        "fruit_seen": 0,
+        "gather": 0,
+        "eat": 12,
+        "gather_allowed": 0,
+        "within_reach": 0,
+        "closest_fruit": null,
+        "eat_without_stock": 12
+      }
+    ]
+  }
+]

@@ -15,9 +15,19 @@ namespace Eidos
                 if(!p.alive) continue;
                 p.actionCost=0;
                 float drive=p.Drive(rules);
+                int failures=p.failedAttempts, finished=p.finished;
                 float effort=Act(p,actions[i],views[i]);
                 Metabolism(p,views[i],effort);
-                p.dopamine=Mathf.Max(p.dopamine*.96f,Mathf.Clamp01((drive-p.Drive(rules)-p.actionCost)*5));
+                float gain=drive-p.Drive(rules)-p.actionCost;
+                if(affective)
+                {
+                    bool failed=p.failedAttempts!=failures;
+                    var memory=biographical && p.alive ? p.story : null;
+                    if(autonomy) memory?.TrackSites(p,views[i],rules,tick,finished!=p.finished);
+                    memory?.Advance(p,views[i],rules,tick,failed,actions[i].verb,finished!=p.finished,gain,resilience);
+                    p.mood.Advance(p,views[i],rules,gain,failed,memory);
+                }
+                else p.dopamine=Mathf.Max(p.dopamine*.96f,Mathf.Clamp01(gain*5));
             }
             Hunt();
             tick++;
@@ -38,7 +48,8 @@ namespace Eidos
             float cold=(1-Light)*(terrain==Biome.Highlands ? .45f : .1f);
             float hazard=v.seesPredator ? 1-v.danger.magnitude/v.range : v.sound!=default ? .42f : 0;
             p.safety=1-hazard;
-            p.stress=Mathf.Lerp(p.stress,Mathf.Clamp01(hazard*p.fear+p.painLevel*p.pain+.25f*p.nausea+.2f*p.sleepDebt+
+            float social=affective ? rules.emotionalGain*(p.mood.alarm+.6f*p.mood.separation-.35f*p.mood.trust) : 0;
+            p.stress=Mathf.Lerp(p.stress,Mathf.Clamp01(social+hazard*(biographical ? Mathf.Clamp01(p.fear+p.story.vigilance) : p.fear)+p.painLevel*p.pain+.25f*p.nausea+.2f*p.sleepDebt+
                 .5f*(1-Mathf.Min(p.water,p.energy))),.08f);
             p.energy=Mathf.Clamp01(p.energy-Dt*p.metabolism*(rules.calorie*(1+cold+(sick ? .32f : 0))+rules.effortEnergy*effort));
             p.water=Mathf.Clamp01(p.water-Dt*(rules.hydration+rules.sweat*effort)*profile.thirst*
@@ -155,8 +166,11 @@ namespace Eidos
                 if(best>1.5f || b.cooldown>0) continue;
                 if(animal!=null) { animal.respawn=rules.animalRespawn;kills++; b.hunger=0;b.rest=rules.predatorRest; }
                 if(prey==null) continue;
+                prey.bites++;
+                if(prey.sleeping) prey.bitesAsleep++;
                 Interrupt(prey); prey.health-=rules.bite; prey.injured=5;
                 prey.painLevel=Mathf.Min(1,prey.painLevel+.32f); b.cooldown=rules.attackDelay;
+                if(biographical && prey.health>0) prey.story.Remember(prey,Experience.Threat,1,tick);
                 if(prey.health<=0) {Kill(prey,Cause.Attack); b.hunger=0; b.rest=rules.predatorRest;}
             }
         }
